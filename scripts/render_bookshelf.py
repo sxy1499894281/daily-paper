@@ -827,6 +827,16 @@ HTML_TEMPLATE = r"""<!doctype html>
     }
     .heat-panel-head strong { color: var(--ink); font-weight: 600; }
     .heat-panel-head span { color: var(--ink-muted); }
+    .scholar-shortcut {
+      margin-left: auto;
+      font-size: 0.75rem;
+      color: var(--sage);
+      border-bottom: 1px dashed var(--rule-strong);
+      padding-bottom: 1px;
+    }
+    .scholar-shortcut:hover {
+      border-bottom-color: var(--sage);
+    }
     .heat-table {
       display: grid;
       grid-template-columns: 62px minmax(0, 1fr);
@@ -1038,7 +1048,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       <div class="heat-guide-body">
         热度采用 <strong>Heat v1</strong>（仅计入已核验的一手数据，无封顶）：
         <code>总分 = 四舍五入( 学术引用 × 3 + max(社区投票 × 1, 社区评论 × 2) + 官方仓库星标 × 0.1 )</code>。
-        缺项不按 0 计入，仅标覆盖度（0/3–3/3）；真实的 0 正常显示；近期新作常处于冷启动期显示「—」，请结合导读与标签判断，不要把热度误读为研究质量排名。点击每篇标题右侧的火焰数值即可就地查看三维「细分热度」及可点击核验来源。
+        学术引用由 <strong>Semantic Scholar / OpenAlex</strong> 双源择优（只取最可信的单一合并版本，不相加）；缺项不按 0 计入，仅标覆盖度（0/3–3/3）；真实的 0 正常显示；近期新作常处于冷启动期显示「—」。点击火焰数值可查看三维「细分热度」，并可一键跳转 <strong>Google Scholar</strong> 复核最新引用。
       </div>
     </details>
 
@@ -1147,6 +1157,10 @@ HTML_TEMPLATE = r"""<!doctype html>
       };
     }
 
+    function scholarUrl(paper) {
+      return `https://scholar.google.com/scholar?q=${encodeURIComponent('"' + (paper.title || "") + '"')}`;
+    }
+
     function renderHeatTableHtml(paper) {
       const h = analyzeHeat(paper.heat);
       const citHtml = h.citSig
@@ -1173,6 +1187,7 @@ HTML_TEMPLATE = r"""<!doctype html>
         <div class="heat-panel-head">
           <strong>细分热度</strong>
           <span>已核实 ${h.coverage}/3 项</span>
+          <a class="scholar-shortcut" href="${esc(scholarUrl(paper))}" target="_blank" rel="noopener" title="在 Google Scholar 复核最新引用">Google Scholar ↗</a>
         </div>
         <div class="heat-table">
           <div class="ht-label">学术引用</div><div class="ht-val">${citHtml}</div>
@@ -1360,6 +1375,7 @@ HTML_TEMPLATE = r"""<!doctype html>
                       <div class="read-links">
                         <button class="star-inline ${isStarred ? "starred" : ""}" type="button" data-star-id="${esc(p.id)}" data-star-title="${esc(p.title)}">${isStarred ? "★ 已收藏" : "☆ 收藏"}</button>
                         <a href="${esc(p.url)}" target="_blank" rel="noopener">直接读原文 ↗</a>
+                        <a href="${esc(scholarUrl(p))}" target="_blank" rel="noopener">Google Scholar ↗</a>
                         ${p.repo_url ? `<a href="${esc(p.repo_url)}" target="_blank" rel="noopener">代码仓库 ↗</a>` : ""}
                       </div>
                     </div>

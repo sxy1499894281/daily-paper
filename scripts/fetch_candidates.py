@@ -25,6 +25,7 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ARXIV_API = "https://export.arxiv.org/api/query"
 HF_DAILY_API = "https://huggingface.co/api/daily_papers"
+SEMANTIC_SCHOLAR_API = "https://api.semanticscholar.org/graph/v1/paper/ARXIV:{arxiv_id}?fields=title,citationCount,url,year"
 OPENALEX_API = "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.{arxiv_id}"
 GITHUB_REPO_API = "https://api.github.com/repos/{owner}/{repo}"
 
@@ -222,13 +223,73 @@ def fetch_hf_daily_papers(target_date: dt.date, lookback_days: int = 3) -> list[
     return list(seen.values())
 
 
-def enrich_openalex(arxiv_id: str, observed_on: str) -> dict[str, Any] | None:
+_S2_RATE_LIMITED = False
+
+
+def titles_roughly_match(expected: str, actual: str) -> bool:
+    if not expected or not actual:
+        return True
+    a = normalize_title(expected)
+    b = normalize_title(actual)
+    if not a or not b:
+        return True
+    if a == b or a in b or b in a:
+        return True
+    toks_a = set(re.findall(r"[a-z0-9]{3,}", expected.lower()))
+    toks_b = set(re.findall(r"[a-z0-9]{3,}", actual.lower()))
+    if not toks_a or not toks_b:
+        return True
+    overlap = len(toks_a & toks_b) / max(1, min(len(toks_a), len(toks_b)))
+    return overlap >= 0.6
+
+
+def enrich_semantic_scholar(arxiv_id: str, title: str, observed_on: str) -> dict[str, Any] | None:
+    global _S2_RATE_LIMITED
+    if _S2_RATE_LIMITED:
+        return None
+    url = SEMANTIC_SCHOLAR_API.format(arxiv_id=arxiv_id)
+    headers: dict[str, str] = {"User-Agent": USER_AGENT}
+    api_key = os.environ.get("S2_API_KEY") or os.environ.get("SEMANTIC_SCHOLAR_API_KEY")
+    if api_key:
+        headers["x-api-key"] = api_key
+    req = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        if exc.code == 429:
+            _S2_RATE_LIMITED = True
+            print("[warn] Semantic Scholar HTTP 429 rate-limited; falling back to OpenAlex for remaining candidates.", file=sys.stderr)
+        elif exc.code != 404:
+            print(f"[warn] Semantic Scholar HTTP {exc.code} for {arxiv_id}", file=sys.stderr)
+        return None
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+        print(f"[warn] Semantic Scholar failed for {arxiv_id}: {exc}", file=sys.stderr)
+        return None
+
+    if not isinstance(data, dict) or data.get("citationCount") is None:
+        return None
+    if not titles_roughly_match(title, str(data.get("title") or "")):
+        return None
+    paper_url = str(data.get("url") or f"https://www.semanticscholar.org/search?q={urllib.parse.quote(arxiv_id)}")
+    return {
+        "kind": "citations",
+        "count": int(data["citationCount"]),
+        "source": "Semantic Scholar",
+        "url": paper_url,
+        "observed_on": observed_on,
+    }
+
+
+def enrich_openalex(arxiv_id: str, title: str, observed_on: str) -> dict[str, Any] | None:
     email = os.environ.get("OPENALEX_EMAIL", "")
     url = OPENALEX_API.format(arxiv_id=arxiv_id)
     if email:
         url = f"{url}?mailto={urllib.parse.quote(email)}"
     data = http_get_json(url, timeout=15)
     if not isinstance(data, dict) or "cited_by_count" not in data:
+        return None
+    if not titles_roughly_match(title, str(data.get("title") or data.get("display_name") or "")):
         return None
     oa_id = data.get("id") or url
     return {
@@ -238,6 +299,16 @@ def enrich_openalex(arxiv_id: str, observed_on: str) -> dict[str, Any] | None:
         "url": str(oa_id),
         "observed_on": observed_on,
     }
+
+
+def enrich_best_citation(arxiv_id: str, title: str, observed_on: str) -> dict[str, Any] | None:
+    """Query Semantic Scholar and OpenAlex, returning the single best verified record (never summing)."""
+    s2 = enrich_semantic_scholar(arxiv_id, title, observed_on)
+    oa = enrich_openalex(arxiv_id, title, observed_on)
+    if s2 and oa:
+        # Prefer the better-merged higher verified count; break ties in favor of Semantic Scholar
+        return s2 if s2["count"] >= oa["count"] else oa
+    return s2 or oa
 
 
 _GH_TOKEN_CACHE: str | None = None
@@ -439,9 +510,9 @@ def main() -> int:
                         }
                     )
             if c.get("arxiv_id"):
-                oa = enrich_openalex(c["arxiv_id"], target_date.isoformat())
-                if oa:
-                    signals.append(oa)
+                cit = enrich_best_citation(c["arxiv_id"], c.get("title", ""), target_date.isoformat())
+                if cit:
+                    signals.append(cit)
             if c.get("repo_urls"):
                 gh = enrich_github(c["repo_urls"][0], target_date.isoformat())
                 if gh:
