@@ -342,6 +342,21 @@ def validate_issue(
             for text_field in ("intro", "abstract_zh", "method", "results", "limitation"):
                 check_nonempty_str(paper.get(text_field), f"{p_ctx}.{text_field}", errors)
 
+            # Plain-language style guardrails on intro (warnings only, non-blocking)
+            intro_val = paper.get("intro")
+            if isinstance(intro_val, str):
+                intro_stripped = intro_val.strip()
+                cliche_prefixes = ("针对", "为了解决", "为解决", "直击", "直指", "面向", "本文提出")
+                if intro_stripped.startswith(cliche_prefixes):
+                    warnings.append(
+                        f"{p_ctx}.intro: starts with stiff template phrase ({intro_stripped[:8]!r}); rewrite in plain conversational Chinese"
+                    )
+                for stiff in ("代理驱动", "非平稳", "各向异性", "右删失"):
+                    if stiff in intro_stripped:
+                        warnings.append(
+                            f"{p_ctx}.intro: contains jargon/translationese {stiff!r}; explain in everyday terms"
+                        )
+
             if "revision_note" in paper:
                 check_nonempty_str(paper.get("revision_note"), f"{p_ctx}.revision_note", errors)
 
