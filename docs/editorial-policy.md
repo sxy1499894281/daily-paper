@@ -1,6 +1,6 @@
 # 编辑策略 v1.1（配置驱动 · 高召回新作追踪）
 
-> 主题列表、优先级、锚点论文、关注基准与个人反馈均由 [profile/topics.json](../profile/topics.json)、[profile/watchlist.json](../profile/watchlist.json) 和 [profile/feedback.jsonl](../profile/feedback.jsonl) 驱动。编辑或增删主题时优先修改 `profile/`，本文件定义通用编辑原则。
+> 主题列表、优先级、样板论文与跨主题偏好画像、关注基准与个人反馈均由 [profile/taste.json](../profile/taste.json)、[profile/topics.json](../profile/topics.json)、[profile/watchlist.json](../profile/watchlist.json) 和 [profile/feedback.jsonl](../profile/feedback.jsonl) 驱动。编辑或增删主题/偏好时优先修改 `profile/`，本文件定义通用编辑原则。
 
 ## 核心编辑理念：宽进严标、导读优先
 

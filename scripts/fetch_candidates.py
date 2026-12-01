@@ -384,17 +384,50 @@ def match_topics_for_text(text: str, topics: list[dict[str, Any]], watchlist: di
     return matched_topics, matched_benchmarks
 
 
+def score_taste_alignment(
+    text: str,
+    matched_topics: list[str],
+    taste: dict[str, Any],
+) -> tuple[list[str], int]:
+    """Score candidate against profile/taste.json cross-topic sweet spots and seed papers."""
+    if not taste:
+        return [], 0
+    lowered = text.lower()
+    matched_set = set(matched_topics)
+    hit_spots: list[str] = []
+    score = 0
+
+    for spot in taste.get("cross_topic_sweet_spots", []):
+        kws = [str(k).lower() for k in spot.get("signal_keywords", []) if k]
+        kw_hits = sum(1 for k in kws if k in lowered)
+        spot_topics = set(spot.get("topics", []))
+        topic_overlap = len(matched_set & spot_topics)
+        if kw_hits >= 1 and (topic_overlap >= 1 or kw_hits >= 2):
+            hit_spots.append(str(spot.get("name") or spot.get("id")))
+            boost = int(spot.get("priority_boost", 1))
+            # Extra bonus when a single paper genuinely spans 2+ topics in a sweet spot
+            score += boost + min(kw_hits, 3) + (2 if topic_overlap >= 2 else 0)
+
+    for seed in taste.get("seed_papers", []):
+        sname = str(seed.get("name") or "").lower()
+        if sname and len(sname) >= 4 and sname in lowered:
+            score += 2
+
+    return hit_spots, score
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Fetch fresh paper candidates driven by profile/topics.json.")
+    parser = argparse.ArgumentParser(description="Fetch fresh paper candidates driven by profile/topics.json & profile/taste.json.")
     parser.add_argument("--date", help="Target Beijing date YYYY-MM-DD (default: today Asia/Shanghai)")
     parser.add_argument("--days", type=int, default=14, help="Lookback window in days for fresh papers (default: 14)")
     parser.add_argument("--max-per-query", type=int, default=8, help="Max arXiv results per query (default: 8)")
     parser.add_argument("--hf-days", type=int, default=3, help="Days of HF Daily Papers to fetch (default: 3)")
     parser.add_argument("--skip-hf", action="store_true", help="Skip Hugging Face Daily Papers API")
     parser.add_argument("--skip-arxiv", action="store_true", help="Skip arXiv API")
-    parser.add_argument("--enrich-limit", type=int, default=20, help="Max candidates to enrich via OpenAlex/GitHub (0 disables)")
+    parser.add_argument("--enrich-limit", type=int, default=20, help="Max candidates to enrich via S2/OpenAlex/GitHub (0 disables)")
     parser.add_argument("--profile", type=Path, default=REPO_ROOT / "profile" / "topics.json")
     parser.add_argument("--watchlist", type=Path, default=REPO_ROOT / "profile" / "watchlist.json")
+    parser.add_argument("--taste", type=Path, default=REPO_ROOT / "profile" / "taste.json")
     parser.add_argument("--issues-dir", type=Path, default=REPO_ROOT / "issues")
     parser.add_argument("--output", type=Path, required=True, help="Output candidates JSON path")
     args = parser.parse_args()
@@ -404,6 +437,7 @@ def main() -> int:
 
     profile = json.loads(args.profile.read_text(encoding="utf-8"))
     watchlist = json.loads(args.watchlist.read_text(encoding="utf-8")) if args.watchlist.exists() else {}
+    taste = json.loads(args.taste.read_text(encoding="utf-8")) if args.taste.exists() else {}
     topics: list[dict[str, Any]] = profile.get("topics", [])
     arch_ids, arch_titles, arch_urls = load_archive_index(args.issues_dir)
 
@@ -453,14 +487,18 @@ def main() -> int:
                 for m_topic in matched:
                     merge_candidate(r, topic_name=m_topic)
 
-    # Secondary topic tagging, benchmark detection, and archive dedup flags
+    # Secondary topic tagging, benchmark detection, taste sweet-spot scoring, and archive dedup flags
     tier_rank = {t["name"]: (0 if t.get("priority") == "tier1" else 1) for t in topics}
     for c in candidates.values():
-        inferred_topics, matched_bms = match_topics_for_text(f"{c['title']} {c['abstract']}", topics, watchlist)
+        full_text = f"{c['title']} {c['abstract']}"
+        inferred_topics, matched_bms = match_topics_for_text(full_text, topics, watchlist)
         for mt in inferred_topics:
             if mt not in c["matched_topics"]:
                 c["matched_topics"].append(mt)
         c["matched_benchmarks"] = matched_bms
+        hit_spots, taste_score = score_taste_alignment(full_text, c["matched_topics"], taste)
+        c["matched_sweet_spots"] = hit_spots
+        c["taste_score"] = taste_score
         c["already_archived"] = (
             c["id"].lower() in arch_ids
             or normalize_title(c["title"]) in arch_titles
@@ -468,11 +506,12 @@ def main() -> int:
         )
         c["top_tier"] = min((tier_rank.get(t, 2) for t in c["matched_topics"]), default=2)
 
-    # Sort non-archived first, then Tier 1, recent 7 days, and benchmark/repo/HF signal density
+    # Sort non-archived first, then cross-topic taste sweet-spot score, Tier 1, recency, and signals
     ordered = sorted(
         candidates.values(),
         key=lambda c: (
             1 if c["already_archived"] else 0,
+            -(c.get("taste_score", 0)),
             c["top_tier"],
             c.get("published_on", "") < (target_date - dt.timedelta(days=7)).isoformat(),
             -(len(c["matched_benchmarks"]) + (1 if c.get("repo_urls") else 0) + (1 if c.get("hf") else 0)),
@@ -528,6 +567,12 @@ def main() -> int:
                 if mt in summary_by_topic:
                     summary_by_topic[mt] += 1
 
+    sweet_spot_summary: dict[str, int] = {}
+    for c in ordered:
+        if not c["already_archived"]:
+            for sp in c.get("matched_sweet_spots", []):
+                sweet_spot_summary[sp] = sweet_spot_summary.get(sp, 0) + 1
+
     output_payload = {
         "generated_at": dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).isoformat(timespec="seconds"),
         "target_date": target_date.isoformat(),
@@ -536,6 +581,7 @@ def main() -> int:
         "total_candidates": len(ordered),
         "new_candidates": sum(1 for c in ordered if not c["already_archived"]),
         "summary_by_topic": summary_by_topic,
+        "summary_by_sweet_spot": sweet_spot_summary,
         "candidates": ordered,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,151 @@
+{
+  "version": "1.0",
+  "updated_on": "2026-12-01",
+  "research_north_star": {
+    "summary": "构建轻量、全网页/低环境税、可百毫秒复位与分叉的虚拟手机与虚拟数字社会（Mobile + PC + Web + 多居民社区 + 确定性/Agent双模式 NPC）→ 由虚拟世界与社区互动规模化合成高保真轨迹与可验证奖励数据 → 驱动 GUI/Computer-Use Agent、Personal Agent、Continual Learning（持续适应）与 Game / World Model 演进。",
+    "future_directions": [
+      "虚拟手机环境与多设备（PC + Mobile + Web）同源虚拟世界",
+      "社区与多角色 NPC 驱动的交互数据与任务自动生成",
+      "Personal Agent（带长期历史与个人数字生活上下文）",
+      "Continual Learning（学徒式在线持续学习、技能积累、不遗忘旧能力）",
+      "Game / 可编程交互世界与世界模型"
+    ]
+  },
+  "seed_papers": [
+    {
+      "name": "MobileGym",
+      "id": "arxiv:2605.26114",
+      "url": "https://arxiv.org/abs/2605.26114",
+      "topics": ["环境规模化", "GUI Agent"],
+      "why_it_matters": "全浏览器托管、极轻量高并发、百毫秒可重置的虚拟手机平台，具备结构化 JSON 确定性判分、意外副作用审计（USE）与高真机迁移留存（95.1%）；同脉络还包括 MobileGym++ (arxiv:2610.14157)。"
+    },
+    {
+      "name": "Trace2World",
+      "id": "arxiv:2610.30792",
+      "url": "https://arxiv.org/abs/2610.30792",
+      "topics": ["环境规模化", "GUI Agent", "World Model"],
+      "why_it_matters": "从真实交互轨迹高保真重建共享 App 世界的核心标杆：语义先冻结再实现、独立源轨迹回放与负向探针、K=3 归因有界修复闭环、已验证世界上的 Learner-Adaptive 任务扩增，以及对“自验证放水会摧毁真机迁移率”的硬核实证。"
+    },
+    {
+      "name": "PhoneWorld",
+      "id": "arxiv:2605.29486",
+      "url": "https://arxiv.org/abs/2605.29486",
+      "topics": ["环境规模化", "GUI Agent", "World Model"],
+      "why_it_matters": "基于真实手机 App 轨迹自动重建动态可交互、可程序验证的手机环境（Trace-grounded phone environment synthesis）。"
+    },
+    {
+      "name": "WebAnything",
+      "id": "arxiv:2610.37786",
+      "url": "https://arxiv.org/abs/2610.37786",
+      "topics": ["环境规模化", "Computer Use", "多模态编程"],
+      "why_it_matters": "从野生真实 URL 自动重建源证据锚定的可重置 Web 环境：Explorer-Builder 证据状态机、四方契约三角验真、Reload 持久化与 Reset 确定性门禁。"
+    },
+    {
+      "name": "OS-Omni",
+      "id": "arxiv:2611.34232",
+      "url": "https://arxiv.org/abs/2611.34232",
+      "topics": ["Computer Use", "环境规模化", "GUI Agent"],
+      "why_it_matters": "跨 Windows/Ubuntu/macOS/iOS/Android/Web 六端与桌面+手机联动长程工作流（平均 67.5 步），具备受控后端持久状态与可执行终态验证器。"
+    },
+    {
+      "name": "MyPCBench",
+      "id": "arxiv:2606.16748",
+      "url": "https://arxiv.org/abs/2606.16748",
+      "topics": ["Personal Agent", "Computer Use", "环境规模化"],
+      "why_it_matters": "打破空白单机环境假设，在完整桌面与 17 个预登录应用里注入真实人设、历史上下文与本地文件，把 Computer Use 推进到“个人长期数字生活”。"
+    },
+    {
+      "name": "ApprenticeBench",
+      "id": "web:apprenticebench",
+      "url": "https://apprenticebench.com",
+      "topics": ["Personal Agent", "递归自我改进", "Computer Use"],
+      "why_it_matters": "“学徒入职式”持续学习与长期适应范式：考察 Agent 如何在真实软件工作流中利用历史文档/反馈不断进步、逐步摆脱人工指导。"
+    },
+    {
+      "name": "Coda-DaVinci",
+      "id": "arxiv:2611.26595",
+      "url": "https://arxiv.org/abs/2611.26595",
+      "topics": ["多模态编程", "World Model", "游戏智能体"],
+      "why_it_matters": "用 Agent 编写的可执行 3D 场景程序（Blender/Python 代理）作为结构与物理约束来引导视频/动态世界生成，将可编程世界与高保真视觉统一。"
+    },
+    {
+      "name": "AutoInteract",
+      "id": "pending:autointeract",
+      "status": "awaiting_exact_reference",
+      "topics": ["环境规模化", "GUI Agent"],
+      "why_it_matters": "自动交互探索与交互数据/轨迹合成方向锚点（待用户补充精确论文链接或全称后更新元数据）。"
+    }
+  ],
+  "cross_topic_sweet_spots": [
+    {
+      "id": "virtual-device-env-factory",
+      "name": "轻量虚拟设备与自动化环境工厂",
+      "topics": ["环境规模化", "GUI Agent", "Computer Use"],
+      "priority_boost": 3,
+      "description": "全网页/轻量无 VM 手机与桌面环境、Trace-to-World / URL-to-World 自动重建、百毫秒 Reset/Fork、Off-Path 偏航探索保真度、负向探针/反作弊验证器与 Sim-to-Real 真机迁移留存。",
+      "signal_keywords": [
+        "trace2world", "trace-to-world", "phoneworld", "mobilegym", "webanything", "webharbor",
+        "browser-hosted", "all-in-browser", "mock app", "mock website", "synthetic environment",
+        "environment synthesis", "off-path", "negative probe", "counterfactual probe",
+        "sim-to-real", "real-to-sim", "live forking", "sub-second reset", "resettable",
+        "unexpected side effect", "verifiable environment", "legoenv", "cua-gym", "infiniteweb"
+      ]
+    },
+    {
+      "id": "living-digital-society-npc-data",
+      "name": "多居民活世界、虚拟社区与 NPC 数据合成",
+      "topics": ["环境规模化", "Personal Agent", "游戏智能体", "World Model"],
+      "priority_boost": 3,
+      "description": "打破“荒岛单机”的多角色数字社会、跨设备（Mobile+PC+Web）同源账号与共享后端、虚拟时钟与异步事件中断（2FA/消息/改需求）、NPC 居民池与社区互动自动生成训练数据。",
+      "signal_keywords": [
+        "multi-user", "multi-device", "cross-device", "cross-platform", "virtual society",
+        "digital society", "simulated community", "npc", "persona", "resident",
+        "social simulation", "shared backend", "event bus", "asynchronous", "2fa",
+        "mypcbench", "os-omni", "wildawm", "theagentcompany", "devicesworld", "jarvisgui",
+        "multi-day", "group assistance", "collaborative environment"
+      ]
+    },
+    {
+      "id": "personal-continual-learning",
+      "name": "个人长期助手 × 持续学习（Continual Learning）",
+      "topics": ["Personal Agent", "递归自我改进", "Computer Use"],
+      "priority_boost": 2,
+      "description": "学徒式持续上手（onboarding）、跨天连续上下文、动态演化个人记忆与偏好、无灾难性遗忘的技能库积累，以及 EnvHarness 风格的环境-策略双层课程演化。",
+      "signal_keywords": [
+        "continual learning", "lifelong learning", "online adaptation", "apprentice",
+        "onboarding", "envharness", "curriculum", "co-evolution", "co-evolving",
+        "evolving preference", "long-term memory", "proactive assistant", "personal computer",
+        "skill library", "skill evolution", "catastrophic forgetting", "multi-day continuity"
+      ]
+    },
+    {
+      "id": "programmable-digital-game-world",
+      "name": "可编程 / 可执行数字与游戏世界模型",
+      "topics": ["World Model", "多模态编程", "游戏智能体"],
+      "priority_boost": 2,
+      "description": "用可执行代码（HTML/CSS、Python 模拟器、3D Blender 场景程序）作为可控交互世界模型或视频代理，以及自动化游戏世界改造与大规模游玩轨迹采集。",
+      "signal_keywords": [
+        "code2video", "code-to-video", "coda-davinci", "code2world", "code world model",
+        "renderable code", "executable world", "neural computer", "gui world model",
+        "digital world model", "3d proxy", "scene program", "playable world",
+        "game2player", "gamedojo", "world synthesis", "interactive simulator"
+      ]
+    },
+    {
+      "id": "verifiable-rl-and-data-flywheel",
+      "name": "高保真在线 RL、防作弊验证器与数据飞轮",
+      "topics": ["环境规模化", "GUI Agent"],
+      "priority_boost": 2,
+      "description": "信息隔离的奖励/验证器合成、细粒度过程/状态检查器、防 Reward Hacking 审计、环境扩增飞轮与高吞吐沙盒 Rollout 基础设施。",
+      "signal_keywords": [
+        "verifiable reward", "rubric verifier", "reward hacking", "information barrier",
+        "rollout throughput", "container fork", "agentic rl", "grpo", "online rl",
+        "trajectory synthesis", "data flywheel", "task augmentation", "difficulty zone"
+      ]
+    }
+  ],
+  "ranking_rules": {
+    "deep_priority": "命中任意一条 cross_topic_sweet_spots（尤其跨 2 个及以上主题）或直接回应 seed_papers 空白的新作，优先归入 deep 深度精读并作为今日首推（lead）重点候选。",
+    "high_recall_preserved": "未命中黄金交叉带但贴合 8 个主题之一的近期新作，依然按高召回原则收入 scan 速览，并用大白话导读让读者 3 秒自筛，不做过度拒稿。"
+  }
+}

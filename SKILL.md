@@ -29,7 +29,8 @@ description: Portable daily paper curation, verification, and bookshelf publishi
 3. **一手证据、绝不脑补**：
    - 标题、作者、日期、方法、实验数字、热度必须核验一手来源（arXiv / OpenReview / 论文集 / 官方项目页 / OpenAlex / HF Papers / GitHub）。查不到就明说，缺项不算 0。
 4. **偏好配置化与反馈闭环**：
-   - 每次运行前必须读取 `profile/topics.json`、`profile/watchlist.json` 和 `profile/feedback.jsonl`；永远以 `profile/` 中的最新配置为准，不要凭记忆假设主题列表。
+   - 每次运行前必须读取 `profile/taste.json`、`profile/topics.json`、`profile/watchlist.json` 和 `profile/feedback.jsonl`；永远以 `profile/` 中的最新配置为准，不要凭记忆假设主题列表或偏好权重。
+   - **跨主题黄金交叉带加权**：一篇文章常同时涉及多个主题。凡是命中 `profile/taste.json` 中 `cross_topic_sweet_spots`（特别是跨 2 个及以上主题）或直接呼应 `seed_papers` 痛点的论文，优先归入 `deep` 深度精读，并作为今日首推（`lead`）重点候选；未命中的贴题新作仍按高召回原则收入 `scan` 速览。
 
 ## 标准执行流程（6 步）
 
@@ -40,6 +41,7 @@ description: Portable daily paper curation, verification, and bookshelf publishi
 - 先执行 `git pull --rebase origin main`，确保拉取最新的个人偏好与阅读反馈。
 - 显式确定目标日期 `YYYY-MM-DD`（北京时间 `Asia/Shanghai`，不要依赖机器默认时区）。
 - 读取：
+  - `profile/taste.json`（研究北极星、多主题样板论文与 5 条跨主题黄金交叉带）
   - `profile/topics.json`（主题、Tier 优先级、锚点、检索词、排除边界）
   - `profile/watchlist.json`（重点 Benchmark、已有论文库锚点、工程信号标签）
   - `profile/feedback.jsonl`（历史用户反馈，用于微调排序与 `deep`/`scan` 归类）
@@ -106,9 +108,19 @@ gh run list --repo sxy1499894281/daily-paper --limit 3
 
 发布后执行回读校验，确认部署成功以及日期、首推、栏目顺序、篇数和关键链接无误。
 
+## 喂样板论文调偏好（Taste Calibration 子流程）
+
+当用户给出若干篇特定文章（arXiv ID/链接、标题、本地 PDF 或简短研究方向描述）要求「根据这些文章调整或猜测我的推荐偏好」时，执行以下 4 步：
+
+1. **一手核验与拆解**：读取每篇样板论文的真实标题、摘要与核心方法（严禁凭记忆猜），识别每篇论文同时涉及的**多个主题**与核心亮点（环境机制、数据合成、验证器、持续学习、多角色交互等），如某篇未查到精确来源则如实标注并向用户确认。
+2. **反推品味与跨主题交叉带**：对照现有 `profile/taste.json`，总结用户的研究北极星与**跨主题黄金交叉带（`cross_topic_sweet_spots`）**——一篇文章可以同时属于多个主题并强化它们的交集权重。
+3. **先确认再落盘（如用户未直接授权覆盖）**：用简洁表格列出「每篇样板论文的多主题映射 + 推测的偏好变化」，请用户核对增删。
+4. **同步写入并联动检索**：确认后同步更新 `profile/taste.json`（`seed_papers`、`cross_topic_sweet_spots`）与 `profile/topics.json`（补充 `anchors` 和 `arxiv_queries`），验证脚本可正常加载后提交推送至 `main`，后续所有 Agent 和定时任务立即生效。
+
 ## 用户维护偏好与反馈的快捷方式
 
-- **调整主题/权重/关键词**：直接编辑 `profile/topics.json` 和 `profile/watchlist.json`。
+- **调整研究品味/样板论文/交叉权重**：编辑 `profile/taste.json`（或直接给 Agent 几篇新文章走上述 Taste Calibration 流程）。
+- **调整主题/关键词**：编辑 `profile/topics.json` 和 `profile/watchlist.json`。
 - **记录阅读反馈**：向 `profile/feedback.jsonl` 追加一行 JSON，例如：
   ```json
   {"date": "2026-11-26", "paper_id": "arxiv:2610.12611", "title": "SoftwareGym", "verdict": "liked", "note": "可扩展软件环境与可验证任务非常贴合"}
