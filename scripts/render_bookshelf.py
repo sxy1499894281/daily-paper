@@ -808,7 +808,8 @@ HTML_TEMPLATE = r"""<!doctype html>
       color: var(--ink-2);
       line-height: 1.6;
     }
-    body.compact-mode .row-intro-preview { display: none; }
+    body.compact-mode .row-intro-preview,
+    article.paper-row.is-reading-open .row-intro-preview { display: none; }
 
     /* Inline Heat Breakdown Panel ("细分热度") */
     .heat-panel {
@@ -1451,10 +1452,14 @@ HTML_TEMPLATE = r"""<!doctype html>
       const a = e.target.closest("#jumpLeadBtn");
       if (!a) return;
       const pid = a.dataset.leadId;
+      const rowEl = document.getElementById("paper-" + pid);
       const heatEl = document.getElementById("heat-" + pid);
       const readEl = document.getElementById("read-" + pid);
+      if (rowEl) rowEl.classList.add("is-reading-open");
       if (heatEl) heatEl.classList.add("open");
       if (readEl) readEl.classList.add("open");
+      const hBtn = document.querySelector(`button[data-toggle-heat="${CSS.escape(pid)}"]`);
+      if (hBtn) hBtn.classList.add("open");
     });
 
     // Filter pills
@@ -1499,10 +1504,12 @@ HTML_TEMPLATE = r"""<!doctype html>
       const readBtn = e.target.closest("button[data-toggle-read]");
       if (readBtn) {
         const pid = readBtn.dataset.toggleRead;
+        const rowEl = readBtn.closest("article.paper-row");
         const readPanel = document.getElementById("read-" + pid);
         const heatPanel = document.getElementById("heat-" + pid);
         if (readPanel) {
           const opening = readPanel.classList.toggle("open");
+          if (rowEl) rowEl.classList.toggle("is-reading-open", opening);
           if (opening && heatPanel) {
             heatPanel.classList.add("open");
             const hBtn = document.querySelector(`button[data-toggle-heat="${CSS.escape(pid)}"]`);
