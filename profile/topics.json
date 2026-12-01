@@ -103,13 +103,16 @@
       "focus": "手机/网页/桌面 UI 感知、grounding、状态验证、动作决策与自动交互探索；重点关注真实交互、在线 RL、reward/verifier 设计、rollout 架构、Sim-to-Real 迁移与多端通用能力。",
       "anchors": [
         "MobileGym",
+        "MAI-Gym",
+        "Xiaomi-GUI-0",
         "PhoneWorld",
         "Trace2World",
         "SCALECUA",
         "ClawGUI",
         "BrowserGym",
-        "MAI-Gym",
         "AndroidWorld",
+        "RealMobile",
+        "MobileWorld",
         "VisualWebArena"
       ],
       "arxiv_queries": [
@@ -140,6 +143,8 @@
       "focus": "虚拟手机/PC/Web 环境自动合成（Trace-to-World、URL-to-World、全网页无 VM 仿真）、多用户虚拟社区与 NPC 互动造数据、自动任务与防作弊验证器生成、负向探针、百毫秒可复位/分叉与在线 RL 高吞吐基础设施。",
       "anchors": [
         "MobileGym",
+        "MAI-Gym",
+        "Xiaomi-GUI-0",
         "Trace2World",
         "PhoneWorld",
         "WebAnything",

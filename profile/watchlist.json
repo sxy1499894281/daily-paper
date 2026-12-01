@@ -4,7 +4,11 @@
   "priority_benchmarks": [
     "OSWorld",
     "OSWorld-Verified",
+    "OSWorld 2.0",
+    "OS-Omni",
     "AndroidWorld",
+    "MobileWorld",
+    "RealMobile",
     "AppWorld",
     "PhoneWorld",
     "WebArena",

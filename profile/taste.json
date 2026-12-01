@@ -69,6 +69,20 @@
       "why_it_matters": "用 Agent 编写的可执行 3D 场景程序（Blender/Python 代理）作为结构与物理约束来引导视频/动态世界生成，将可编程世界与高保真视觉统一。"
     },
     {
+      "name": "MAI-Gym",
+      "id": "arxiv:2610.20939",
+      "url": "https://arxiv.org/abs/2610.20939",
+      "topics": ["环境规模化", "GUI Agent", "Computer Use", "Continual Learning"],
+      "why_it_matters": "开源一体化跨端（Mobile+Computer+Web）GUI 评测、数据采集与 20,000 并发在线 RL 平台；统一 Rollout/Harness 消除训评漂移，支持真 App 克隆与全新 App 合成、Persona+Scenario 跨应用世界构造、独立 Golden/Verifier 0→1→0 执行验收、失败驱动任务合成与窗口式 KV-cache 联合 RL（9B 胜过专家合并，Mock 12306 RL 可迁移到真机 28.8%→48.1%）。"
+    },
+    {
+      "name": "Xiaomi-GUI-0 Technical Report",
+      "id": "arxiv:2606.31410",
+      "url": "https://arxiv.org/abs/2606.31410",
+      "topics": ["GUI Agent", "环境规模化", "Computer Use", "Continual Learning"],
+      "why_it_matters": "真机主导+沙盒辅助混合设施（覆盖手机/平板/车机与 Device-Pull 调度），直面反模拟器检测与 14 类真机异常态（登录过期/验证码/支付/风控）；5 级功能树+单/跨 App 行为桶查询合成、错误驱动数据飞轮（首错标注+教师打分接管恢复）、SFT→Step RL（级联奖励 GSPO）→Agentic RL 三阶段训练与细粒度子目标/一票否决真机基准 RealMobile。"
+    },
+    {
       "name": "AutoInteract",
       "id": "pending:autointeract",
       "status": "awaiting_exact_reference",
@@ -84,11 +98,11 @@
       "priority_boost": 3,
       "description": "全网页/轻量无 VM 手机与桌面环境、Trace-to-World / URL-to-World 自动重建、百毫秒 Reset/Fork、Off-Path 偏航探索保真度、负向探针/反作弊验证器与 Sim-to-Real 真机迁移留存。",
       "signal_keywords": [
-        "trace2world", "trace-to-world", "phoneworld", "mobilegym", "webanything", "webharbor",
-        "browser-hosted", "all-in-browser", "mock app", "mock website", "synthetic environment",
-        "environment synthesis", "off-path", "negative probe", "counterfactual probe",
-        "sim-to-real", "real-to-sim", "live forking", "sub-second reset", "resettable",
-        "unexpected side effect", "verifiable environment", "legoenv", "cua-gym", "infiniteweb"
+        "trace2world", "trace-to-world", "phoneworld", "mobilegym", "mai-gym", "webanything", "webharbor",
+        "browser-hosted", "all-in-browser", "mock app", "mocked app", "mock website", "real-world clone", "novel app",
+        "cross-app world", "synthetic environment", "environment synthesis", "off-path", "negative probe", "counterfactual probe",
+        "sim-to-real", "real-to-sim", "live forking", "sub-second reset", "resettable", "hybrid infrastructure", "device-pull",
+        "unexpected side effect", "verifiable environment", "legoenv", "cua-gym", "infiniteweb", "realmobile"
       ]
     },
     {
@@ -139,8 +153,9 @@
       "description": "信息隔离的奖励/验证器合成、细粒度过程/状态检查器、防 Reward Hacking 审计、环境扩增飞轮与高吞吐沙盒 Rollout 基础设施。",
       "signal_keywords": [
         "verifiable reward", "rubric verifier", "reward hacking", "information barrier",
-        "rollout throughput", "container fork", "agentic rl", "grpo", "online rl",
-        "trajectory synthesis", "data flywheel", "task augmentation", "difficulty zone"
+        "rollout throughput", "container fork", "agentic rl", "step rl", "grpo", "gspo", "online rl", "joint rl",
+        "trajectory synthesis", "data flywheel", "error-driven flywheel", "teacher takeover", "abnormal state",
+        "function tree", "behavior bucket", "cascade reward", "failure-driven", "task augmentation", "difficulty zone"
       ]
     }
   ],
