@@ -172,7 +172,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Inter", sans-serif;
       --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 
-      /* 9 pastel Morandi book cover hues */
+      /* 10 pastel Morandi book cover hues */
       --book-0: #dce5d7;
       --book-1: #ede3ce;
       --book-2: #dce3e8;
@@ -182,6 +182,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       --book-6: #d9e5dc;
       --book-7: #e8e0d7;
       --book-8: #dce8e7;
+      --book-9: #efe0e5;
     }
     [data-theme="dark"] {
       --bg: #151513;
@@ -211,6 +212,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       --book-6: #243129;
       --book-7: #312c27;
       --book-8: #243232;
+      --book-9: #35262b;
     }
 
     * { box-sizing: border-box; }
@@ -389,10 +391,10 @@ HTML_TEMPLATE = r"""<!doctype html>
     }
     .books-row {
       display: grid;
-      grid-template-columns: repeat(var(--book-cols, 8), minmax(92px, 1fr));
-      gap: 9px;
+      grid-template-columns: repeat(var(--book-cols, 10), minmax(82px, 1fr));
+      gap: 8px;
       align-items: end;
-      padding: 0 6px;
+      padding: 0 4px;
     }
     .book-cover {
       display: flex;
@@ -436,6 +438,7 @@ HTML_TEMPLATE = r"""<!doctype html>
     .book-cover.c-6 { background: var(--book-6); }
     .book-cover.c-7 { background: var(--book-7); }
     .book-cover.c-8 { background: var(--book-8); }
+    .book-cover.c-9 { background: var(--book-9); }
 
     .book-en {
       font-size: 0.69rem;
@@ -927,6 +930,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       border-radius: 3px;
     }
     .r-tag.warn { color: var(--terra); background: var(--terra-soft); }
+    .r-tag.explore { color: var(--sage); background: var(--sage-soft); font-weight: 500; }
     .read-links {
       display: flex;
       align-items: center;
@@ -1092,6 +1096,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       "World Model": { en: "World Model", zh: "世界模型" },
       "Personal Agent": { en: "Personal Agents", zh: "个人智能体" },
       "Continual Learning": { en: "Continual Learning", zh: "持续学习" },
+      "前沿破圈": { en: "Frontier Radar", zh: "前沿破圈" },
     };
 
     const STORAGE_KEY_STARS = "daily_paper_starred_v1";
@@ -1202,11 +1207,16 @@ HTML_TEMPLATE = r"""<!doctype html>
         </div>`;
     }
 
-    function matchesFilter(paper) {
+    function isFrontierPaper(paper, secTopic) {
+      return secTopic === "前沿破圈" || (Array.isArray(paper.tags) && paper.tags.includes("frontier-explore"));
+    }
+
+    function matchesFilter(paper, secTopic) {
       if (activeFilter === "fresh" && paper.lane !== "fresh") return false;
       if (activeFilter === "backlist" && paper.lane !== "popular_backlist") return false;
       if (activeFilter === "award_supp" && paper.lane !== "award" && paper.lane !== "supplement") return false;
       if (activeFilter === "deep" && (paper.reading_tier || "deep") !== "deep") return false;
+      if (activeFilter === "explore" && !isFrontierPaper(paper, secTopic)) return false;
       if (activeFilter === "starred" && !starredMap[paper.id]) return false;
       if (searchQuery) {
         const hay = [
@@ -1245,7 +1255,7 @@ HTML_TEMPLATE = r"""<!doctype html>
         const meta = TOPIC_META[sec.topic] || { en: sec.topic, zh: sec.topic };
         const isT1 = sec.priority === "tier1";
         return `
-          <a class="book-cover c-${idx % 9} ${idx === activeBookIdx ? "is-active" : ""}" href="#topic-${idx}" data-book-idx="${idx}">
+          <a class="book-cover c-${idx % 10} ${idx === activeBookIdx ? "is-active" : ""}" href="#topic-${idx}" data-book-idx="${idx}">
             <div class="book-en">${esc(meta.en)}</div>
             <div class="book-zh">${esc(meta.zh)}</div>
             <div class="book-foot">
@@ -1276,6 +1286,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       const backCnt = allPapers.filter(x => x.paper.lane === "popular_backlist").length;
       const awdCnt = allPapers.filter(x => x.paper.lane === "award" || x.paper.lane === "supplement").length;
       const deepCnt = allPapers.filter(x => (x.paper.reading_tier || "deep") === "deep").length;
+      const exploreCnt = allPapers.filter(x => isFrontierPaper(x.paper, x.sec.topic)).length;
       const starCnt = allPapers.filter(x => starredMap[x.paper.id]).length;
 
       const pillDefs = [
@@ -1284,6 +1295,7 @@ HTML_TEMPLATE = r"""<!doctype html>
         { key: "backlist", label: "高热老作", cnt: backCnt },
         ...(awdCnt > 0 ? [{ key: "award_supp", label: "获奖与专题补读", cnt: awdCnt }] : []),
         { key: "deep", label: "深度精读", cnt: deepCnt },
+        ...(exploreCnt > 0 ? [{ key: "explore", label: "破圈前沿", cnt: exploreCnt }] : []),
         { key: "starred", label: "★ 收藏", cnt: starCnt },
       ];
       document.getElementById("filterPills").innerHTML = pillDefs.map(p => `
@@ -1295,7 +1307,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       let visibleTotal = 0;
       const gridHtml = issue.sections.map((sec, idx) => {
         const meta = TOPIC_META[sec.topic] || { en: sec.topic, zh: sec.topic };
-        let filtered = sec.papers.filter(matchesFilter);
+        let filtered = sec.papers.filter(p => matchesFilter(p, sec.topic));
         if (sortByHeat) {
           filtered = [...filtered].sort((a, b) => {
             const sa = analyzeHeat(a.heat).score ?? -1;
@@ -1327,7 +1339,9 @@ HTML_TEMPLATE = r"""<!doctype html>
                 ? `<div class="dir-line">【方向：${esc(p.directions.join(" / "))}】</div>`
                 : "";
               const tagsHtml = (p.tags || []).map(t => {
-                const w = (t === "offline-only" || t === "no-code-yet") ? " warn" : "";
+                const w = (t === "offline-only" || t === "no-code-yet")
+                  ? " warn"
+                  : (t === "frontier-explore" ? " explore" : "");
                 return `<span class="r-tag${w}">${esc(t)}</span>`;
               }).join("");
               const backlistHtml = (p.backlist_evidence && p.backlist_evidence.length)

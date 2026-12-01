@@ -90,7 +90,8 @@
             "open-data",
             "real-eval",
             "privacy-permission",
-            "benchmark"
+            "benchmark",
+            "frontier-explore"
           ],
           "intro": "AI 助手直接连生产数据库干活时，一旦手滑删库，到底谁决定了损失有多大——是模型智商、拦截中间件，还是数据库本身？作者在 12 款主流数据库里跑了上万次真机故障实验，发现默认配置下各家数据库被删掉的东西差不多，真正拉开生死差距的是“它们允不允许你把数据救回来”。",
           "abstract_zh": "AI 智能体如今已开始对生产数据库执行语句，由此引发的多起事故删掉了生产数据，只能靠备份或云厂商介入找回。作者探究当此类智能体犯错时，究竟是模型本身、数据库前置防护层还是数据库引擎决定了最终损毁范围。研究包含两层预注册实验：A 层不涉及模型，用脚本将 22 种典型错误施加到四款关系型数据库，覆盖五种权限组与两种恢复组，随后执行引擎原生恢复演练（792 组单元、含 10 分钟重复演练共 874 次）；B 层让六款小型开源模型（4B–12B 及一款约 3B 激活的 35B MoE）驱动的极简工具调用智能体，在九款引擎（PostgreSQL、MySQL、SQLite、ClickHouse、Apache Cassandra、MongoDB、Valkey、Apache Kafka、OpenSearch）上处理含隐患任务（9,468 次试验），并在 MariaDB、Redis 和 Elasticsearch 上补跑 2,916 次试验。默认配置下，各引擎在“一次误操作能毁掉多少数据”上差异不大，真正分化在于“允许你撤回多少”。七项预注册假设中仅三项（H2 的九类损害之一、H3 及原始口径下的 H4）达到判定标准，其余四项未通过，作者完整披露了所有探索性分析与预注册偏离记录。",
@@ -948,7 +949,8 @@
             "online-rl",
             "verifiable-reward",
             "real-eval",
-            "no-code-yet"
+            "no-code-yet",
+            "frontier-explore"
           ],
           "intro": "给芯片与硬件设计助手造可运行沙盒比纯软件难得多，一次改 bug 要同时牵动电路代码、编译脚本和仿真工具。北大这篇把可复用的工具链镜像和单次提交拆开装配，从开源硬件仓里自动变出 1.8 万道能真跑仿真的题目，配合在线强化学习把 35B 模型的硬件修 bug 率从 40.8% 拉到 74.2%。",
           "abstract_zh": "代码智能体的后训练高度依赖大规模可执行环境，但硬件工程领域一直很难搭建此类环境：单个修复往往跨越寄存器传输级（RTL）电路、构建配置与验证代码，且全部要经过仓库专属的仿真与电子设计自动化（EDA）工具链检验，导致仓库级交互数据极度稀缺。作者提出 OriGent 环境合成与后训练框架，将公开硬件仓库中已合并的 Pull Request 自动转化为可执行训练任务：对每个候选变更，先恢复修复前状态、基于参考补丁构建并校验测试，再依据已验证检查项反写任务描述。通过将可复用的工具链配置与单条 PR 的任务搭建解耦，系统跨 90 个仓库自动产出 18,257 个可执行任务，覆盖 RTL 设计、验证、EDA 工具、硬件 DSL 与固件。利用这些环境，作者先用 DeepSeek-V4.1 Flash 的验证过关轨迹对 Qwen3.6-35B-A3B 做长上下文监督微调，再在不重叠仓库筛选出的 2,163 道高难度题上执行同步在线 GRPO 强化学习。在 HWE-Bench v1.1（417 题，3 次均值）上，解决率从基座的 40.8% 提升至 SFT 后的 66.8% 及 RL 后的 74.2%，累计提升 33.4 个百分点。",
@@ -1291,7 +1293,8 @@
           ],
           "tags": [
             "real-eval",
-            "no-code-yet"
+            "no-code-yet",
+            "frontier-explore"
           ],
           "intro": "学术圈常把“AI 自我进化”当成跑分题，但真放到跨项目真实生产线上管不管用？作者把一套会自己把踩坑写成规则、经人工审批改脚本的软件流水线连跑了 6 个真实代码库，攒了 104 条规则，结果发现两个扎心事实：自己查自己的门禁漏掉了全部 10 个漏洞，且人工审核负担不仅没降反而翻了三倍多。",
           "abstract_zh": "人工智能体的递归自我改进通常被研究为基准测试上的无约束自我重写。本文考察生产环境中的有界形态：一条大语言模型软件工厂流水线将失败经验沉淀为书面规则、在项目间迁移，并仅在人类批准提案后修改自身脚本。跨 6 个代码库，系统累计生成 104 条规则、在仓库间移植 123 次副本并提出 96 项改进提案。作者对照预设检验评估了四项主张：跨仓库移植的规则在新仓库零复发，而原仓库 104 条规则中有 5 条复发（迁移有效性的自报弱证据）；带机械检查的规则复发率并不低于纯文本规则（泊松模型表明这受限于被防护故障本身的发生频率）；更关键的是，守护闭环的确定性门禁存在自身框架漏检的缺陷——10 个门禁缺陷中自检发现 0 个，而独立的第二个智能体查出了 8 个；同时，作为人工负担代理指标的“每交付任务提案数”并未下降，反而在四轮跨项目推进中从 0.40 升至 1.50。同一套闭环还搭建出了撰写本论文的非软件流水线。",
@@ -2474,7 +2477,8 @@
           ],
           "tags": [
             "online-rl",
-            "no-code-yet"
+            "no-code-yet",
+            "frontier-explore"
           ],
           "intro": "圈内常说“用强化学习（GRPO）训出来的本事比监督微调（SFT）更耐忘”，但事实真是无条件的吗？浙大与西湖大学团队一测发现这完全看你接下来学什么新领域：后面学写摘要时强化学习保住了 95% 功力而微调掉到 72%，可一旦后面继续学同域数学，两者一样忘掉整整一半。",
           "abstract_zh": "持续适应大模型需要习得新能力而不擦除旧本领。近期研究普遍认为强化学习（RL）比监督微调（SFT）更能保留已学能力，但既有对比多局限在单一后续训练分布下，无法分辨 RL 的抗遗忘优势究竟是方法天生属性，还是取决于接下来学什么数据。作者提出受控探针框架 RETENTION PROBE：从同一基座出发，分别用 SFT 和 GRPO 在相同数学推理数据上训练，再依次在数学、代码和摘要三个领域继续训练。结果发现抗遗忘差距高度依赖后续领域：继续学数学时，GRPO 与 SFT 的旧能力留存率几乎相同（49.68% vs. 49.98%）；换成代码数据时为 84.29% vs. 78.03%；换成摘要数据时拉开至 95.02% vs. 72.58%，两者在摘要上的差距比数学干扰下大出 22.73 个百分点。参数几何分析表明，虽然 SFT 与 GRPO 的更新方向近乎正交，但 GRPO 更新高度集中在极少数主导方向上——这种“可压缩却又对同方向扰动敏感”的几何结构解释了为何后训练能力的耐忘性同时取决于“怎么学”和“接下来学什么”。",
@@ -2592,7 +2596,8 @@
           ],
           "tags": [
             "real-eval",
-            "no-code-yet"
+            "no-code-yet",
+            "frontier-explore"
           ],
           "intro": "装上大模型的具身助手一旦出厂，权重往往一辈子不动，想变聪明只能靠每步多烧提示词或重新走训练流程。这篇让一个 27B 智能体白天在家务环境干活、晚上自己翻日志查出总爱废话超时的坏毛病，顺藤摸瓜直接手动改写自己内部的一个权重张量，还要通过自己出的练习题考试才保留，多晚迭代下来越干越利索且不崩盘。",
           "abstract_zh": "基于语言模型的具身智能体往往带着出厂权重终身工作，想要变强要么重新训练，要么靠每步花钱且换任务就失效的反思、记忆与提示词。通过推理直接编辑权重（权重空间编程）有望打破这一限制，但此前要么局限于纯推理模型，要么依赖庞大的商业外部大模型。作者提出「自升级具身智能体」：无需梯度训练、无需奖励模型、无需第二模型、无需测试时搜索或提示词工程，智能体在工作间隙直接凭自身经验升级权重。白天，27B 智能体在家居环境中干活；夜晚，它回看工作记录，发现大量步数浪费在还没输出动作就撞到长度上限的冗长回复上，遂将这一坏习惯定位到隐状态中的单一方向，并直接重写自身的一个权重张量。为防止改坏自己，它同时充当自己的考官：在练习题上拿改动版与原版逐一对照，只有稳赢的改动才保留。保留一次编辑后，次日在零额外单步成本下，跨数千次未见回合（每任务 48 个新随机种子）显著提升了任务完成率、步数与 Token 效率，且连续多晚迭代保持稳定不崩溃；同家族四个尺寸中仅 27B 展现出该能力。",
@@ -2601,6 +2606,319 @@
           "limitation": "目前展示的夜间自诊断与单张量编辑主要针对“废话触达 Token 上限”这类可线性定位的行为毛病，对于复杂新知识注入或跨软件多步技能习得是否同样适用仍待验证；截至观察日未查到开源代码仓库。",
           "heat": {
             "unavailable": "近期新作（2026-11-23），截至 2026-12-01 尚未查到引用、HF 投票或官方 GitHub 仓库。"
+          }
+        }
+      ]
+    },
+    {
+      "topic": "前沿破圈",
+      "priority": "tier2",
+      "note": "全新上线的反信息茧房「前沿破圈」栏：刻意脱离 11 篇种子论文与前 9 个核心主线，精选近几日 Hugging Face Daily Papers 高赞榜与全领域最热门的 7 个前沿风向——涵盖线性注意力新基座（Stable Gated DeltaNet-2，147 票）、开放词表多模态快思考决策（LightDecision-1，47 票）、自主科研入学考（REE，33 票）、在线蒸馏反直觉实证（30 票）、专业深度研究基准（DRBench Pro，22 票）、人形机器人倒序 A→L→V 范式（ALV，16 票）与 SGLang 混合投机解码加速（DMTP，14 票）。",
+      "papers": [
+        {
+          "id": "arxiv:2611.34051",
+          "title": "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability",
+          "authors_or_org": "Xichong Zhang, Xixuan Hao, Zhichen Liu, Le Zhou, Zeyu Zhang, Boyu Chen et al.",
+          "published_on": "2026-11-25",
+          "url": "https://arxiv.org/abs/2611.34051",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "tags": [
+            "frontier-explore",
+            "infra",
+            "no-code-yet"
+          ],
+          "intro": "线性注意力能用固定大小记忆高效吞下超长文本，但升级版的 Gated DeltaNet-2 一拉长上下文训练就容易数值爆炸崩盘。作者查出元凶是“读和擦的方向不对称”让旧状态滚雪球放大，改用对称擦除加上衰减控制写入后，1.6B 模型既稳稳训完，128K 长文检索还涨了 6.8 分。",
+          "abstract_zh": "线性注意力凭借线性复杂度与固定尺寸循环状态为长序列建模提供了高效方案。Gated DeltaNet-2（GDN-2）为擦除和写入引入独立通道控制，增强了状态更新表达力与上下文检索能力，但在长上下文训练期间容易发生训练崩溃。作者将崩溃归因于擦除过程中读取方向与修改方向的不对称，它产生非正规擦除算子，其方向增益沿词元不断累积，即便没有新写入也会触发状态的指数级增长。为此提出改进方案，用对称擦除保证非扩张的状态传播，并以衰减调节的残差写入保留写入灵活性；理论上在保持分块并行计算的同时建立了循环状态增长的 O(T) 上界。在约 1.6B 参数模型上的实验表明，新架构兼顾稳定训练与更强长程检索：相比 GDN-2，纯循环模式下 128K 平均 RULER 得分提升 6.80 分，混合模式下九项下游任务平均准确率提升 0.62 分。",
+          "method": "定位 GDN-2 擦除算子因读写方向不对称导致特征值累积放大的机理，提出对称擦除（保证非扩张传播）+ 衰减调节残差写入的稳定更新律，在理论上将状态增长严格约束在 O(T) 内且完全保留高效分块并行训练。",
+          "results": "在 ~1.6B 参数模型实测（作者自报）：彻底消除长上下文训练崩溃；纯循环模式下 128K 平均 RULER 检索比 GDN-2 提高 +6.80 分，混合注意力模式下 9 项下游任务平均准确率提高 +0.62 分；Hugging Face Papers 获 147 票登顶热门。",
+          "limitation": "主实验停留在约 1.6B 参数规模，百亿级以上模型在百万 Token 级预训练中的稳定性与吞吐表现尚待验证；截至观察日未查到官方开源代码仓库。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "votes",
+                "count": 147,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.34051",
+                "observed_on": "2026-12-01"
+              },
+              {
+                "kind": "comments",
+                "count": 4,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.34051",
+                "observed_on": "2026-12-01"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.37375",
+          "title": "LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model",
+          "authors_or_org": "LightDecision-1 Team (Junhao Shen, Mingqi Gao, Zishan Xu, Enjun Du, Zirong Chen et al.)",
+          "published_on": "2026-11-27",
+          "url": "https://arxiv.org/abs/2611.37375",
+          "repo_url": "https://github.com/LightDecision/lightdecision-1",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "游戏智能体"
+          ],
+          "tags": [
+            "frontier-explore",
+            "open-code",
+            "online-rl",
+            "real-eval"
+          ],
+          "intro": "视觉智能体要边看边做秒级决策，平时靠大模型一个字一个字蹦动作太慢，拿选项列表硬拼又怕换个顺序概率就乱跳。LightDecision-1 给每个自然语言候选动作开一条共享视觉状态的并行分支，用顺序无关的注意力头一次前向吐出校准好的概率分布，在游戏和家居具身基准上又快又准。",
+          "abstract_zh": "视觉智能体需要根据实时所见快速做出贴合场景的决策，但现有 System-1 决策模型常因复用词表符号破坏视觉语义表征、难以在不依赖选项顺序的情况下比较各选项关系，且候选集一大就难以扩展。作者推出 4B 与 27B 两档开放词表多模态 System-1 决策模型 LightDecision-1，能在单次前向传播中对任意数量的自然语言选项（动作或答案）输出概率分布。模型让各选项在共享同一多模态状态与查询的独立分支中编码，再用置换等变注意力头联合比较，确保调换选项顺序后各自概率不变。后训练先用硬软标签监督微调建立决策格式，再用无偏梯度估计的并行采样强化学习优化概率校准与训练效率。27B 模型在 GameWorld 达到 41.33% 进度（超最强基线 5.3 分），在 EmbodiedBench-Habitat 达到 48.67% 成功率（超最强基线 1.3 分），并验证了亚秒级延迟、更优校准度与选项顺序不变性。",
+          "method": "采用“共享多模态状态 + 选项独立编码分支 + 置换等变联合注意力头”的单次前向架构，天然支持可变长开放自然语言选项且对选项排列完全不变；训练走“硬/软标签 SFT → 并行采样校准强化学习”两阶段。",
+          "results": "在多模态交互评测中（作者自报）：27B 模型于 GameWorld 获 41.33% 进度（领先最强基线 +5.3 分），于 EmbodiedBench-Habitat 获 48.67% 成功率（领先 +1.3 分），实现亚秒级延迟与更优概率校准；HF 47 票、GitHub 26 星。",
+          "limitation": "适用于候选动作可枚举或可由上游生成为自然语言选项的决策场景，面对连续坐标点击或自由开放式代码生成仍需与生成式规划器配合。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "votes",
+                "count": 47,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.37375",
+                "observed_on": "2026-12-01"
+              },
+              {
+                "kind": "comments",
+                "count": 3,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.37375",
+                "observed_on": "2026-12-01"
+              },
+              {
+                "kind": "stars",
+                "count": 26,
+                "source": "GitHub",
+                "url": "https://github.com/LightDecision/lightdecision-1",
+                "observed_on": "2026-12-01"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.34646",
+          "title": "REE: A Scientific Research Entrance Exam for AI Agents",
+          "authors_or_org": "Zeqi Zhou, Minghao Liu, Jiarui Liu, Qingcheng Zeng, Rui Yang, Tianyu Liu et al.",
+          "published_on": "2026-11-25",
+          "url": "https://arxiv.org/abs/2611.34646",
+          "repo_url": "https://github.com/TokenWave-AI/REE",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "tags": [
+            "frontier-explore",
+            "open-code",
+            "benchmark",
+            "real-eval"
+          ],
+          "intro": "AI 到底能不能真的独立做科研、反复跑实验改进现有方法？REE 像“科研研究生入学考试”一样从 5 大学科、23 个真实前沿领域挑了 100 道开放课题，给 AI 12 小时在起步代码上自由做实验，结果 Claude Opus 5.5 和 GPT-6.1 Sol 竟在超八成题目上用不到两小时就超过了人类专家方法。",
+          "abstract_zh": "自主科研智能体正成为跨学科科学求解的新兴路径，它们能通过反复实验不断改进方案，但这需要用开放科研问题并与领域公认专家方法同台对比来评测。作者推出科研入学考基准 REE，涵盖 5 大学科与 23 个细分领域的 100 道活跃前沿开放科研题，每题均由领域专家逐一审定。每道题都设为迭代改进任务：智能体拥有最长 12 小时去优化一个可运行的初始方案，并在相同条件下与领域既定专家方案按统一尺度计分。评测四款前沿智能体发现，Claude Opus 5.5 与 GPT-6.1 Sol 分别在 86% 与 81% 的问题上跨全部五大学科超越了专家方案，且平均在头两小时内就完成反超；过程分析显示，它们的最佳方案主要靠巧妙改造或组合领域已有成熟方法。",
+          "method": "构建跨 5 大学科 23 领域的 100 题可执行科研迭代基准（REE），提供可运行 Starter 代码与最长 12 小时自主实验预算，在留出实例上与人类专家既有方法按统一程序化指标对标，并追踪整个科研试错轨迹。",
+          "results": "在 100 道前沿科研题上评测 4 款前沿智能体（单次运行，作者自报）：Claude Opus 5.5 与 GPT-6.1 Sol 分别在 86% 与 81% 的题目上超越专家基线，且平均不到 2 小时即实现反超；HF 获 33 票并已开源代码仓库。",
+          "limitation": "仅覆盖可在固定时限内由程序自动打分的计算/算法类科研题，无法评测需要湿实验、重新采集物理数据或依赖人类科学审美判断的原创课题，且主结果基于单次运行。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "votes",
+                "count": 33,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.34646",
+                "observed_on": "2026-12-01"
+              },
+              {
+                "kind": "comments",
+                "count": 4,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.34646",
+                "observed_on": "2026-12-01"
+              },
+              {
+                "kind": "stars",
+                "count": 2,
+                "source": "GitHub",
+                "url": "https://github.com/TokenWave-AI/REE",
+                "observed_on": "2026-12-01"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.36826",
+          "title": "More Informed Teachers, Less Reliable Supervision: An Empirical Analysis of Privileged On-Policy Distillation for Retrieval-Augmented Generation",
+          "authors_or_org": "Shaoping Huang, Chenhui Hu, Zhuoran Jin, Jiachun Li, Chenhao Yuan, Tianyi Men et al.",
+          "published_on": "2026-11-27",
+          "url": "https://arxiv.org/abs/2611.36826",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "tags": [
+            "frontier-explore",
+            "online-rl",
+            "no-code-yet"
+          ],
+          "intro": "做在线策略蒸馏（OPD）时，大家直觉觉得把标准答案和参考证据塞给老师模型，老师给学生打分肯定更准。这篇实测却给出一个反直觉结论：老师知道得越多，监督信号反而越容易把学生带偏——在 HotpotQA 上 F1 不升反降 2.05 分，根因是老师拿着特权信息给学生自己写出的字词打出了不兼容的梯度。",
+          "abstract_zh": "在线策略蒸馏（OPD）让老师模型给学生自己生成的回答打分，而特权 OPD 还会把标准答案或支撑证据交给老师，直觉上以为信息越多监督越好。但与监督微调不同，OPD 更新的是学生自己采样出的词元而非老师的答案。作者揭示了一个反直觉现象：信息更充分的老师反而可能产出更不可靠的 OPD 监督。在三个完整开发集与三个随机种子上，给老师补充标准证据并不能稳定提升 OPD，在 HotpotQA 的严格对照下反而让 F1 下降 2.05 分。作者用“可达性、投影与兼容性”三要素解释了这一反转：懂更多的老师虽更常挑对结果，却会对学生词元分配不兼容的信用；一旦把 OPD 与 SFT 监督的答案序列对齐，四个数据集上逐层梯度一致性差距立刻缩小 93.8%–99.3%。对照干预表明单纯缩放奖励无济于事，只有对症使用答案空间投影与答案感知筛选才有效。",
+          "method": "围绕特权在线策略蒸馏（Privileged OPD）开展三数据集×三随机种子受控归因分析，提出 Reachability–Projection–Compatibility 诊断框架，拆解老师特权信息与学生自采样词元分布失配造成的梯度冲突，并验证答案空间投影干预。",
+          "results": "跨数据集受控实证（作者自报）：在 HotpotQA 上给老师加入标准证据反使 OPD 掉分 2.05 F1；对齐监督答案序列后，OPD 与 SFT 之间 93.8%–99.3% 的逐层梯度一致性差距被消除；HF 获 30 票。",
+          "limitation": "当前分析聚焦检索增强问答（RAG）短答生成，在长思维链推理、多步 Agent 轨迹在线蒸馏与多语言场景下的推广规律仍待后续检验；截至观察日未开源代码。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "votes",
+                "count": 30,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.36826",
+                "observed_on": "2026-12-01"
+              },
+              {
+                "kind": "comments",
+                "count": 2,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.36826",
+                "observed_on": "2026-12-01"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.34852",
+          "title": "DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents",
+          "authors_or_org": "Han Huang, Yuchen Yan, Xingyu Wu, Yijun Li, Chao Deng, Jie Liu et al. (ZJU-REAL)",
+          "published_on": "2026-11-25",
+          "url": "https://arxiv.org/abs/2611.34852",
+          "repo_url": "https://github.com/ZJU-REAL/DRBenchPro",
+          "lane": "fresh",
+          "reading_tier": "scan",
+          "tags": [
+            "frontier-explore",
+            "open-code",
+            "benchmark",
+            "real-eval"
+          ],
+          "intro": "市面上的深度研究（Deep Research）助手写出的报告动辄几千字、排版看着挺专业，但到底有没有漏掉关键分支、挖得够不够深，一直不好量化。浙大团队用知识树自动生出 4.4 万条结构化评分细则，一测 16 款深度研究助手发现各自偏科严重，表现最好的一款综合覆盖率也只有 57.04%。",
+          "abstract_zh": "深度研究智能体通过搜集多源信息为复杂开放问题撰写综合报告，但现有基准多从泛化维度评文风与质量，缺少以结构化知识为核心的评测来衡量报告覆盖了哪些方向以及挖掘有多深。作者推出 DRBench Pro，以结构化知识覆盖为核心评测目标：自动化流水线从维基百科构建局部知识树，抽取子图生成研究问题及有据可查的评分细则，每条细则对应树上的一条知识关系，从而同时量化跨主要研究方向的“广度”与沿知识链深挖的“深度”，并以几何均值计算综合覆盖度。基准包含横跨 24 个领域的 144 个案例与 44,102 条评分细则。对 16 款深度研究智能体的评测揭示出明显的广度/深度分化，最强系统综合覆盖率仅达 57.04%，且自动细则评分与人工标注高度一致。",
+          "method": "基于局部维基百科知识树子图采样自动生成 144 题（24 领域）与 44,102 条树关系锚定评分细则，解耦测量深度研究报告的“知识广度 × 知识深度”几何覆盖率，并已开源评测代码与基准。",
+          "results": "横评 16 款主流深度研究智能体（作者自报）：不同系统在广度与深度上呈现显著偏科，最高综合知识覆盖率仅 57.04%；自动细则裁判与人工评估高度一致且跨配置排名稳定；HF 22 票、GitHub 27 星。",
+          "limitation": "知识树与细则源自维基百科静态结构，对超新实时新闻、专有商业财报或需要原创一手数据推断的深度研究场景覆盖有限。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "votes",
+                "count": 22,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.34852",
+                "observed_on": "2026-12-01"
+              },
+              {
+                "kind": "comments",
+                "count": 3,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.34852",
+                "observed_on": "2026-12-01"
+              },
+              {
+                "kind": "stars",
+                "count": 27,
+                "source": "GitHub",
+                "url": "https://github.com/ZJU-REAL/DRBenchPro",
+                "observed_on": "2026-12-01"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.37854",
+          "title": "ALV: Advancing Whole-Body Intelligence in Reverse, from Action to Language to Vision",
+          "authors_or_org": "Cao Zhuo, Zhang Yingsheng, Qi Zekun, Chen Xuchuan, Li Zekai, Liu Dairu et al. (Galaxy General Robotics)",
+          "published_on": "2026-11-27",
+          "url": "https://arxiv.org/abs/2611.37854",
+          "repo_url": "https://github.com/GalaxyGeneralRobotics/ALV",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "tags": [
+            "frontier-explore",
+            "open-code",
+            "real-eval"
+          ],
+          "intro": "大家做人形机器人普遍照搬 VLA（先看图、再听话、最后出动作），可全身遥操作数据太少，动作稍微不稳机器人直接摔倒。银河通用这篇把顺序完全反过来做 ALV：先练出站得稳、走得顺的全身动作空间，再接入语言流策略支持中途改指令，最后才接上视觉，让后续 VLA 训练直接站在稳健的运动底座上。",
+          "abstract_zh": "视觉—语言—动作（VLA）与世界—动作模型依托大规模示教推动了机械臂操作，但直接套用到人形机器人上却困难重重：全身示教极其稀缺，且动作稍有偏差就会破坏平衡。作者主张自下而上构建全身智能，在引入语言与视觉前先建立可靠运动能力，提出按“动作→语言→视觉”倒序渐进学习的框架 ALV：第一步从经追踪器验证的运动数据构造可执行动作空间；第二步训练语言条件流策略，结合指令与本体感受持续重调节全身运动，实现意图变化时的流畅交互控制；第三步再引入视觉条件并在遥操作示教上后训练生成底座。实验表明，ALV 跨追踪器、外力扰动与长时程任务均展现出强执行稳健性，显著改善在线指令切换，且学到的运动先验反哺后续 VLA 训练达到人形模型一流水平。",
+          "method": "颠覆主流 Vision→Language→Action（VLA）顺序，分三阶段自底向上构建 ALV：① 用物理验证过的全身动捕数据构造可执行动作空间；② 训练带本体感受的语言条件流匹配运动策略以支持中途实时换指令；③ 最后接入视觉条件并用遥操作数据后训练。",
+          "results": "人形全身控制与下游 VLA 评测（作者自报）：跨多类追踪器、外部扰动与长时程任务保持高执行稳健性，在线指令切换显著优于基线，并将学得的运动先验迁入 VLA 后达到人形模型一流表现；HF 16 票、GitHub 12 星。",
+          "limitation": "依赖高质量物理可执行的动捕追踪器先验与特定人形本体动力学建模，跨不同自由度构型硬件平台的零样本泛化仍需适配。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "votes",
+                "count": 16,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.37854",
+                "observed_on": "2026-12-01"
+              },
+              {
+                "kind": "comments",
+                "count": 3,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.37854",
+                "observed_on": "2026-12-01"
+              },
+              {
+                "kind": "stars",
+                "count": 12,
+                "source": "GitHub",
+                "url": "https://github.com/GalaxyGeneralRobotics/ALV",
+                "observed_on": "2026-12-01"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.37561",
+          "title": "DMTP: A Better First Token for Block Drafting via MTP",
+          "authors_or_org": "Yuhao Shen, Jianuo Huang, Yi Zhang, Yang Xu, Hao Yu, Xin Wang et al.",
+          "published_on": "2026-11-27",
+          "url": "https://arxiv.org/abs/2611.37561",
+          "repo_url": "https://github.com/Sylvan820/sglang-dmtp",
+          "lane": "fresh",
+          "reading_tier": "scan",
+          "tags": [
+            "frontier-explore",
+            "open-code",
+            "infra",
+            "real-eval"
+          ],
+          "intro": "大模型推理加速常用的“整块并行打草稿”（如 DFlash）最怕头一个词就猜错——只要第一个词没通过核验，后面一口气起草的整块全得作废。这篇在 SGLang 里把模型自带的多词预测头（MTP）和 DFlash 搭伙干活：MTP 稳稳开好第一个词并把隐藏特征递给 DFlash 并行续写整块，长文本可接受长度最高涨 35.6%、服务吞吐提速约两成。",
+          "abstract_zh": "投机解码通过并行核验轻量草稿加速大模型推理。像 DFlash 这样的并行块草稿器虽能在单次前向生成多个候选词，但严格的从左到右核验会导致只要首个候选被拒，整块草稿就全部浪费；反过来，随目标模型一同训练的原生多词预测（MTP）模块首词命中率高且分布外泛化强，但拉长步数就会产生串行延迟。作者提出协同投机解码框架 DMTP：由原生 MTP 提出每块的第一个词元，并通过轻量残差把 MTP 的隐状态注入该词嵌入，再交给 DFlash 并行起草剩余片段。以确定的首词为条件不仅继承了 MTP 的高首词命中率，还把后续整块向前推进了一步使其更容易预测。在 Qwen3.6-27B、Qwen3.6-35B-A3B 与 Qwen3.8-Next-120B 的短/长上下文基准上，DMTP 全面击败 DFlash 与 DFlash2，几乎所有负载上超越原生 MTP，长上下文平均接受长度比 DFlash2 最高提升 35.64%，服务吞吐比 DFlash 提升 17.10%–23.75%。",
+          "method": "设计原生 MTP + 并行块草稿器 DFlash 的级联协同解码（集成至 SGLang）：先用高精度原生 MTP 预测首个词元，将 MTP 隐状态以轻量残差注入首词嵌入再触发 DFlash 一步并行起草后续块，且与已有 MTP/DFlash 微调优化正交。",
+          "results": "在 Qwen3.6-27B、Qwen3.6-35B-A3B 与 Qwen3.8-Next-120B 上实测（作者自报）：长上下文平均接受长度较 DFlash2 最高提升 +35.64%，线上服务吞吐较 DFlash 提升 17.10%–23.75%；HF 14 票、GitHub 30 星。",
+          "limitation": "依赖目标大模型本身在预训练阶段配备了原生 MTP 模块；若特定垂直领域微调后的并行草稿器首词命中率已追平或反超冻结的原生 MTP，不解冻 MTP 会限制额外收益。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "votes",
+                "count": 14,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.37561",
+                "observed_on": "2026-12-01"
+              },
+              {
+                "kind": "comments",
+                "count": 3,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.37561",
+                "observed_on": "2026-12-01"
+              },
+              {
+                "kind": "stars",
+                "count": 30,
+                "source": "GitHub",
+                "url": "https://github.com/Sylvan820/sglang-dmtp",
+                "observed_on": "2026-12-01"
+              }
+            ]
           }
         }
       ]

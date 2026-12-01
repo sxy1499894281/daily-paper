@@ -340,6 +340,40 @@
         "real-eval",
         "open-code"
       ]
+    },
+    {
+      "id": "frontier-radar",
+      "name": "前沿破圈",
+      "priority": "tier2",
+      "target_papers": [4, 7],
+      "max_papers": 10,
+      "focus": "刻意脱离 11 篇种子论文与前 9 个核心主线，追踪当下整个 AI 领域最热门、最前沿、大家正在攻关的新方向与新范式：包括但不限于推理与测试时扩展、新基座架构（扩散语言模型/线性注意力/新 MoE）、后训练与对齐新机制、AI for Science 与自主科研、原生全模态理解生成、具身 VLA 与推理加速系统。优先收录 Hugging Face Daily Papers 高赞热门和重磅开源技术报告，避免陷入信息茧房。",
+      "anchors": [
+        "DeepSeek-R1",
+        "Test-Time Scaling",
+        "Diffusion LLM",
+        "Native Omni",
+        "AI Scientist",
+        "VLA",
+        "Mechanistic Interpretability"
+      ],
+      "arxiv_queries": [
+        "(\"test-time scaling\" OR \"test-time compute\" OR \"reasoning model\" OR \"latent reasoning\") AND (LLM OR RL)",
+        "(\"diffusion language model\" OR \"masked diffusion\" OR \"linear attention\" OR \"state space model\") AND (scaling OR LLM)",
+        "(\"AI scientist\" OR \"autonomous research\" OR \"scientific discovery\" OR \"native omni\") AND (LLM OR agent OR multimodal)"
+      ],
+      "hard_exclusions": [
+        "已被前 9 个核心主题主栏收录的论文（本栏专收脱离主线的新方向）",
+        "无实验验证的纯观点短评或纯营销通稿"
+      ],
+      "soft_tags": [
+        "frontier-explore",
+        "open-code",
+        "open-data",
+        "benchmark",
+        "infra",
+        "real-eval"
+      ]
     }
   ]
 }

@@ -30,7 +30,9 @@ description: Portable daily paper curation, verification, and bookshelf publishi
    - 标题、作者、日期、方法、实验数字、热度必须核验一手来源（arXiv / OpenReview / 论文集 / 官方项目页 / OpenAlex / HF Papers / GitHub）。查不到就明说，缺项不算 0。
 4. **偏好配置化与反馈闭环**：
    - 每次运行前必须读取 `profile/taste.json`、`profile/topics.json`、`profile/watchlist.json` 和 `profile/feedback.jsonl`；永远以 `profile/` 中的最新配置为准，不要凭记忆假设主题列表或偏好权重。
-   - **跨主题黄金交叉带加权**：一篇文章常同时涉及多个主题。凡是命中 `profile/taste.json` 中 `cross_topic_sweet_spots`（特别是跨 2 个及以上主题）或直接呼应 `seed_papers` 痛点的论文，优先归入 `deep` 深度精读，并作为今日首推（`lead`）重点候选；未命中的贴题新作仍按高召回原则收入 `scan` 速览。
+   - **跨主题黄金交叉带加权与反信息茧房（70/30 平衡）**：一篇文章常同时涉及多个主题。凡是命中 `profile/taste.json` 中 `cross_topic_sweet_spots`（特别是跨 2 个及以上主题）或直接呼应 `seed_papers` 痛点的论文，优先归入 `deep` 深度精读，并作为今日首推（`lead`）重点候选；**但绝不能只推种子论文周边**——严格执行 `profile/taste.json` 中的 `exploration_policy`（约 70% 主线靶心 + 30% 脱离种子论文的前沿扩展）：
+     - 在前 9 个核心主题内，每栏尽量保留 1–2 篇非种子脉络的新范式或高热度工作（可打 `frontier-explore` 标签）；
+     - 每天必须填充第 10 栏 **`前沿破圈`（Frontier Radar）**，专门收录 4–7 篇脱离 11 篇种子论文与前 9 个方向、当前 AI 社区最热门或正在兴起的前沿工作（优先 Hugging Face Daily Papers 高赞榜与重磅开源技术报告）。
 
 ## 标准执行流程（6 步）
 

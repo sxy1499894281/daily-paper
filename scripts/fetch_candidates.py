@@ -482,11 +482,26 @@ def main() -> int:
 
     if not args.skip_hf:
         print(f"[hf] fetching {args.hf_days} day(s) ending {target_date.isoformat()}", file=sys.stderr)
-        for r in fetch_hf_daily_papers(target_date, lookback_days=args.hf_days):
+        hf_rows = fetch_hf_daily_papers(target_date, lookback_days=args.hf_days)
+        hf_rows.sort(key=lambda x: ((x.get("hf") or {}).get("votes") or 0), reverse=True)
+        has_frontier_topic = any(t.get("id") == "frontier-radar" or t.get("name") == "前沿破圈" for t in topics)
+        frontier_topic_name = next(
+            (t["name"] for t in topics if t.get("id") == "frontier-radar" or t.get("name") == "前沿破圈"),
+            "前沿破圈",
+        )
+        frontier_added = 0
+        for r in hf_rows:
             matched, _ = match_topics_for_text(f"{r['title']} {r['abstract']}", topics, watchlist)
-            if matched:
-                for m_topic in matched:
+            core_matched = [m for m in matched if m != frontier_topic_name]
+            if core_matched:
+                for m_topic in core_matched:
                     merge_candidate(r, topic_name=m_topic)
+            elif has_frontier_topic:
+                votes = (r.get("hf") or {}).get("votes") or 0
+                if frontier_added < 20 or votes >= 10:
+                    r["frontier_explore"] = True
+                    merge_candidate(r, topic_name=frontier_topic_name)
+                    frontier_added += 1
 
     # Secondary topic tagging, benchmark detection, taste sweet-spot scoring, and archive dedup flags
     tier_rank = {t["name"]: (0 if t.get("priority") == "tier1" else 1) for t in topics}
@@ -500,6 +515,10 @@ def main() -> int:
         hit_spots, taste_score = score_taste_alignment(full_text, c["matched_topics"], taste)
         c["matched_sweet_spots"] = hit_spots
         c["taste_score"] = taste_score
+        if "前沿破圈" in c["matched_topics"] or (c.get("taste_score", 0) == 0 and ((c.get("hf") or {}).get("votes") or 0) >= 8):
+            c["frontier_explore"] = True
+        else:
+            c.setdefault("frontier_explore", False)
         c["already_archived"] = (
             c["id"].lower() in arch_ids
             or normalize_title(c["title"]) in arch_titles
@@ -507,12 +526,13 @@ def main() -> int:
         )
         c["top_tier"] = min((tier_rank.get(t, 2) for t in c["matched_topics"]), default=2)
 
-    # Sort non-archived first, then cross-topic taste sweet-spot score, Tier 1, recency, and signals
+    # Sort non-archived first, then cross-topic taste sweet-spot score, HF community traction, Tier 1, recency
     ordered = sorted(
         candidates.values(),
         key=lambda c: (
             1 if c["already_archived"] else 0,
             -(c.get("taste_score", 0)),
+            -(((c.get("hf") or {}).get("votes") or 0) // 10),
             c["top_tier"],
             c.get("published_on", "") < (target_date - dt.timedelta(days=7)).isoformat(),
             -(len(c["matched_benchmarks"]) + (1 if c.get("repo_urls") else 0) + (1 if c.get("hf") else 0)),
@@ -520,12 +540,18 @@ def main() -> int:
     )
 
     if args.enrich_limit > 0:
-        enriched = 0
-        for c in ordered:
-            if c["already_archived"]:
-                continue
-            if enriched >= args.enrich_limit:
-                break
+        # Reserve ~30% of enrichment budget for off-seed frontier/trending candidates so taste_score never starves them
+        unarchived = [c for c in ordered if not c["already_archived"]]
+        explore_quota = max(5, int(args.enrich_limit * 0.3))
+        explore_pool = sorted(
+            [c for c in unarchived if c.get("frontier_explore") or "前沿破圈" in c.get("matched_topics", [])],
+            key=lambda c: (-(((c.get("hf") or {}).get("votes") or 0)), -(1 if c.get("repo_urls") else 0), c.get("published_on", "")),
+        )[:explore_quota]
+        explore_ids = {c["id"] for c in explore_pool}
+        exploit_pool = [c for c in unarchived if c["id"] not in explore_ids][: max(0, args.enrich_limit - len(explore_pool))]
+        to_enrich = exploit_pool + explore_pool
+
+        for c in to_enrich:
             signals: list[dict[str, Any]] = []
             hf = c.get("hf")
             if isinstance(hf, dict):
@@ -558,7 +584,6 @@ def main() -> int:
                 if gh:
                     signals.append(gh)
             c["prefetched_heat_signals"] = signals
-            enriched += 1
             time.sleep(0.15)
 
     summary_by_topic: dict[str, int] = {t["name"]: 0 for t in topics}

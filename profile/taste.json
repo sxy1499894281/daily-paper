@@ -161,6 +161,21 @@
   ],
   "ranking_rules": {
     "deep_priority": "命中任意一条 cross_topic_sweet_spots（尤其跨 2 个及以上主题）或直接回应 seed_papers 空白的新作，优先归入 deep 深度精读并作为今日首推（lead）重点候选。",
-    "high_recall_preserved": "未命中黄金交叉带但贴合 8 个主题之一的近期新作，依然按高召回原则收入 scan 速览，并用大白话导读让读者 3 秒自筛，不做过度拒稿。"
+    "high_recall_preserved": "未命中黄金交叉带但贴合 9 个核心主题之一的近期新作，依然按高召回原则收入 scan 速览，并用大白话导读让读者 3 秒自筛，不做过度拒稿。"
+  },
+  "exploration_policy": {
+    "name": "反信息茧房 · 脱离种子论文的前沿破圈机制",
+    "exploit_explore_ratio": "约 70% 围绕种子论文与 9 个核心主线深挖（Exploit），约 30% 主动脱离种子论文做跨方向前沿与热门扩展（Explore）。",
+    "within_core_topics": "在 9 个核心主题内，禁止因为 taste_score == 0 而埋没非种子脉络的新范式、高社区关注度（Hugging Face Daily Papers 高赞 / GitHub 热门）或大厂重磅技术报告；每栏尽量保留 1–2 篇脱离种子论文的前沿新视角，可打上 frontier-explore 标签。",
+    "cross_field_radar": {
+      "topic_name": "前沿破圈",
+      "daily_target": [4, 7],
+      "goal": "每天专门跳出 11 篇种子论文与 9 个核心主线，追踪整个 AI/ML 领域正在热议的前沿方向与新范式（如推理与测试时扩展、扩散语言模型/新基座架构、后训练与对齐新机制、AI for Science / 自主科研、原生全模态、具身 VLA、推理加速基础设施与机制可解释性等），防止视野局限在既有课题里。",
+      "preferred_signals": [
+        "Hugging Face Daily Papers 高赞热门（不限主题，按投票从高到低筛选脱离前 9 栏的高热作）",
+        "前沿实验室/顶会近期重磅技术报告或开源标杆",
+        "正在快速兴起的新问题定义、新架构或反直觉实证结论"
+      ]
+    }
   }
 }
