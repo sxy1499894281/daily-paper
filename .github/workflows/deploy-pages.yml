@@ -31,18 +31,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Validate all archived issues
+      - name: Validate example and archived issues
         run: |
+          python3 scripts/validate_issue.py examples/issue.json
           shopt -s nullglob
           files=(issues/*.json)
-          if [ ${#files[@]} -eq 0 ]; then
-            echo "No real issues yet; validating example issue."
-            python3 scripts/validate_issue.py examples/issue.json
-          else
-            for f in "${files[@]}"; do
-              python3 scripts/validate_issue.py "$f"
-            done
-          fi
+          for f in "${files[@]}"; do
+            python3 scripts/validate_issue.py --skip-profile-check "$f"
+          done
 
       - name: Render static bookshelf
         run: |

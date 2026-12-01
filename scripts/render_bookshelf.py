@@ -172,7 +172,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Inter", sans-serif;
       --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 
-      /* 8 pastel Morandi book cover hues */
+      /* 9 pastel Morandi book cover hues */
       --book-0: #dce5d7;
       --book-1: #ede3ce;
       --book-2: #dce3e8;
@@ -181,6 +181,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       --book-5: #ece5ce;
       --book-6: #d9e5dc;
       --book-7: #e8e0d7;
+      --book-8: #dce8e7;
     }
     [data-theme="dark"] {
       --bg: #151513;
@@ -209,6 +210,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       --book-5: #343023;
       --book-6: #243129;
       --book-7: #312c27;
+      --book-8: #243232;
     }
 
     * { box-sizing: border-box; }
@@ -387,8 +389,8 @@ HTML_TEMPLATE = r"""<!doctype html>
     }
     .books-row {
       display: grid;
-      grid-template-columns: repeat(8, minmax(100px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(var(--book-cols, 8), minmax(92px, 1fr));
+      gap: 9px;
       align-items: end;
       padding: 0 6px;
     }
@@ -433,6 +435,7 @@ HTML_TEMPLATE = r"""<!doctype html>
     .book-cover.c-5 { background: var(--book-5); }
     .book-cover.c-6 { background: var(--book-6); }
     .book-cover.c-7 { background: var(--book-7); }
+    .book-cover.c-8 { background: var(--book-8); }
 
     .book-en {
       font-size: 0.69rem;
@@ -1087,6 +1090,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       "游戏智能体": { en: "Game Agents", zh: "游戏智能体" },
       "World Model": { en: "World Model", zh: "世界模型" },
       "Personal Agent": { en: "Personal Agents", zh: "个人智能体" },
+      "Continual Learning": { en: "Continual Learning", zh: "持续学习" },
     };
 
     const STORAGE_KEY_STARS = "daily_paper_starred_v1";
@@ -1233,12 +1237,14 @@ HTML_TEMPLATE = r"""<!doctype html>
       prevIssueBtn.disabled = currentIdx >= ISSUES.length - 1;
       nextIssueBtn.disabled = currentIdx <= 0;
 
-      // Render 8 pastel book covers on wooden shelf
-      document.getElementById("booksRow").innerHTML = issue.sections.map((sec, idx) => {
+      // Render pastel book covers on wooden shelf (adapts cleanly to 8 or 9+ topics)
+      const booksRowEl = document.getElementById("booksRow");
+      booksRowEl.style.setProperty("--book-cols", String(issue.sections.length));
+      booksRowEl.innerHTML = issue.sections.map((sec, idx) => {
         const meta = TOPIC_META[sec.topic] || { en: sec.topic, zh: sec.topic };
         const isT1 = sec.priority === "tier1";
         return `
-          <a class="book-cover c-${idx % 8} ${idx === activeBookIdx ? "is-active" : ""}" href="#topic-${idx}" data-book-idx="${idx}">
+          <a class="book-cover c-${idx % 9} ${idx === activeBookIdx ? "is-active" : ""}" href="#topic-${idx}" data-book-idx="${idx}">
             <div class="book-en">${esc(meta.en)}</div>
             <div class="book-zh">${esc(meta.zh)}</div>
             <div class="book-foot">

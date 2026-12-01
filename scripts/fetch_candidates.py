@@ -374,6 +374,7 @@ def match_topics_for_text(text: str, topics: list[dict[str, Any]], watchlist: di
         "game-agent": ["game agent", "playtesting", "game benchmark", "minecraft", "starcraft", "nethack", "pokemon", "video game", "balrog"],
         "world-model": ["world model", "action world model", "state transition", "environment simulator", "next-state", "gui world", "digital world", "trajectory to world"],
         "personal-agent": ["personal agent", "personal assistant", "proactive assistant", "long-term memory", "user preference", "lifelong personalization", "mypcbench", "apprenticebench"],
+        "continual-learning": ["continual learning", "lifelong learning", "online adaptation", "continual adaptation", "test-time training", "catastrophic forgetting", "continual rl", "plasticity", "apprenticebench", "acurl", "onboarding", "skill retention"],
     }
     for t in topics:
         tid = t.get("id", "")

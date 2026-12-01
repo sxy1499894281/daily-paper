@@ -302,6 +302,39 @@
         "benchmark",
         "open-code"
       ]
+    },
+    {
+      "id": "continual-learning",
+      "name": "Continual Learning",
+      "priority": "tier1",
+      "target_papers": [3, 6],
+      "max_papers": 12,
+      "focus": "智能体与大模型的持续学习与终身适应：学徒式在线上手（onboarding）、测试时/部署后持续学习（TTT / online adaptation）、技能与记忆的无灾难性遗忘积累、界面或环境漂移适应、持续 RL 与可塑性保持。",
+      "anchors": [
+        "ApprenticeBench",
+        "ACuRL",
+        "EnvHarness",
+        "Work2Skill",
+        "TT-RSI"
+      ],
+      "arxiv_queries": [
+        "(\"continual learning\" OR \"lifelong learning\") AND (LLM OR VLM OR agent OR GUI OR \"computer use\")",
+        "(\"test-time training\" OR \"online adaptation\" OR \"continual adaptation\") AND (agent OR LLM OR policy)",
+        "(\"catastrophic forgetting\" OR \"plasticity\" OR \"continual RL\") AND (LLM OR RL OR agent)",
+        "(\"onboarding\" OR \"apprentice\" OR \"skill retention\" OR \"continual skill\") AND agent"
+      ],
+      "hard_exclusions": [
+        "仅限 CIFAR/ImageNet 等传统小模型静态图像分类增量学习且对大模型/智能体无直接启发的工作"
+      ],
+      "soft_tags": [
+        "online-rl",
+        "weight-update",
+        "skill-update",
+        "context-update",
+        "held-out-eval",
+        "real-eval",
+        "open-code"
+      ]
     }
   ]
 }

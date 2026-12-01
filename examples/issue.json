@@ -183,6 +183,12 @@
       "priority": "tier2",
       "note": "合成示例：不含该方向真实条目。",
       "papers": []
+    },
+    {
+      "topic": "Continual Learning",
+      "priority": "tier1",
+      "note": "合成示例：不含该方向真实条目。",
+      "papers": []
     }
   ]
 }

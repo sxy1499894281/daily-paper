@@ -58,7 +58,7 @@
       "name": "ApprenticeBench",
       "id": "web:apprenticebench",
       "url": "https://apprenticebench.com",
-      "topics": ["Personal Agent", "递归自我改进", "Computer Use"],
+      "topics": ["Continual Learning", "Personal Agent", "递归自我改进", "Computer Use"],
       "why_it_matters": "“学徒入职式”持续学习与长期适应范式：考察 Agent 如何在真实软件工作流中利用历史文档/反馈不断进步、逐步摆脱人工指导。"
     },
     {
@@ -108,8 +108,8 @@
     {
       "id": "personal-continual-learning",
       "name": "个人长期助手 × 持续学习（Continual Learning）",
-      "topics": ["Personal Agent", "递归自我改进", "Computer Use"],
-      "priority_boost": 2,
+      "topics": ["Continual Learning", "Personal Agent", "递归自我改进", "Computer Use"],
+      "priority_boost": 3,
       "description": "学徒式持续上手（onboarding）、跨天连续上下文、动态演化个人记忆与偏好、无灾难性遗忘的技能库积累，以及 EnvHarness 风格的环境-策略双层课程演化。",
       "signal_keywords": [
         "continual learning", "lifelong learning", "online adaptation", "apprentice",
