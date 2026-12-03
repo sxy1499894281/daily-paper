@@ -29,7 +29,7 @@ SEMANTIC_SCHOLAR_API = "https://api.semanticscholar.org/graph/v1/paper/ARXIV:{ar
 OPENALEX_API = "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.{arxiv_id}"
 GITHUB_REPO_API = "https://api.github.com/repos/{owner}/{repo}"
 
-USER_AGENT = "daily-paper-skill/1.1 (https://github.com/sxy1499894281/daily-paper)"
+USER_AGENT = "daily-paper-skill/1.1"
 ARXIV_ID_RE = re.compile(r"(?:arxiv\.org/(?:abs|pdf)/)?(\d{4}\.\d{4,5})(?:v\d+)?", re.I)
 GITHUB_URL_RE = re.compile(r"https?://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)")
 

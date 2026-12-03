@@ -102,11 +102,11 @@ python3 scripts/render_bookshelf.py --issues-dir issues --output dist/index.html
 git add issues/YYYY-MM-DD.json
 git commit -m "feat(issues): publish YYYY-MM-DD daily paper digest"
 git push origin main
-gh run list --repo sxy1499894281/daily-paper --limit 3
+gh run list --limit 3
 ```
-推送至 `main` 后，GitHub Actions 会自动校验并部署到 https://sxy1499894281.github.io/daily-paper/ 。
+推送至 `main` 后，GitHub Actions 会自动校验并部署到仓库对应的 GitHub Pages 书架站点。
 
-其他可选发布适配器详见 `publishers/README.md`（如 ZhiWei 静态托管或旧书架兼容导出 `python3 scripts/render_bookshelf.py --export-legacy issues/YYYY-MM-DD.json`）。
+其他可选发布方式详见 `publishers/README.md`（如本地单文件预览、任意静态托管或旧书架兼容导出 `python3 scripts/render_bookshelf.py --export-legacy issues/YYYY-MM-DD.json`）。
 
 发布后执行回读校验，确认部署成功以及日期、首推、栏目顺序、篇数和关键链接无误。
 

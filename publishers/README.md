@@ -1,28 +1,26 @@
 # 发布适配器说明（`publishers/`）
 
-本仓库将**内容生产（`issues/YYYY-MM-DD.json`）**与**网页发布**完全解耦。所有历史日报均归档在私有仓库的 `issues/` 目录下，可通过 `scripts/render_bookshelf.py` 一键渲染成独立单文件 HTML 书架页 `dist/index.html`，再按需发布到任意目标。
+本仓库将**内容生产（`issues/YYYY-MM-DD.json`）**与**网页发布**完全解耦。所有历史日报均归档在仓库的 `issues/` 目录下，可通过 `scripts/render_bookshelf.py` 一键渲染成独立单文件 HTML 书架页 `dist/index.html`，再按需部署到任意静态托管平台。
 
-## 方案 A：ZhiWei 静态页托管（Antigravity 环境最省事，免 ChatGPT 登录）
+## 方案 A：GitHub Pages（推荐，自动构建部署）
 
-1. 生成静态单文件 HTML：
-   ```bash
-   python3 scripts/render_bookshelf.py --issues-dir issues --output dist/index.html
-   ```
-2. 在 Antigravity 中调用 `zhiwei` MCP 工具 `publish_zhiwei_static_report`：
-   - `title`: `"Daily Paper · 每日论文书架"`
-   - `reportKind`: `"general"`
-   - `publicPath`: `"daily-paper/bookshelf.html"`（固定路径，每天覆盖更新同一个 URL，所有历史日期都在页面内可切换）
-   - `html`: `dist/index.html` 的完整内容
+仓库已预置 `.github/workflows/deploy-pages.yml`（采用官方 `build` → `deploy` 双阶段流程）：
+1. 在你自己的 GitHub 仓库开启 **Settings → Pages → Source: GitHub Actions**；
+2. 每次提交新的 `issues/YYYY-MM-DD.json` 到 `main`，GitHub Actions 会自动校验并渲染部署最新书架主页，全部历史期号均可站内切换。
 
-## 方案 B：GitHub Pages（纯公网托管，自动部署）
+## 方案 B：本地阅读或任意静态托管（Cloudflare Pages / Vercel / Netlify / 自建服务）
 
-仓库已预置 `.github/workflows/deploy-pages.yml`：
-1. 如需公开访问，可将仓库（或单独建一个公开展示仓库）开启 **Settings → Pages → Source: GitHub Actions**；
-2. 每次提交新的 `issues/YYYY-MM-DD.json` 到 `main`，GitHub Actions 会自动校验并渲染部署最新书架主页。
+直接生成零依赖的单文件 HTML：
 
-## 方案 C：兼容原 ChatGPT 书架格式
+```bash
+python3 scripts/render_bookshelf.py --issues-dir issues --output dist/index.html
+```
 
-如果仍需向旧书架结构同步，可运行：
+生成的 `dist/index.html` 包含全部样式、交互脚本与历史期号数据，可直接双击在本地浏览器打开，或上传到 Cloudflare Pages / Vercel / Netlify / 任意静态文件服务器托管。
+
+## 方案 C：兼容旧书架 JSON 格式导出
+
+如需导出为简化版旧书架结构，可运行：
 
 ```bash
 python3 scripts/render_bookshelf.py --export-legacy issues/YYYY-MM-DD.json --output /tmp/legacy-issue.json

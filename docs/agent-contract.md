@@ -33,7 +33,7 @@
 5. **渲染与幂等发布**：
    - 运行 `python3 scripts/render_bookshelf.py --issues-dir issues --output dist/index.html` 生成单文件 HTML 书架。
    - 提交 `issues/YYYY-MM-DD.json` 到本私有仓库实现跨平台永久归档（同内容重复写入为 no-op，绝不清空旧日期）。
-   - 按需调用发布适配器（ZhiWei 静态页、GitHub Pages 或旧书架适配）。
+   - 按需调用发布适配器（GitHub Pages、任意静态托管或旧书架适配）。
 6. **回读校验**：确认已发布页面或目标存储的日期、首推、栏目顺序、论文篇数与链接正确无误后再记成功。
 
 ## 字段与展示规则
