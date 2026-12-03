@@ -247,26 +247,38 @@
       "id": "world-model",
       "name": "World Model",
       "priority": "tier1",
-      "target_papers": [3, 6],
+      "target_papers": [6, 10],
       "max_papers": 12,
-      "focus": "优先 GUI / Digital / Programmable World Model：手机、桌面、网页、文件或 OS 的状态建模、轨迹转世界、可渲染代码世界模型、交互式模拟与前瞻规划；区分像素截图预测、隐状态、结构化文本/DOM/代码模拟和真实执行。",
+      "focus": "每日重点加量栏目（建议 6–10 篇）：核心关注 GUI / Mobile / Digital / Social / Programmable World Model——包括同时评测 Mobile/GUI Bench 与 WM Bench 的双线工作、可执行代码世界模型（Code2World/HTML/Python）、隐空间与语义世界模型（Latent/JEPA/TSM）、WM 做 Lookahead 前瞻规划或实时转移验证器（WM-as-Verifier）、反事实分叉轨迹与隐状态转移、多居民/社会外生动力学，以及动态漂移环境下的世界模型在线重校准。",
       "anchors": [
         "Trace2World",
         "PhoneWorld",
         "Code2World",
+        "MobileWorldBench",
+        "Code2WorldBench",
+        "How Mobile World Model Guides GUI Agents",
+        "ViMo",
+        "UI-Simulator",
+        "LGWM",
+        "MKD2World",
         "Interactive Neural Computers",
         "WildAWM",
         "World Intelligence Agent",
         "WEBLICA",
-        "WebDreamer"
+        "WebDreamer",
+        "WorldPrediction",
+        "WorldModelBench"
       ],
       "arxiv_queries": [
         "\"world model\" AND (GUI OR web OR mobile OR OS OR agent OR digital OR computer)",
-        "(\"trajectory to world\" OR \"code world model\" OR \"action world model\" OR \"interactive world model\") AND (agent OR GUI OR web)",
-        "(\"state transition\" OR \"environment simulator\" OR \"next-state prediction\" OR \"neural computer\") AND (GUI OR web OR computer OR phone)"
+        "(\"trajectory to world\" OR \"code world model\" OR \"action world model\" OR \"interactive world model\") AND (agent OR GUI OR web OR game)",
+        "(\"state transition\" OR \"environment simulator\" OR \"next-state prediction\" OR \"neural computer\") AND (GUI OR web OR computer OR phone OR mobile)",
+        "(\"world model\" OR \"world modeling\") AND (\"AndroidWorld\" OR \"OSWorld\" OR \"WebArena\" OR \"MobileWorldBench\" OR \"Code2World\" OR lookahead OR verifier)",
+        "(\"latent world model\" OR \"semantic world model\" OR \"visual world model\" OR \"JEPA\") AND (agent OR planning OR action OR memory OR dynamics)",
+        "(\"world model\" OR \"world simulator\") AND (counterfactual OR \"multi-agent\" OR social OR persistent OR \"long-horizon\" OR \"world prediction\")"
       ],
       "hard_exclusions": [
-        "完全脱离交互与动作条件控制的纯视频生成模型（除非明确用于交互式环境模拟、代码引导视频或动作条件状态转移）"
+        "完全脱离交互与动作条件控制的纯视频生成模型（除非明确用于交互式环境模拟、代码引导视频、外观持久化世界模型或动作条件状态转移）"
       ],
       "soft_tags": [
         "state-modeling",
@@ -274,6 +286,8 @@
         "latent-wm",
         "dom-text-wm",
         "executable-sim",
+        "verifiable-reward",
+        "real-eval",
         "open-code",
         "open-env"
       ]

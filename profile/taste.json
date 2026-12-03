@@ -1,8 +1,8 @@
 {
-  "version": "1.0",
-  "updated_on": "2026-12-01",
+  "version": "1.1",
+  "updated_on": "2026-12-03",
   "research_north_star": {
-    "summary": "构建轻量、全网页/低环境税、可百毫秒复位与分叉的虚拟手机与虚拟数字社会（Mobile + PC + Web + 多居民社区 + 确定性/Agent双模式 NPC）→ 由虚拟世界与社区互动规模化合成高保真轨迹与可验证奖励数据 → 驱动 GUI/Computer-Use Agent、Personal Agent、Continual Learning（持续适应）与 Game / World Model 演进。",
+    "summary": "构建轻量、全网页/低环境税、可百毫秒复位与分叉的虚拟手机与虚拟数字社会（Digital Society World：Mobile + PC + Web + 多居民社区 + 确定性/Agent双模式 NPC）→ 既作为 CUA/Personal Agent 的多居民实战场，又作为 Executable Digital/Social World Model 的 Ground-Truth 引擎与反事实分叉数据工厂 → 双向驱动 GUI/Computer-Use Agent、Digital & Social World Model、Personal Agent、Continual Learning（持续适应）与 Game 演进。",
     "future_directions": [
       "虚拟手机环境与多设备（PC + Mobile + Web）同源虚拟世界",
       "社区与多角色 NPC 驱动的交互数据与任务自动生成",
@@ -83,6 +83,34 @@
       "why_it_matters": "真机主导+沙盒辅助混合设施（覆盖手机/平板/车机与 Device-Pull 调度），直面反模拟器检测与 14 类真机异常态（登录过期/验证码/支付/风控）；5 级功能树+单/跨 App 行为桶查询合成、错误驱动数据飞轮（首错标注+教师打分接管恢复）、SFT→Step RL（级联奖励 GSPO）→Agentic RL 三阶段训练与细粒度子目标/一票否决真机基准 RealMobile。"
     },
     {
+      "name": "Code2World",
+      "id": "arxiv:2602.09856",
+      "url": "https://arxiv.org/abs/2602.09856",
+      "topics": ["World Model", "GUI Agent", "多模态编程"],
+      "why_it_matters": "用可渲染 HTML/CSS 代码生成作为手机 GUI 世界模型（80K AndroidCode + 渲染感知 RL），同时打通 WM 下一帧预测评测与 AndroidWorld 在线前瞻规划增益，直接呼应全网页可渲染世界路线。"
+    },
+    {
+      "name": "MobileWorldBench",
+      "id": "arxiv:2512.14014",
+      "url": "https://arxiv.org/abs/2512.14014",
+      "topics": ["World Model", "GUI Agent"],
+      "why_it_matters": "面向手机 GUI 智能体的语义世界模型评测基准与 1.4M 轨迹语料（MobileWorld），系统评测 VLM 的下一状态预测能力及其接入 AndroidWorld 等移动基准时的规划增益。"
+    },
+    {
+      "name": "How Mobile World Model Guides GUI Agents?",
+      "id": "arxiv:2605.10347",
+      "url": "https://arxiv.org/abs/2605.10347",
+      "topics": ["World Model", "GUI Agent", "环境规模化"],
+      "why_it_matters": "双线横评标杆：同时在 MobileWorldBench / Code2WorldBench 评测四种世界模型表征（delta text / full text / diffusion image / renderable code），并在 AndroidWorld / AndroidControl / AITZ 上检验下游泛化与规划增益。"
+    },
+    {
+      "name": "Right Screen, Wrong Transition (LGWM)",
+      "id": "arxiv:2610.11942",
+      "url": "https://arxiv.org/abs/2610.11942",
+      "topics": ["World Model", "GUI Agent", "Computer Use"],
+      "why_it_matters": "在 1.85M 真实 GUI 转移上训练免解码器隐空间世界模型 LGWM，把世界模型用作 17ms 实时动作转移验证器（WM-as-Verifier），直接识别反常界面跳转与视觉劫持。"
+    },
+    {
       "name": "AutoInteract",
       "id": "pending:autointeract",
       "status": "awaiting_exact_reference",
@@ -134,15 +162,18 @@
     },
     {
       "id": "programmable-digital-game-world",
-      "name": "可编程 / 可执行数字与游戏世界模型",
-      "topics": ["World Model", "多模态编程", "游戏智能体"],
-      "priority_boost": 2,
-      "description": "用可执行代码（HTML/CSS、Python 模拟器、3D Blender 场景程序）作为可控交互世界模型或视频代理，以及自动化游戏世界改造与大规模游玩轨迹采集。",
+      "name": "数字 / 社会 / 可编程世界模型（含 Mobile+WM 双线评测）",
+      "topics": ["World Model", "GUI Agent", "环境规模化", "多模态编程", "游戏智能体"],
+      "priority_boost": 3,
+      "description": "面向 DSW 延展的广义 World Model 主线：同时测 Mobile/GUI Bench 与 WM Bench 的双线工作、可执行代码世界模型（HTML/CSS/Python/3D 场景程序）、隐空间/语义世界模型（Latent/JEPA/TSM）、WM 做 Lookahead 规划或转移验证器（WM-as-Verifier）、反事实分叉转移、多居民社会外生动力学与漂移重校准。",
       "signal_keywords": [
-        "code2video", "code-to-video", "coda-davinci", "code2world", "code world model",
-        "renderable code", "executable world", "neural computer", "gui world model",
-        "digital world model", "3d proxy", "scene program", "playable world",
-        "game2player", "gamedojo", "world synthesis", "interactive simulator"
+        "code2video", "code-to-video", "coda-davinci", "code2world", "code2worldbench", "code world model",
+        "mobileworldbench", "worldprediction", "worldmodelbench", "ui-simulator", "vimo", "mkd2world", "lgwm",
+        "renderable code", "executable world", "neural computer", "gui world model", "mobile world model",
+        "digital world model", "latent world model", "semantic world model", "social world model",
+        "next-state prediction", "world model as verifier", "lookahead", "counterfactual transition",
+        "counterfactual branching", "exogenous dynamics", "dynamics shift", "jepa", "eidetic",
+        "3d proxy", "scene program", "playable world", "game2player", "gamedojo", "world synthesis", "interactive simulator"
       ]
     },
     {

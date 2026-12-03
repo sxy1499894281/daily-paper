@@ -372,7 +372,7 @@ def match_topics_for_text(text: str, topics: list[dict[str, Any]], watchlist: di
         "env-scaling": ["environment synthesis", "synthetic environment", "mock app", "verifier generation", "verifiable environment", "gym", "sandbox", "rollout", "resettable", "task generation"],
         "rsi": ["self-improving", "self-improvement", "recursive self-improvement", "self-evolving", "skill evolution", "automated agent design", "darwin godel", "self-play"],
         "game-agent": ["game agent", "playtesting", "game benchmark", "minecraft", "starcraft", "nethack", "pokemon", "video game", "balrog"],
-        "world-model": ["world model", "action world model", "state transition", "environment simulator", "next-state", "gui world", "digital world", "trajectory to world"],
+        "world-model": ["world model", "world modeling", "action world model", "latent world model", "semantic world model", "code world model", "state transition", "environment simulator", "world simulator", "next-state", "gui world", "digital world", "mobile world", "trajectory to world", "code2world", "mobileworldbench", "worldprediction", "worldmodelbench", "ui-simulator", "mkd2world", "jepa", "lookahead"],
         "personal-agent": ["personal agent", "personal assistant", "proactive assistant", "long-term memory", "user preference", "lifelong personalization", "mypcbench", "apprenticebench"],
         "continual-learning": ["continual learning", "lifelong learning", "online adaptation", "continual adaptation", "test-time training", "catastrophic forgetting", "continual rl", "plasticity", "apprenticebench", "acurl", "onboarding", "skill retention"],
     }

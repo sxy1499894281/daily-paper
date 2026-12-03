@@ -8,6 +8,11 @@
     "OS-Omni",
     "AndroidWorld",
     "MobileWorld",
+    "MobileWorldBench",
+    "Code2WorldBench",
+    "WorldPrediction",
+    "WorldModelBench",
+    "WIA-Bench",
     "RealMobile",
     "AppWorld",
     "PhoneWorld",
@@ -45,7 +50,12 @@
     "WEBLICA",
     "Bringing Code ALIVE",
     "Kimi K3",
-    "World Intelligence Agent"
+    "World Intelligence Agent",
+    "Code2World",
+    "MobileWorldBench",
+    "ViMo",
+    "UI-Simulator",
+    "LGWM"
   ],
   "arxiv_categories": [
     "cs.AI",
