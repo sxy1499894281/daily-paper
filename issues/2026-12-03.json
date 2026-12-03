@@ -1,0 +1,2382 @@
+{
+  "schema_version": "1.1",
+  "date": "2026-12-03",
+  "timezone": "Asia/Shanghai",
+  "lead": {
+    "paper_id": "arxiv:2612.02298",
+    "reason": "商汤、北大与港科大联合开源的 WebRelay 精准命中你的多重黄金交叉带（自动化环境与任务工厂 × 防作弊验证器与数据飞轮 × GUI/Computer Use）：真实跨站浏览器任务里，模型常靠背参数走捷径，而“只对最终答案”的判分竟会让分数虚高 18–33 个百分点。WebRelay 在 517 网站类型化信息流图上先锁跨站路径、交付物与轨迹核验点、最后再措辞生成 3,549 道长程任务，配套 100 域名人工审计实时基准 LH-LiveWeb 与过滤隐蔽捷径的统一底座 BrowseHarness——仅用 733 条验真轨迹微调就把 Qwen3.5-9B/27B 的严格成功率分别从 10.3%/14.7% 拉升至 35.0%/57.3% 并迁移到三项外部网页基准。搭配今日同步亮相的 70 应用 × 194 服务千步日常模拟世界 HandsOffBench（全员整项目 0% 通关）、微软极简框架 Freehand（HF 141 票，一 Shell + 自管记忆全面反超 Codex/Claude Code/Gemini CLI）、多分支沙盒秒级调度 ForkTide、流式代码世界模型 FastCWM、评估器演化 EvalOpt 以及终身用户记忆步级 RL KuaFu-Credit，贯通你从环境/任务合成、沙盒吞吐、代码世界模型到持续学习与个人智能体的全栈主线。",
+    "section_ref": "Section 3 (Plan-First Synthesis over 517-Site Information-Flow Graph) & Table 1–3 (LH-LiveWeb Strict vs. Answer-Only Grading & Qwen3.5-9B/27B Transfer)"
+  },
+  "sections": [
+    {
+      "topic": "Computer Use",
+      "priority": "tier1",
+      "note": "本期 Computer Use 围绕「动态模拟世界千步跨应用项目」「极简运行框架释放强模型潜力」「快慢模型协作提速」「视觉终端交互」与「系统级权限防泄密」五条主线展开：排头兵是新加坡国立/中科大/美团联合打造的 70 款网页应用 × 194 项有状态服务千步项目基准 HandsOffBench（2612.01122，全员整项目完成率竟为 0%）与今日社区最热的微软极简框架 Freehand（2612.02442，仅给一个 Shell + 自管记忆 + 计费表即全面反超 Codex/Claude Code/Gemini CLI），配合不可逆风险感知投机执行 HybridSpec-CUA（2612.00870）与 UCL 视觉终端基准 TerminalWorld Multimodal（2612.00173）；同时纳入两篇跳出种子脉络的工程治理扩展（微软信息流管控 Shell Flowsh 与无障碍交互检测基准 A11yDetectBench）。今日首推 WebRelay（2612.02298）详见「环境规模化」，桌面安全监控世界模型 WDM（2612.00802）见「World Model」。",
+      "papers": [
+        {
+          "id": "arxiv:2612.02442",
+          "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+          "authors_or_org": "Zezi Zeng, Yuke Zhao, Muzhao Tian, Yifan Yang, Qi Dai, Bei Liu, Kai Qiu, Bohan Zhuang, Jihua Zhu, Chong Luo (Microsoft Research)",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.02442",
+          "repo_url": "https://github.com/microsoft/FreeHand",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "环境规模化",
+            "前沿破圈"
+          ],
+          "tags": [
+            "open-code",
+            "real-eval",
+            "infra"
+          ],
+          "intro": "现在各大厂给智能体配的运行框架越写越重——密密麻麻的提示词、几十个专用工具、写死的超时和上下文压缩阈值，原本是帮弱模型撑腰的拐杖，放到顶尖大模型身上反而成了束手束脚的牢笼。微软团队干脆反其道而行，做了个只给一个 Shell、可自我编辑的记忆和一块花销计费表的极简框架 Freehand，结果在 11 组基准测试里全胜 Codex、Claude Code 和 Gemini CLI，均分高出 5.1 分，费用还省了一半。",
+          "abstract_zh": "“苦涩的教训”指出，人为写入 AI 系统的先验知识起初有帮助，最终会被通用方法超越。作者证明这一规律现已来到智能体运行框架领域。主流框架替模型预先做了大量决定——提示词规定解题流程、工具套件与超时写死行动方式、固定阈值压缩决定记忆取舍——而且这些决定都在模型见到任务之前就已固化。对较弱模型而言这些预设是拐杖，对前沿模型而言则变成牢笼。作者提出通用运行框架 Freehand，仅遵循一条原则：给模型一个 Shell、它自己的记忆以及一块开销计量表，其余一切交由模型自行决定。在五个领域与三个前沿模型家族上，Freehand 同时实现了更高分、更低成本和更快速度：在全部 11 项设置中均超越各模型自家第一方框架（Codex、Claude Code 与 Gemini CLI），平均高出 5.1 分且成本降低 49%，并取得最快的平均运行速度（受控并排复测中其余框架耗时多出 17%–62%）。Freehand 同样超越 OpenCode、Pi、DeepSeek Harness 以及仍固定工作流与超时的纯 Bash 框架；而在较弱档位模型上，第一方框架重新占优。随着模型变强，最好的运行框架是替模型做决定最少的那一个。",
+          "method": "彻底剥离专用工具集与僵化规则，将运行框架收缩为三项极简原语：① 约 200 词的极短系统提示（不规定固定工作流）；② 单一原生 Bash Shell 工具（含可自主设定的超时与后台任务管理）；③ 模型可直接读写编辑的对话记录与实时 Token/费用/耗时仪表盘，由模型自己按需裁剪上下文、调用多模态检查脚本并控制预算。",
+          "results": "在 OSWorld 2.1、Terminal-Bench 4、AutomationBench、Agents' Last Exam 与 TB-Science 五大领域、覆盖 GPT-6-astra / Claude Opus 5.5 / Gemini 等三个前沿模型家族共 11 组实测中（Table 15 等，作者自报）：Freehand 全部 11 组均击败对应第一方框架（Codex / Claude Code / Gemini CLI），平均得分高出 5.1 个百分点且 API 成本下降 49%；44 题严格同题受控锁步复测（440 次试验）中，Freehand 平均净耗时 6.25 分钟、均分 69.1%，领先 Pi（7.24 分钟 / 59.3%）、Codex/Claude Code（7.18 分钟 / 59.3%）、DeepSeek Harness（6.89 分钟 / 61.2%）与 OpenCode（8.70 分钟 / 68.6%）。",
+          "limitation": "极简放权高度依赖底座模型本身的强规划与自我约束能力——作者在较低档位模型上的对照实验明确证实“拐杖变牢笼”具有能力反转阈值，弱模型使用第一方重预设框架反而表现更好；且完全放开 Bash 需要配合外部沙盒安全边界。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "votes",
+                "count": 141,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2612.02442",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 164,
+                "source": "GitHub",
+                "url": "https://github.com/microsoft/FreeHand",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2612.00870",
+          "title": "HybridSpec-CUA: Accelerating Long-Horizon Computer-Use Agents with Hybrid Interfaces via Irreversibility-Aware Speculation",
+          "authors_or_org": "Le Zhou, Xichong Zhang, Zirui Tang, Linyun Liu, Zhiyu Li, Xuanhe Zhou, Fan Wu (SJTU, USTC, MemTensor)",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.00870",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "GUI Agent"
+          ],
+          "tags": [
+            "real-eval",
+            "multi-step-recovery",
+            "infra",
+            "no-code-yet"
+          ],
+          "intro": "让大模型操作电脑时，每点一下鼠标或敲一条命令都请最贵的大模型亲自拍板，既慢又烧钱；可让便宜小模型先跑几步，又怕它顺手把文件删了回不去。HybridSpec-CUA 换了个划界标准：不看动作改没改状态，只盯“做了还能不能补救”，把安全可补救的步骤放手让小模型连跑，只在不可逆险关或阶段节点请大模型统一审查纠偏，把大模型 Token 账单砍掉八成多，分数只掉了不到 2.3 分。",
+          "abstract_zh": "同时结合图形界面交互与命令行执行的长程计算机使用任务，因反复模型推理与工具调用带来高昂开销。投机执行可降低该开销，但工具调用可能在审查前改变环境状态。现有方案要么仅对只读调用投机（导致混合工作流几乎每步中断），要么依赖快照回滚（共享实时环境并不具备）。作者提出不可逆性感知的投机执行框架 HybridSpec-CUA，按“是否不可逆”而非“是否改写状态”划定审查边界。弱模型提议工具调用，执行前检查扣留带有明显不可逆风险信号的调用，其余调用（包括部分改写状态的动作）则允许投机执行。周期性审查依据观测结果评估进展，终态审查检验现有证据是否足以结束任务；在每个边界，强模型联合评估已执行与待执行调用，放行合格候选并在不假设可回滚的前提下从当前状态向前纠偏。相比全程使用强模型，HybridSpec-CUA 在 OSWorld 2.0 上减少 87.8% 强模型 Token 消耗、在 WeaveBench 上减少 84.7%，任务分仅低 2.24 与 1.69 分，并在 OSWorld 2.0 上取得 1.27 倍加速。强模型的角色由此从逐步行进转向审校弱模型推进的轨迹。",
+          "method": "构建弱模型起草 + 强模型边界审校的异步协作流水线：在每个动作执行前用轻量规则与风险特征拦截带显式不可逆信号（如强杀进程删锁文件、破坏性覆盖或对外发送）的调用；其余包含局部状态变更的 CLI/GUI 动作连续投机推进；到达固定周期、扣留点或宣称完成时，由强模型一次性审校已发生轨迹与待决动作，直接基于现态做“向前修正”而非依赖 VM 快照回滚。",
+          "results": "在真实桌面混合接口基准 OSWorld 2.0 与 WeaveBench 上实测（摘要与 Figure 1，作者自报）：相比全程强模型基线，HybridSpec-CUA 将强模型 Token 用量在 OSWorld 2.0 上砍掉 87.8%、在 WeaveBench 上砍掉 84.7%，任务得分仅微降 2.24 与 1.69 分，同时在 OSWorld 2.0 端到端墙钟时间提速 1.27×。",
+          "limitation": "预检依赖显式不可逆风险规则，对隐蔽的组合式副作用（如多步串联误改业务数据）仍需依赖周期审校兜底，无法保证绝对零误伤；且截至观察日尚未公开代码仓库。",
+          "heat": {
+            "unavailable": "近期新作（2026-12-01 发布），截至 2026-12-03 尚未查到 OpenAlex 引用、Hugging Face Papers 投票或官方 GitHub 仓库。"
+          }
+        },
+        {
+          "id": "arxiv:2612.00173",
+          "title": "TerminalWorld Multimodal: Agentic Terminal Use Is Visual",
+          "authors_or_org": "Zhaoyang Chu, Tianyi Zhao, Shuaiting Li, Peter O'Hearn, Mark Harman, Earl T. Barr, Federica Sarro, He Ye (University College London)",
+          "published_on": "2026-11-30",
+          "url": "https://arxiv.org/abs/2612.00173",
+          "repo_url": "https://github.com/terminalworld/TerminalWorld-Multimodal",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "GUI Agent",
+            "环境规模化"
+          ],
+          "tags": [
+            "open-code",
+            "open-env",
+            "open-data",
+            "real-eval",
+            "benchmark"
+          ],
+          "intro": "很多人以为电脑终端就是纯黑底白字的命令行，文本模型照着字符流敲命令就够了——但现代终端里早就跑着 3D 建模、分子动画、网络抓包图和像素画板，光读文字根本看不懂画面。伦敦大学学院团队做了包含 60 款终端应用、365 道题的视觉终端基准 TerminalWorld Multimodal，结果最强闭源模型在 200 道难题上只解出 45.5%，开源模型最高才 12%。",
+          "abstract_zh": "终端在计算机使用中占据核心地位，却长期被现有多模态研究忽视。人们常误以为终端交互只是语言模型发命令、读字符流的纯文本序列问题。作者指出终端本质上是视觉信息丰富的环境：现代终端用户界面（TUI）应用可渲染复杂二维画面与动态动画，涵盖 3D 建模（如 CAD 设计、网格分割）、科学研究（如蛋白结构分析、基因序列比对）以及实时控制（如策略游戏、集群监控）。为此作者推出 TerminalWorld Multimodal 基准，覆盖 12 大类 60 款 TUI 应用共 365 道任务，要求智能体通过观察渲染后的屏幕画面并用键盘与鼠标完成目标。对 12 款前沿多模态模型在 200 道困难子集上的全面评测表明，当前智能体仍举步维艰：最强闭源模型 GPT-6 Astra 总体仅解出 45.5%，开源权重模型最高仅 12.0%。尽管多数模型已能较好完成常规软件与系统任务（最高 70.0%），但最强模型在科学任务上不足半数（47.8%），在跨应用任务（31.8%）与实时控制任务（23.3%）上成功率进一步骤降。",
+          "method": "在容器化实时终端环境中封装 60 款真实 TUI 应用（覆盖游戏、图形编辑、PyVista 3D、Termshark 抓包、生信/化学分子动画等 12 类），向智能体提供屏幕像素截图、按需短视频录制（video_start / view_video）以及键盘/鼠标输入接口，并采用基于终态与执行产物的程序化评测，同时记录 12 个模型共 2,400 次运行、339,791 次工具调用的观测习惯。",
+          "results": "在 200 题困难子集上横评 12 款模型（Sec. 5 与 Fig. E.4，作者自报）：GPT-6 Astra 以 45.5% 总成功率居首，开源模型最高仅 12.0%；常规软件与系统管理最高达 70.0%，但科学类最高 47.8%、跨多应用降至 31.8%、实时控制仅 23.3%；行为分析发现顶级模型（GPT-6 Astra 72%、GPT-6.1 Sol 与 Claude Opus 5 69%）在行动后立即截图核验屏幕的习惯显著高于较弱模型（54%–61%），且仅在动态场景按需录视频（20%–21% vs. 弱模型 52%–55%）。",
+          "limitation": "主排行榜聚焦 200 题困难子集且依赖高频截图/视频工具调用，单次长程探索成本较高；且当前 TUI 生态与桌面原生 GUI 混合工作流仍分开考察。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "votes",
+                "count": 1,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2612.00173",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 3,
+                "source": "GitHub",
+                "url": "https://github.com/terminalworld/TerminalWorld-Multimodal",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.41839",
+          "title": "Flowsh: An Information Flow-Controlled Shell for AI Agents",
+          "authors_or_org": "Juhee Kim, Leon Trampert, Boris Köpf, Aashish Kolluri, Shruti Tople, Santiago Zanella-Béguelin (Azure Research Microsoft, CISPA, Sphex)",
+          "published_on": "2026-11-30",
+          "url": "https://arxiv.org/abs/2611.41839",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "环境规模化"
+          ],
+          "tags": [
+            "real-eval",
+            "infra",
+            "no-code-yet",
+            "frontier-explore"
+          ],
+          "intro": "给 AI 开电脑命令行权限时最让人头大：要么每条命令都弹窗让你点确认、烦到根本没法用，要么放任它跑在静态沙盒里，一旦读了网页上的恶意提示词就可能把本地隐私文件偷偷发出去。微软团队做了个会“盯数据流向”的智能 Shell——Flowsh，在系统底层给每个文件和网络请求贴上可信度与保密标签，只要没碰脏数据或没往外传机密就直接放行，把烦人的人工审批次数直接砍掉了 5 到 23 倍，同时一条危险命令也没漏拦。",
+          "abstract_zh": "Shell 赋予 AI 智能体文件系统、网络和代码执行能力，但也带来文件损坏与数据泄漏等显著风险（例如提示词注入攻击或目标施压）。为缓解风险，智能体通常请求人工或 AI 审批，但二者皆易出错；而静态沙盒要么限制实用性，要么缺乏强安全保证。信息流控制（IFC）有望在提供确定性安全保证的同时减少审批次数——例如确保关键动作不受不可信数据影响（防提示注入），或确保私密数据不流向未授权读取方（防外泄与过度共享），仅在无法保证安全时阻断或请求审批。作者将 IFC 扩展至 Shell，设计了带动态运行时监控器的 Flowsh：借助 eBPF 与 OverlayFS 监控文件系统、中间人代理监控网络，在命令执行与持久化文件间追踪信息流元数据并维护上下文标签，对命令副作用强制执行策略。在 Terminal-Bench 与精选现实场景中，Flowsh 相比沙盒基线将审批请求减少 5–23 倍，同时保留实用性并确保对每一次不安全动作均触发审批。",
+          "method": "将信息流控制（完整性 Trusted/Untrusted × 保密性允许读取者集合二元标签）引入 Linux Shell 运行时：通过 eBPF + OverlayFS 拦截文件读写并持久化文件级/目录级标签，用 MITM 代理给网络流量贴源标签，并在智能体上下文中动态传播污点；配套 Python 库 libflowsh 让原生工具与 Shell 共享同一套策略判定，仅当“不可信污点流向高敏写操作”或“机密数据流向未授权外域”时才暂停请求人工确认。",
+          "results": "在 Terminal-Bench 与精选真实提示注入/数据外泄场景下接入 IFC 智能体实测（摘要与正文评估，作者自报）：相比传统静态沙盒策略，Flowsh 将需要人工确认的审批弹窗减少 5×–23×，同时维持任务完成实用性，并对全部测试中的不安全动作实现 100% 拦截审批。",
+          "limitation": "依赖 Linux 内核 eBPF、OverlayFS 与网络 MITM 代理，在 macOS/Windows 原生桌面与闭源 GUI 应用间的跨进程信息流追踪尚未覆盖；且未附公开开源仓库链接。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 0,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7242023586",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.35506",
+          "title": "Can Browser Agents Detect Accessibility Issues? An Interaction-Aware Benchmark for Web Accessibility Testing",
+          "authors_or_org": "Kaiquan Chen, Hang Dong, Bo Qiao, Si Qin, Qingwei Lin, Saravan Rajmohan (Microsoft)",
+          "published_on": "2026-11-26",
+          "url": "https://arxiv.org/abs/2611.35506",
+          "repo_url": "https://github.com/cckkq/A11yDetectBench",
+          "lane": "fresh",
+          "reading_tier": "scan",
+          "secondary_topics": [
+            "GUI Agent"
+          ],
+          "tags": [
+            "open-code",
+            "real-eval",
+            "benchmark",
+            "frontier-explore"
+          ],
+          "intro": "检查网页对视障或键盘用户是否友好，光靠自动化代码扫描器远远不够，很多坑必须真去按 Tab 键、点开弹窗看渲染效果才能发现。微软团队基于 WebArena 做了 686 道网页无障碍实测题 A11yDetectBench，让浏览器智能体当“质检员”去挑毛病，结果发现一旦不提前告诉它盯哪个控件、或者要求列出完整问题清单还不许乱报假警，现有智能体立刻掉链子。",
+          "abstract_zh": "自动检查器虽能覆盖许多可编程检测的违规，但大量辅助与人工无障碍核查仍需观察渲染状态、实际交互、定位目标并对照规范判断。现有浏览器智能体评测主要衡量通用任务完成度，未能检验其能否产出与人工评审一致、避免误报且覆盖要求范围的无障碍问题报告。作者推出基于 WebArena 可复现网站（Shopping、Shopping Admin、GitLab、Reddit）构建的评测基准 A11yDetectBench，依据 Accessibility Insights for Web 的 WCAG 人工评估指南，将人工审核记录转化为 686 道可执行任务，涵盖已核实问题、经人工修复验证的无问题对照以及完整问题清单报告。以开源 browser-use 框架评测显示，现有智能体尚未成为可靠的无障碍报告员：在目标与检查项明确时能报告部分问题，但当提示不指明目标、检查范围扩大或要求无多余误报地输出列表时表现骤降；诊断分析表明失败不仅源于规则知识欠缺，更在于难以采集页面交互证据并将其准确关联至对应界面元素。",
+          "method": "复用 WebArena 四类自托管站点并引入人类审核的 WCAG 缺陷与修复对照状态，构建 686 条结构化可执行评测任务（固定页面态、目标范围与检查项范围），要求浏览器智能体交互取证后输出结构化缺陷报告或“无问题”判定，与人工基准做精确匹配和误报审计。",
+          "results": "在 WebArena 实时浏览器环境上用 browser-use 框架实测 686 道任务（作者自报）：当提示明确给出目标控件与具体检查准则时模型可检出部分缺陷，但放开目标范围、扩大检查维度或要求精准清单输出时性能明显下滑，且产生大量与人工标注不匹配的误报；归因显示主因在于缺乏主动键盘/交互取证与元素绑定能力。",
+          "limitation": "主实验仅以单一开源框架（browser-use）为代表评测，尚未覆盖多样化专用浏览器代理框架与移动端无障碍场景；且站点局限于 WebArena 四个经典开源 Web 应用。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 0,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7241617025",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 1,
+                "source": "GitHub",
+                "url": "https://github.com/cckkq/A11yDetectBench",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2612.01122",
+          "title": "HandsOffBench: Can Agents Autonomously Complete Everyday Projects from Start to Finish?",
+          "authors_or_org": "Yuxin Chen, Zhengzhou Cai, Yi Zhang, Ziang Ye, ..., Xiang Wang, An Zhang, Tat-Seng Chua (NUS, USTC, PKU, Meituan, Arkevo)",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.01122",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "环境规模化",
+            "Personal Agent"
+          ],
+          "tags": [
+            "real-eval",
+            "verifiable-reward",
+            "benchmark",
+            "no-code-yet"
+          ],
+          "intro": "智能体单独做订机票、填报销之类的小任务已经像模像样，可如果把一整套横跨几十个网页应用、环环相扣、要走几千步的日常大项目全甩给它“放手不管”，现在最顶尖的大模型能从头干到尾吗？NUS、中科大与美团联合搭出包含 70 款模拟网页应用和 194 项有状态服务的动态世界 HandsOffBench，用平均每项目 195 条状态与细则检查实测 32 个真实项目——结果最强模型加框架也只能完成 38.5% 的子任务，没有任何一款模型或框架能完整走通哪怕一个完整项目。",
+          "abstract_zh": "大语言模型日益作为通用助手跨应用和服务满足日常需求。随着单个任务表现提升，一个核心问题是智能体能否在无人工介入下可靠完成完整的日常项目。作者推出 HandsOffBench，在包含 70 款网页应用、194 项有状态服务与代码执行环境的动态模拟世界中构建了 32 个日常项目。这些源自不同背景真实用户的项目要求跨应用协调多个相互依赖的子任务——后续阶段依赖先前决策、计算结果与生成产物，形成可达数千步的超长工作流。每个项目平均配备 195 条评分标准，由后端状态检查器与细则验证器联合检验终态与产物。在极简脚手架与主流智能体框架下评测多家族前沿模型显示：最强模型在极简脚手架下仅完成 31.5% 子任务，接入运行框架后升至 38.5%，但没有任何配置能完整通过一整个项目；同一批子任务在完整项目里执行明显逊于孤立执行，揭示了子任务能力与端到端长程可靠性间的巨大落差。",
+          "method": "构建高保真多应用模拟数字世界（70 款模拟网页应用 + 194 个有状态后端服务 + 代码执行沙盒），将 32 个真人日常长程项目拆解为带前置状态依赖的千步工作流；评测结合后端 JSON 状态差分检查器（如核对 Expedia 模拟库新增订单字段）与细则验证器（平均每项目 195 条判据），并做孤立子任务 vs. 整项目同标对照。",
+          "results": "在 32 个跨应用千步日常项目上横评多家族前沿模型与极简/主流运行框架（摘要与 Appendix K，作者自报）：最强模型子任务完全通过率在极简脚手架下仅 31.5%、配强运行框架升至 38.5%，全部配置整项目通关率为 0%；同批子任务放进整项目长程上下文后得分显著低于单独执行。",
+          "limitation": "单次整项目轨迹可达数千步，评测成本与执行耗时极高；且截至观察日尚未公开 70 款模拟应用与基准代码仓供外部复现。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "votes",
+                "count": 1,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2612.01122",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "topic": "多模态编程",
+      "priority": "tier2",
+      "note": "今日五个子方向全部覆盖（Code→Video 2 篇、Code→Image 1 篇、Image→Code 2 篇、Video→Code 2 篇、3D Code 3 篇，含跨子方向）：Code→Video 迎来 Meta 的物理因果代码规划器 DominoPlanner（2612.02403）与高星专业视频编码智能体评测基准 FrontierVideo（2611.39988，231 星 / HF 20 票）；3D Code & Video→Code 有华为诺亚直接呼应 Coda-DaVinci 脉络的 1.5 万段真实视频可编辑 3D 代理库 ProxyVerse-15K（2611.36315）及户外多视角程序化建模基准 SceneWright（2611.40692）；Image→Code/Video→Code 有小鹏联合北大的强化学习视觉代码表征 CodingDINO（2611.40817）、像素级源码归因 Who Drew That Pixel?（2612.00307）和用 Python 读超长视频的 PMM（2611.41408）；Code→Image 有澳大利亚国立大学的双视图奖励框架 Pictor-27B（2612.02434）。流式代码世界模型 FastCWM（2612.01144）详解见「World Model」。",
+      "papers": [
+        {
+          "id": "arxiv:2612.02403",
+          "title": "DominoPlanner: Making Physical Dynamics Programmable in Video Generation",
+          "authors_or_org": "Jinfa Huang, Yusheng Xie, Yipeng Gao, Junzhe Sun, Tianyi Xiong, ..., Ali Thabet, Jiebo Luo (Meta Superintelligence Labs, Univ. of Rochester, USC, UMD)",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.02403",
+          "repo_url": "https://github.com/inFaaa/DominoPlanner",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "directions": [
+            "Code→Video"
+          ],
+          "secondary_topics": [
+            "World Model"
+          ],
+          "tags": [
+            "executable-code",
+            "guided-generation",
+            "open-code",
+            "online-rl",
+            "verifiable-reward"
+          ],
+          "intro": "让视频模型画一串多米诺骨牌连锁反应——比如弹珠撞开活门、豆子倾泻下来再砸翻跷跷板——纯像素生成模型几乎必穿帮，因为它们并不懂前后因果物理计算。Meta 团队推出 DominoPlanner，先让模型写一段可运行的物理程序把碰撞与连锁时机算精准，再用检验外壳 PhyHarness 核对无误后送进冻结的视频模型当控制信号，把因果物理从“猜像素”彻底变成“跑代码”。",
+          "abstract_zh": "物理可信的视频生成旨在合成忠实遵循物理规律的逼真视频。现有方法虽能有效控制外观和粗粒度运动，却难以建模复杂物理交互及其底层因果依赖。为此作者提出 DominoPlanner 框架，学习将代码工具组合为物理接地、可执行的计划，在视频合成前显式计算交互并协调前后依赖事件。为将符号计划转化为可靠的生成器输入，作者引入 PhyHarness 执行每份计划并对照事件规格进行验证，随后把算出的数值、结构与外观控制信号路由至多种条件模式下的冻结视频生成器。为提供工具执行监督，作者构建了含 10 万条已验证代码工具轨迹与路由决策的数据集 DominoPlanner-100K，先以 SFT 启动工具组合能力，再借求解器反馈与选择性视频 rollout 进行强化学习微调。在 PhyGenBench、VideoPhy-2 和 VBench-2.0 物理套件上，该方法跨多款通用视频骨干取得一致提升；在作者新建的多阶段连锁因果基准 DominoChainBench 上，因果一致性获得大幅跃升。本质上，物理推理成为可执行控制上的策略，将因果动力学从隐式像素预测转向可验证代码执行。",
+          "method": "构建“代码规划器 + PhyHarness 执行检验器 + 冻结视频渲染器”引导生成架构：规划器编写并组合计算物理/动画代码工具，PhyHarness 运行代码并按事件链规格校验修复，输出数值/结构控制路由到冻结视频骨干（如 LTX-2.5）；训练端收集 100K 已验证轨迹做 SFT 冷启动，再叠加求解器反馈与稀疏视频 rollout 的 RL 优化。",
+          "results": "在 PhyGenBench、VideoPhy-2、VBench-2.0 物理套件及新建多阶段因果基准 DominoChainBench 上实测（Table 1、Table 17 与 Fig. 5，作者自报）：PhyHarness 完整检验把各编码器的程序可执行率稳定推高到 86%–90%（其中 GPT-5.4 从仅重试的 36.0% 升至 86.9%，GPT-5.6 从 68.0% 升至 89.6%），参考因果链得分（Ref. CCS）同步大幅提升（GPT-5.6 由 0.17 升至 0.28，Claude Haiku 5.5 由 0.19 升至 0.31），跨多款冻结视频生成骨干均显著改善连锁物理一致性。",
+          "limitation": "属于代码引导冻结视频生成的两阶段框架，依赖预置物理/计算代码工具箱的表达覆盖面，对流体、软体撕裂等难以用简单脚本建模的细粒度形变仍受限；且验证阶段若触发视频 rollout 奖励会明显增加训练成本。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "votes",
+                "count": 22,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2612.02403",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 12,
+                "source": "GitHub",
+                "url": "https://github.com/inFaaa/DominoPlanner",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.39988",
+          "title": "FrontierVideo: Benchmarking Coding Agents for Professional Video Production",
+          "authors_or_org": "FrontierVideo Bench Team",
+          "published_on": "2026-11-29",
+          "url": "https://arxiv.org/abs/2611.39988",
+          "repo_url": "https://github.com/FrontierVideo/FrontierVideo",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "directions": [
+            "Code→Video",
+            "3D Code"
+          ],
+          "secondary_topics": [
+            "Computer Use"
+          ],
+          "tags": [
+            "executable-code",
+            "direct-render",
+            "open-code",
+            "open-data",
+            "benchmark"
+          ],
+          "intro": "让编码智能体写代码生成网页和文档已经不新鲜了，可如果让它用代码工程来做专业级视频——精准控镜头运动、剪辑合成、特效融合和剧本分镜，现在最强的 AI 能交出什么答卷？FrontierVideo 打造了 100 道覆盖五大专业视频制作类别的开源基准，要求提交可编辑工程源码并按对象契约逐项实跑验真，结果给足每题 6 小时预算、横评七套顶尖智能体系统，最强也只拿到 60.9/100，在动态融合类里全军覆没、无一超过 26.4 分。",
+          "abstract_zh": "编码智能体正将数字产物创作从文档和网页拓展至视频领域。专业视频制作要求对外观、布局、时间节奏与运动进行精确控制，但现有基准难以可靠核验这些细粒度要求。作者推出包含五大制作类别、每类 20 题共 100 题的 FrontierVideo 基准，每道题均要求提交可编辑源工程及其渲染视频，并围绕任务指定对象开展验真。重建赛道覆盖视觉复现、素材剪辑、动态融合与 3D 运镜，直接执行提交工程并通过公开对象契约与参考逐项比对属性；创作赛道覆盖剧本实现，由视觉语言裁判回答源于剧本的逐镜头对象问题同时保留创作自由。作者给七套前沿智能体系统每题提供 6 小时预算实测：最强系统综合仅达 60.9/100，全部系统在动态融合类别均不超过 26.4 分；对象级得分清楚暴露了素材剪辑与动态融合丢目标、3D 运镜构图走样等短板，且重建与创作两条赛道对系统的排序明显不同。",
+          "method": "构建五阶段任务 authoring 与固定评分计划的 100 题专业代码视频基准（5 类 × 20 题）：重建赛道实际编译渲染提交的可编辑视频工程并按统一 JSON 对象契约核对各物体位置、时间与 3D 相机朝向；创作赛道用 VLM 裁判对照剧本分镜逐对象核验画面落地质量。",
+          "results": "在 100 题上以每题 6 小时预算横评 7 套前沿编码智能体系统（Fig. 1 与 Table 2，作者自报）：综合最高仅 60.9/100，最难的 Motion Fusion（动态融合）全员 ≤26.4/100；对象级诊断揭示主要失分来自目标遗漏与 3D 运镜构图偏差，且精确重建与开放创作两赛道排名分化显著。",
+          "limitation": "单题长达 6 小时的执行评测预算与复杂媒体资产校验使全量复测成本高昂，且创作赛道仍依赖 VLM 裁判打分。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 0,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7242003662",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "votes",
+                "count": 20,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.39988",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 231,
+                "source": "GitHub",
+                "url": "https://github.com/FrontierVideo/FrontierVideo",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.36315",
+          "title": "ProxyVerse-15K: Scaling Editable 3D Proxies for Real Video through Harness Distillation",
+          "authors_or_org": "Kehong Gong, Guanli Hou, Xiaoxu Zheng, Seunghun Lee, Mingxi Xu, ..., Mingyuan Zhang, Michael Bi Mi (Huawei Noah Research Institute)",
+          "published_on": "2026-11-26",
+          "url": "https://arxiv.org/abs/2611.36315",
+          "repo_url": "https://github.com/Garfield-kh/ProxyVerse-15K",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "directions": [
+            "3D Code",
+            "Video→Code",
+            "Code→Video"
+          ],
+          "secondary_topics": [
+            "World Model",
+            "环境规模化"
+          ],
+          "tags": [
+            "executable-code",
+            "guided-generation",
+            "open-code",
+            "open-data"
+          ],
+          "intro": "想把真实世界拍下来的视频拆成可以逐个挪动物体、换机位的 3D 结构代理，靠顶尖大模型一条条反复看图精修太贵，根本没法规模化。华为诺亚团队想了个“框架蒸馏”巧招：先让强模型在小批金标准视频里反复渲染、对比、查错、改模板，把摸索出来的通用修复招数沉淀成一套廉价工具流水线，让开源小模型批量跑完 1.5 万段（112 小时）真实视频，既能当视频生成器的强力 3D 支架，又能训练从视频反推 3D 代理的逆向模型。",
+          "abstract_zh": "作者推出 ProxyVerse-15K，将涵盖驾驶、户外步行和室内第一人称三大领域的 14,923 段真实视频（总计 112.0 小时）与帧对齐代理配对——这些代理是由带类型图元、带姿态物体与人体模板及相机路径构成的紧凑 4D 场景，可从新视角渲染并逐物体编辑。为规模化构建该数据集，作者提出“框架蒸馏（harness distillation）”：在经过视频核验的金标准子集上，强多模态模型通过“渲染-对比-诊断-编辑-验证”循环执行人类引导的递归自改进，再将可泛化的改进沉淀为由检测器、修复器、窄视觉问答、分层模块与模板组成的运行框架，供开源模型在无需任务微调的情况下批量处理其余视频。在代理到视频生成中，移除代理控制会使三领域 PSNR 下降 3.5–5.2 dB，而在相同代理条件下，作者的多领域基线在每个领域 PSNR 均高于大得多的商业视频模型。在全新的视频到代理逆向任务上，前馈基线从带位姿视频预测带类型 3D 物体、轨迹、地面与静态结构；经自动代理训练并在金标准评测，在驾驶与户外物体预测上超越公开单目 3D 检测器。代理编辑可将物体、运动与相机修改稳定传递至生成视频。",
+          "method": "直接呼应 Coda-DaVinci 思路但扩展至大规模真实视频：定义紧凑可编辑 4D 结构代理（类型化几何图元 + 物体/人体模板 + 相机轨迹）；先用强 MLLM 在金标准子集做人机协同的“渲染→对比→诊断→修改→验证”迭代自改进，再把通用策略蒸馏为模块化工具流水线供开源模型无微调跑满 14,923 段视频，并双向评测 Proxy→Video 引导生成与 Video→Proxy 逆向重建。",
+          "results": "在驾驶、户外步行、室内第一人称 14,923 段视频（112 小时）上实测（摘要与正文，作者自报）：Proxy→Video 任务中去掉 3D 代理控制会导致 PSNR 下跌 3.5–5.2 dB，且同代理条件下多领域开源基线 PSNR 全面胜过规模大得多的商业视频模型；逆向 Video→Proxy 前馈基线在自动化代理上训练后，于金标准驾驶与户外评测上优于既有开源单目 3D 检测器。",
+          "limitation": "4D 代理采用紧凑类型化图元与模板近似，难以刻画非刚体织物、液体或复杂细碎植被形变；且逆向预测当前假设输入视频已提供相机位姿。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 0,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7241598472",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "votes",
+                "count": 11,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.36315",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 29,
+                "source": "GitHub",
+                "url": "https://github.com/Garfield-kh/ProxyVerse-15K",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.40817",
+          "title": "CodingDINO: Learning to Represent What We See as Code with Agentic Reinforcement Learning",
+          "authors_or_org": "Qize Yu, Hanzhen Zhang, Yue Chen, Jiarui Lu, ..., Ping Luo, Shuchang Zhou, Zijian Wang (XPeng, PKU, HKU, CAS, THU, HKUST-GZ, NUS)",
+          "published_on": "2026-11-30",
+          "url": "https://arxiv.org/abs/2611.40817",
+          "repo_url": "https://github.com/Skywalker-yqz/CodingDINO",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "directions": [
+            "Image→Code",
+            "Video→Code",
+            "3D Code"
+          ],
+          "secondary_topics": [
+            "World Model"
+          ],
+          "tags": [
+            "executable-code",
+            "direct-render",
+            "open-code",
+            "online-rl",
+            "verifiable-reward"
+          ],
+          "intro": "大语言模型最擅长读写代码，那能不能让它把亲眼看到的图片和视频也直接“翻译”成可执行代码，就像用写程序的方式来理解世界？CodingDINO 搭了一个能跑 SVG、HTML、Three.js 和 Blender 的统一渲染沙盒，用多轮强化学习让模型不断“写代码→看渲染图→找差距→改代码”，奖励直接看渲染画面和原图的视觉特征是否一致；练完之后它不仅在六大视觉转代码榜上硬刚 Opus 5.5 和 GPT-6 Astra，甚至改一行 Three.js 代码就能操控原视频里的视角和物体。",
+          "abstract_zh": "表征至关重要。前沿大语言模型日益擅长通过编写与执行代码解决复杂任务，由此引出一个问题：视觉输入能否以同一种代码媒介来表征？将图像和视频重建为可执行程序，可以把外观、几何与时间动态显式化，形成可供 LLM 直接审视、推理与编辑的组合表征。现有视觉转代码方法大多局限于单次生成或推理期微调，在“利用视觉反馈”和“从反馈中学习”之间存在断层。作者提出统一智能体强化学习框架 CodingDINO，受 DINO 启发以“观测-渲染一致性”作为跨 2D/3D 图像与视频的通用学习原则。统一运行框架负责执行并渲染 SVG、HTML、Three.js、Blender 与动画程序，同时返回渲染图与执行诊断。模型先在经核验的教师轨迹上做 SFT，再通过多轮 RL 学习在该框架中编写、渲染、检查和修改代码；每条轨迹依据执行有效性与冻结 DINO 特征及相对深度衡量的视觉一致性获得奖励。在六项图像转代码与视频转代码基准上，CodingDINO 媲美 Opus 5.5 与 GPT-6 Astra 等前沿闭源模型，在 12 项核心指标中 10 项居首；即便完全不给渲染反馈，其单轮版本 CodingDINO-Single 仍平均保留 85.4% 的质量。",
+          "method": "构建统一跨引擎渲染执行沙盒（支持 SVG / HTML / Three.js / Blender / 动画脚本），将多模态理解重构为“视觉→代码→渲染→自检修改”的多轮智能体强化学习：先用经检验的教师轨迹 SFT 启动，再以程序可执行性 + 冻结 DINO 特征相似度 + 相对深度一致性的复合奖励训练多轮 RL；并验证单轮无反馈推理与单行代码反事实世界编辑能力。",
+          "results": "横跨 6 项 Image→Code 与 Video→Code 基准（12 项核心指标，摘要与 Sec. 9，作者自报）：CodingDINO 10/12 项指标排名第一，与 Claude Opus 5.5、GPT-6 Astra 齐平或领先；无渲染反馈的单轮版本 CodingDINO-Single 平均保持 85.4% 质量；在 Three.js 视频重建案例中（Fig. 9），单行修改相机高度、物体宽度或个体数量即可生成物理轨迹连贯的反事实编辑渲染。",
+          "limitation": "目前视觉重建依托符号代码渲染，在高度写实纹理与复杂自然光照还原上仍受限于 SVG/Three.js/Blender 程序原语的表达上限；多轮渲染 RL 的沙盒执行开销也显著高于纯文本训练。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 0,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7241943548",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "votes",
+                "count": 10,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.40817",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 26,
+                "source": "GitHub",
+                "url": "https://github.com/Skywalker-yqz/CodingDINO",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2612.02434",
+          "title": "Code-based Image Generation: Benchmarking, Baselines, and Improved Rewards",
+          "authors_or_org": "Nicole Wang, Zhanhao Liang, Xingjian Leng, Liang Zheng (Australian National University)",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.02434",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "directions": [
+            "Code→Image"
+          ],
+          "tags": [
+            "executable-code",
+            "direct-render",
+            "online-rl",
+            "verifiable-reward",
+            "benchmark",
+            "frontier-explore"
+          ],
+          "intro": "让大模型写一段 JavaScript 代码直接画图，画出来的图无限高清还能随时改源码，可训练时怎么给奖励一直很尴尬：只让裁判看成品图，它看不出代码原本想画什么；只让裁判读代码，它又不知道画出来有没有被遮住。澳大利亚国立大学团队发现只要把“成品图 + 源码”同时递给裁判做 GRPO 强化学习，开源 27B 模型 Pictor-27B 在 GenEval2 上暴涨 18 分，直接追平甚至反超闭源教师混合体。",
+          "abstract_zh": "大语言模型编程能力的跃升使“用代码生成图像（CIG）”成为新兴范式：模型编写程序，再由渲染器绘成图像。作者在 CIG 任务上评测了前沿与开源权重 LLM，并追问两个问题：1）开源 LLM 能否通过后训练从更强模型学得此能力；2）拥有程序源码是否能带来更好的训练奖励？为此作者采用两阶段后训练：先用多强教师混合数据做 SFT 蒸馏，再用 GRPO 做强化学习，并对比仅给裁判看图像、仅看程序和同时看图文程序三种奖励。结果显示：1）后训练所得模型 Pictor-27B 在 GenEval2 和 PRISM-Bench 上追平或超越其教师混合体；2）程序确实能带来更优奖励——让裁判同时看到图像与程序训练出的模型比底座在 GenEval2 GM 上提升 18.0 分，高于仅看程序的 +15.5 分与仅看图像的 +14.3 分，人工偏好同样胜过仅看图像模型。原因在于单看图像不知某图形本意为何，单看程序不知渲染后是否可见，二者并用则让裁判得以对照成品核验程序意图。",
+          "method": "基于 Qwen3.8-27B 实施“多教师 SFT 蒸馏 + LoRA GRPO 在线强化学习”：生成 JavaScript 绘图程序经固定渲染器出图（渲染失败或全空白图直接罚分，60s 超时）；核心创新是向裁判模型（GPT-6.1 Sol）同时输入渲染图与源码，使其能核验代码意图与最终像素可见性是否对齐，避免纯图裁判盲评或纯码裁判漏看遮挡。",
+          "results": "在 GenEval2 与 PRISM-Bench 共 1,500 题上实测（摘要与 Appendix，作者自报）：Pictor-27B（Qwen3.8-27B 后训练）追平或超过多强教师混合体；在 GRPO 奖励消融中，“图像+程序”双视图裁判在 GenEval2 GM 上相对底座提升 +18.0 分，显著领先仅看程序（+15.5 分）与仅看图像（+14.3 分），并在人工盲评中获更高偏好率。",
+          "limitation": "强化学习奖励高度依赖高成本闭源多模态裁判（GPT-6.1 Sol）打分，且项目页声明开源代码与模型但截至观察日尚未关联到公开 GitHub 仓库。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "votes",
+                "count": 0,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2612.02434",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2612.00307",
+          "title": "Who Drew That Pixel? Fine-Grained Visual Attribution for Image-to-Code Generation and Editing",
+          "authors_or_org": "Hexuan Wang, Zixian Ma, Ranjay Krishna, Jaemin Cho (Johns Hopkins University, University of Washington)",
+          "published_on": "2026-11-30",
+          "url": "https://arxiv.org/abs/2612.00307",
+          "lane": "fresh",
+          "reading_tier": "scan",
+          "directions": [
+            "Image→Code"
+          ],
+          "tags": [
+            "executable-code",
+            "direct-render",
+            "online-rl",
+            "verifiable-reward",
+            "no-code-yet"
+          ],
+          "intro": "用强化学习教模型看图写 SVG 或网页代码时，以往都是整张图打一个总分，结果画对的按钮和画歪的图标领到一模一样的赏罚，模型根本不知道错在哪一行。这篇论文做了套“像素溯源”工具，把画布上每个出错的色块精准反查到对应的源码行号，在训练时只扣错行的分（额外耗时不到 1.3%），拿去当智能体工具还能让 27B 开源模型 4 轮就干翻原本 16 轮的成绩，省掉 84% 的 Token。",
+          "abstract_zh": "图像转代码的强化学习通常仅根据渲染图与参考图的整体视觉相似度给奖励；但 GRPO 等方法会给程序中每个 Token 分配相同优势值，导致画对元素的代码与画错元素的代码收到完全一致的学习信号。为此作者提出“渲染归因（render attribution）”，将渲染出的各个元素追溯回对应源代码以提供细粒度视觉反馈。训练期间将参考图与渲染图分解为独立元素，依据几何相似度一对一匹配，即便跨共享定义也能把元素专属优势精确分配到负责的源码 Token。在涵盖 SVG、TikZ 与 HTML 的五大基准（VFIG-Bench、VFIG-OOD、SVG-Bench Emoji、DaTikZ-v3、Design2Code）及三款底座模型上，RA-GRPO 在全部 28 项基准-指标对比中全面击败 GRPO（如 VFIG-Bench 上 LPIPS 降低 23%），且单步训练时间增幅不超过 1.3%。叠加代码感知奖励与结构信用分配后，还能更好保持代码结构与可编辑性。作为智能体工具接入时，渲染归因在同轮数预算下使前沿模型 Claude Sonnet 5.5 的 LPIPS 再降 17%，并让开源 27B 智能体用 4 轮和少 84% 的 Token 反超自身 16 轮表现。",
+          "method": "设计像素到源码行的渲染归因器：将参考图与渲染图分解成独立图形元素并一对一几何匹配，既用于训练端 RA-GRPO 的元素级 Token 信用分配（叠加代码结构可读性奖励），也封装成 `who_draws`、`fit`、`findings` 三款诊断工具供编码智能体在推理期精准定位并修改出错代码行。",
+          "results": "在 VFIG-Bench、VFIG-OOD、SVG-Bench Emoji、DaTikZ-v3 和 Design2Code 五大基准（28 项指标组合，摘要与 Sec. 4，作者自报）：RA-GRPO 28/28 全面胜过标准 GRPO（VFIG-Bench 上 LPIPS 降 23%），训练步耗时增加 ≤1.3%；作为编码工具接入 Claude Code 后，同预算下 Claude Sonnet 5.5 的 LPIPS 降 17%，Qwen3.8-27B 在 4 轮内超越原 16 轮表现且省 84% Token。",
+          "limitation": "测试时参考图没有源码，需靠颜色量化与连通域分割近似拆分元素，面对复杂渐变、半透明叠加或摄影级位图时归因精度会下降；截至观察日公开代码库尚未在论文中附直链。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "votes",
+                "count": 0,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2612.00307",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.41408",
+          "title": "Programmatic Multimodal Memory: Learning to Read Long Videos with Code",
+          "authors_or_org": "Xuanming Shang, Yuhang Han, Yan Shu, Dingning Liu, Li Ding, ..., Zequn Yang, Yanfeng Wang (SJTU, Shadoweave, HKUST-GZ, Univ. of Trento)",
+          "published_on": "2026-11-30",
+          "url": "https://arxiv.org/abs/2611.41408",
+          "lane": "fresh",
+          "reading_tier": "scan",
+          "directions": [
+            "Video→Code"
+          ],
+          "secondary_topics": [
+            "Personal Agent"
+          ],
+          "tags": [
+            "executable-code",
+            "online-rl",
+            "long-term-memory",
+            "no-code-yet",
+            "frontier-explore"
+          ],
+          "intro": "想让 AI 翻看长达好几天的随身录像回答一个小问题，过去都是在存录像时就提前压缩成摘要，结果真提问时发现关键细节早被删丢了。PMM 反过来把“挑重点”留到提问那一刻：先把原始时间戳字幕原封不动存好，提问时让 9B 小模型在 Python 命令行里多轮写代码筛线索、按需调出原始视频帧核对，结果在长达一周的个人生活视频问答里直接领先 GPT-5 和 Gemini 2.5 Pro 将近 20 分。",
+          "abstract_zh": "回答跨越数小时甚至数天视频的问题，需要从远超任何模型单次读取长度的录像中找回几秒钟的证据。大多数记忆系统在写入阶段就决定哪些信息重要：在问题尚未出现前就把视频压缩成记忆库或结构图，从而丢失后续问题所需的细节。作者转而将这一决定推迟到读取阶段：程序化多模态记忆（PMM）一次性写入带时间戳字幕与转写文本的多尺度时间记忆而不做合并压缩，并与原始视频保持对齐。由于单轮检索会漏掉大量证据，主模型在持久 Python REPL 中分多轮编写代码读取记忆，跨天筛选记录、批量查询冻结子模型并按需查看原始视频帧。鉴于小尺寸开源模型零样本难以协同代码检索与查帧，作者通过证据接地 SFT 与结果奖励 RL 将 Qwen3.5-9B 训练为 REPL 主模型。所得 PMM-9B 较其零样本版本提升 12.1 分，在全部五项个人记忆与长视频基准上超越所有开源模型与智能体基线，平均击败独立运行的 GPT-5 和 Gemini 2.5 Pro，并在长达一周的 EgoLifeQA 上领先近 20 分。",
+          "method": "将长视频理解从“写时压缩”改为“读时编程检索”：写阶段保留完整未合并的多尺度时间戳描述/转写索引并挂钩原视频；读阶段由经过证据接地 SFT + 结果奖励 RL 训练的 Qwen3.5-9B 在持久 Python REPL 中编写过滤脚本、批调用冻结视觉子模型并按需抽取原帧作答。",
+          "results": "在五项个人记忆与长视频基准上实测（摘要，作者自报）：PMM-9B 比零样本 Qwen3.5-9B 高 12.1 分，在全部五项基准上领先所有开源模型与智能体基线，平均分超过单跑 GPT-5 与 Gemini 2.5 Pro，并在一周跨度的 EgoLifeQA 上领先近 20 分；且在输入 Token 效率帕累托前沿上全面压制开源对照。",
+          "limitation": "读时多轮 Python REPL + 按需查帧会带来显著的推理轮次延迟，且初始未压缩时间记忆仍依赖高质量离线字幕/转写管线；截至观察日仅发布项目页，代码仓尚未公开。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 0,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7241949594",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "votes",
+                "count": 0,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.41408",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.40692",
+          "title": "SceneWright: Benchmarking Coding Agents on Multi-View Procedural 3D Modeling of Outdoor Scenes",
+          "authors_or_org": "Yuning Zhang, Haotian Chen, Yangmiao Zhang, Tiexin Li, ..., Weikai Huang, Xinke Li (SoTALab)",
+          "published_on": "2026-11-30",
+          "url": "https://arxiv.org/abs/2611.40692",
+          "lane": "fresh",
+          "reading_tier": "scan",
+          "directions": [
+            "3D Code",
+            "Video→Code"
+          ],
+          "secondary_topics": [
+            "World Model"
+          ],
+          "tags": [
+            "executable-code",
+            "direct-render",
+            "benchmark",
+            "no-code-yet"
+          ],
+          "intro": "给编码智能体看几张航拍或一段街景巡检视频，让它写 Blender 代码把整条户外街道按真实比例搭成可编辑 3D 场景，能做到什么程度？SceneWright 建了 50 个带精确真值的户外场景、100 道题横评 22 组模型与框架配置，发现现有智能体表面看起来还凑合、一量真实三维尺寸就露馅，而且给再密的视频也只看了不到 1% 的帧；不过把强模型的检查与测量套路写进技能提示，弱模型不改权重也能明显涨分。",
+          "abstract_zh": "编码智能体能否根据标定多视角画面用代码重建户外场景？作者研究多视角程序化 3D 建模任务：智能体需编写 Blender 代码，在已知相机位姿的真实尺度坐标系中构建带类别标签的 3D 实体。现有评测仅看 2D 渲染图易掩盖几何缺陷，或对齐网格时放过位姿与尺度错误。为此作者推出 SceneWright，包含 50 个脚本生成的户外场景（四类城市街景与自然地形）及其精确 Blender 真值，每个场景同时设为稀疏图像与密集巡检视频两项任务共 100 题，直接对照真值从布局、语义组成、几何精度与视觉保真四维评分。作者测试 11 款模型在自家 CLI 与 OpenCode 下的共 22 种配置，发现底层模型主要决定性能梯队，运行框架的影响因模型而异，烧更多 Token 并不带来更好重建；智能体在真实尺度结构上的差距远大于外观表面，且在现有接口下几乎无法从密集视频中获得超出稀疏图的收益（实际仅用到不足 1% 的视频帧）。最后，将顶尖智能体的巡检、迭代修正与摄影测量做法固化为运行框架技能后，可在不更新权重的情况下提升两个较弱模型的表现。",
+          "method": "构建 50 个程序化 Blender 户外场景真值（城市直街、L 形转角、十字路口、有机街区与自然地形）及 100 项“稀疏多图 / 密集视频 → 可执行 Blender 脚本”任务，直接对比三维真值评测布局、语义、真实尺度几何与视觉保真四维指标，并横向比较厂商 CLI 与 OpenCode 框架及技能迁移效果。",
+          "results": "在 100 题上实测 11 款模型 × 2 种框架共 22 种配置（摘要与 Fig. 1，作者自报）：性能梯队主要由底座模型决定，更高 Token 消耗与重建质量无正相关；模型间在三维几何尺度上的差距显著大于外观分数；密集视频输入仅使用 <1% 帧、相对稀疏视角几乎无增益；将强模型检查与摄影测量习惯提炼为框架技能后显著提升两款弱模型得分。",
+          "limitation": "50 个基准场景均由脚本程序化生成而非真实激光雷达扫描街景，材质和几何复杂度低于真实城市；截至观察日未公开代码与评测脚本仓库。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 0,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7241944579",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "votes",
+                "count": 1,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.40692",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "topic": "GUI Agent",
+      "priority": "tier1",
+      "note": "本期 GUI Agent 兼顾「纯视觉单次前向低延迟定位」「UI 控件感知视觉预训练」「多模态智能体进度感知蒸馏与细则 RL」「视觉 Token 保坐标剪枝」四条主线，并补读 ICLR 2025 在线课程 RL 里程碑老作 WebRL（2411.02337，403 引用 / 541 星）：新作核心包括 1,280 Token 预算追平 Opus 4.6 的手机定位模型 Manina-4B-HD-1.0（2612.00985）、Wix 13.6 万网页控件掩码预训练 Masking by Design（2611.41319）、阿里进展感知在线蒸馏 Δ-OPD（2611.40952，HF 25 票）以及蚂蚁/东南大学多模态搜索细则 RL RubricSearch（2611.39664）；并纳入免训练保坐标剪枝 PéPITE（2612.01720）。浏览器长程任务合成首推 WebRelay（2612.02298）见「环境规模化」。",
+      "papers": [
+        {
+          "id": "arxiv:2612.00985",
+          "title": "Manina-4B-HD-1.0: Single-Pass Mobile GUI Grounding at a 1,280-Token Visual Budget",
+          "authors_or_org": "Henry Yuan (Manina AI)",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.00985",
+          "repo_url": "https://github.com/onehumanbeing/esp32-iphone-agent",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "Computer Use"
+          ],
+          "tags": [
+            "open-code",
+            "real-eval"
+          ],
+          "intro": "拿纯摄像头和硬件模拟器操控未越狱的真 iPhone 时，拿不到系统界面树，全靠视觉模型一眼找准图标坐标——可主流多模态模型一个个字吐坐标太慢，碰到没文字标签的小图标又老点偏。Manina-4B-HD-1.0 基于 Qwen3.5-4B 加上单次前向空间读出头，硬卡在每张截屏 1,280 个视觉 Token 以内一步出坐标，不用来回裁剪放大就在手机榜跑出 96.81% 击败 8B 竞品，接上 GPT-4o 跑完 133 道纯视觉 iOS 真机题还追平了 Claude Opus 4.6。",
+          "abstract_zh": "在真实移动设备上运行的 GUI 智能体需要在严格算力与分辨率预算下实现精准视觉定位。标准视觉语言模型将点击定位表述为自回归坐标 Token 生成，既带来多步解码延迟，又在无文字标签移动图标和宽交互行上出现系统性偏差。作者推出基于 Qwen3.5-4B 构建的 40 亿参数单次前向 GUI 定位模型 Manina-4B-HD-1.0。在严格限制每屏最多 1,280 个视觉 Token、单次前向推理（无多轮局部放大裁剪或测试时集成）的条件下，该模型在 ScreenSpot-v2 移动端达到 96.81%（485/501），在完整 ScreenSpot-v2 达到 94.18%（support_kl）/ 94.34%（support_kl_iou），在同等视觉 Token 预算下将移动图标定位错误率较 Qwen3.5-4B 底座削减 36.4%，并超越 UI-Venus-1.5-8B（96.6%）等 8B 基线。在严格纯视觉（零 XML 无障碍树）的 iOSWorld 全部 133 道原生 iOS 端到端任务中，将 Manina-4B-HD-1.0 搭配 gpt-4o-2024-11-20 取得 26.3% 完整任务通过率（65.5% 评分细则满足率），追平 Claude Opus 4.6（26.3%）并超越 GPT-5.4（20.3%）。",
+          "method": "摒弃缓慢的自回归文本坐标解码，在 Qwen3.5-4B 混合视觉语言底座上接入单次前向空间定位读出头与分布一致解码（support_kl / support_kl_iou），严格将单屏输入压在 1,280 视觉 Token 以内一步输出点击点、边界框与置信度；配套硬件闭环部署面向无障碍树受限的真实 iPhone 场景。",
+          "results": "离线定位与在线端到端双评测（摘要与正文，作者自报）：ScreenSpot-v2 移动端 96.81%（485/501，超越 8B 模型 UI-Venus-1.5-8B 的 96.6%，较同预算 Qwen3.5-4B 图标误点降 36.4%），全集 94.34%（1,200/1,272）；iOSWorld 全部 133 道原生 iOS 纯视觉端到端任务中，搭配 GPT-4o 达到 26.3% 完整任务通过率（65.5% 细则满足率），追平 Claude Opus 4.6（26.3%）并超过 GPT-5.4（20.3%）。",
+          "limitation": "公开发布的 Manina-4B-HD-1.0 仅负责静态单步视觉定位，闭环端到端动作预测仍需外挂上层规划模型（其端到端单步动作版 Manina-4B-Lite-1.0 仅以闭源 API 形式提供）；且报告篇幅较短（2 表技术报告），缺少精细训练数据配方披露。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "votes",
+                "count": 5,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2612.00985",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 5818,
+                "source": "GitHub",
+                "url": "https://github.com/onehumanbeing/esp32-iphone-agent",
+                "observed_on": "2026-12-03",
+                "note": "共享仓库（Manina AI 硬件在环 iPhone Agent 主开源项目，论文权重与评测脚本托管于 Hugging Face）"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.41319",
+          "title": "Masking by Design: Component-Conditioned Pretraining for User Interfaces",
+          "authors_or_org": "Shon Otmazgin, Shahar Nahum, Adi Dick-Charnilas, Gershon Goland, Amit Israeli, Gilad Barkan (Wix.com)",
+          "published_on": "2026-11-30",
+          "url": "https://arxiv.org/abs/2611.41319",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "多模态编程"
+          ],
+          "tags": [
+            "open-data",
+            "offline-only",
+            "no-code-yet"
+          ],
+          "intro": "网页和 App 界面不是自然拍出来的照片，而是由按钮、输入框、菜单栏这些结构化控件拼出来的——可传统视觉编码器做掩码预训练时总是随机遮块，大面积背景图被遮了一遍又一遍，真正关键的小按钮和小输入框经常漏掉。建站平台 Wix 用 13.6 万张自带精确控件框的网页截图做了“按控件精准遮挡”的 I-JEPA 继续预训练，强制每个控件不管多小都必须被遮住并预测，把 SigLIP2 的 12 类 UI 控件线性探针 Macro-F1 从 61.5 拉到 66.0，全部 12 类零退化，并开放了预训练编码器和 9,000 页精标数据。",
+          "abstract_zh": "网页用户界面是组装而成的而非拍摄所得：页面由控件构成，从像素恢复这些控件支撑着设计工具、无障碍审计、UI 测试和软件智能体。页面渲染后同时保有截图与结构化文档两种表示，后者命名每个控件并确定其包围盒。不同于以往将文档当作上下文或预测目标，作者提出“控件条件掩码”，直接利用结构化文档为图像编码器预训练生成掩码：无论大小、位置或出现频率，12 类目标控件中的每一个都有一部分被遮挡成为预测目标。依托 Wix 平台统一词表下的 136,277 张渲染网页，作者用该策略结合 I-JEPA 继续预训练 SigLIP2 编码器，线性探针预测控件类别的 Macro-F1 由 61.5 跃升至 66.0。严格控制其余设置改用随机掩码对比，三随机种子下控件条件掩码仍高出 1.3 Macro-F1，增益集中在随机掩码覆盖不足的 5 类控件，且全部 12 类均较冻结 SigLIP2 获得提升。作者通过项目页释放代码、预训练编码器及含 9,000 页标注的评测与探针数据。",
+          "method": "用网页 DOM/结构化设计树中的精确控件框驱动 I-JEPA 自监督掩码策略（Masking by Design），配合类别平衡损失权重（Table 11）确保小面积低频 UI 控件（如按钮、输入框、列表复用器）均获得充分遮挡预测训练，从而强化 SigLIP2 视觉编码器的界面语义表征。",
+          "results": "WACV 2027 VisionDocs Workshop 录用；在 136,277 页 Wix 语料预训练及 9,000 页 12 类 UI 控件评测上实测（摘要与 Table 11，作者自报）：SigLIP2 线性探针 Macro-F1 由 61.5 升至 66.0（按钮 78.8→80.9、文本 82.7→85.9、全部 12 类无一退化），较同条件随机掩码三随机种子平均再高 +1.3 Macro-F1（全类别平衡端点领先 +1.74 至 +2.38）。",
+          "limitation": "目前仅通过线性探针评测静态 UI 控件分类表征，尚未直接接入端到端多步 GUI 智能体（如 OSWorld/WebArena）量化对下游任务成功率的实际提升；且项目页暂未指向独立 GitHub 代码仓。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 0,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7242020583",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.40952",
+          "title": "Progress-Aware On-Policy Distillation for Multimodal Agents",
+          "authors_or_org": "Meng Yang, Rongxue Li, Shurui Li, Hao Zhou, Yongliang Tao, Lulu Hu, Bin Yang, Zhao Xu, Weihua Luo, Bowen Xu (Alibaba Group)",
+          "published_on": "2026-11-30",
+          "url": "https://arxiv.org/abs/2611.40952",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "递归自我改进"
+          ],
+          "tags": [
+            "online-rl",
+            "real-eval",
+            "no-code-yet"
+          ],
+          "intro": "用在线蒸馏训练小尺寸多模态工具智能体时，模型经常陷入“低效空转”——明明已经查够了线索或者走偏了路，还在不停点工具、反复检索，直到把步数预算耗光。阿里团队提出进展感知在线蒸馏 Δ-OPD：盯住每一步之后学生对正确答案的“就绪度变化”，有实质进展的步骤继续温和对齐教师，原地打转的步骤就切强监督拉回教师替代方案，且一旦已经足够答对就屏蔽掉多余瞎忙活的损失——零额外采样、零推理开销，在 OmniGAIA 上把 4B 模型从 40.8% 拉到 45.4%，耗尽预算的瞎转悠比例直接砍掉 35.9%。",
+          "abstract_zh": "标准在线蒸馏（OPD）在学生访问的所有状态上施加统一目标，但在长程多模态任务中，局部教师对齐可能与学生的实际推进脱节。作者发现“低进展延续”现象——紧凑型智能体反复搜索或调用工具却未实质推进答案状态。为此提出进展感知蒸馏方法 Δ-OPD，根据步级“答案就绪度（学生当前状态对参考答案的支持度）”变化幅度动态调节教师监督：对有进展的交互保留反向 KL，对低进展交互切换正向 KL 以强化教师支持的替代路径；对已验证成功轨迹，当就绪度超过成功参考线后屏蔽多余低进展延续的损失。该方法完全运行于学生自生轨迹，无需额外 rollout 亦零推理开销。在 OmniGAIA、VideoDR 与 VisualSimpleQA 上对 Qwen3.5-4B 与 2B 均取得提升；在 OmniGAIA 上将 Qwen3.5-4B 准确率由标准 OPD 的 40.8% 提至 45.4%，并将预算耗尽率从 15.3% 降至 9.8%（相对降幅 35.9%）。",
+          "method": "以步级“答案就绪度 Δ”度量多模态工具智能体的真实进度，按进度切换反向 KL（稳步推进）与正向 KL（低效空转纠偏），并对成功轨迹中已达答案就绪阈值后的冗余延续步骤做损失掩码，全程复用学生原轨迹且推理期零额外开销。",
+          "results": "在 OmniGAIA、VideoDR 与 VisualSimpleQA 三项长程多模态代理基准上以 Qwen3.5-4B / 2B 实测（摘要，作者自报）：OmniGAIA 上 Qwen3.5-4B 准确率较标准 OPD 由 40.8% 提升至 45.4%（+4.6 pp），预算耗尽率由 15.3% 压低至 9.8%（相对下降 35.9%）；消融证实精准定位正向 KL 作用步比单纯调节比例更关键。",
+          "limitation": "训练期计算“答案就绪度”需要已知参考答案，适合带标准答案的多模态检索/问答代理，向开放式长程 GUI 状态操作迁移时需改用子目标进度估计；代码仅随补充材料提供，暂无公开 GitHub 仓。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 0,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7241955130",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "votes",
+                "count": 25,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.40952",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.39664",
+          "title": "RubricSearch: Learning Multimodal Agentic Search from Rubric Rewards and Experience-Conditioned Self-Distillation",
+          "authors_or_org": "Ming Dai, Zhihong Lu, Jinjie Gu, Jing Hao, Kai Chen, Jian Wang, Lijun Wu, Wankou Yang (Southeast University, Ant Group)",
+          "published_on": "2026-11-29",
+          "url": "https://arxiv.org/abs/2611.39664",
+          "lane": "fresh",
+          "reading_tier": "scan",
+          "secondary_topics": [
+            "环境规模化"
+          ],
+          "tags": [
+            "online-rl",
+            "verifiable-reward",
+            "real-eval",
+            "no-code-yet"
+          ],
+          "intro": "训练多模态网页搜索智能体时，只在最后对一遍答案很容易遇到“整组全错零梯度”，而且前头找图定位和后头网页查证混成一个分也分不清功劳。蚂蚁集团与东南大学提出 RubricSearch：自动造出带中间事实评分细则的渐进式视觉搜索题，让半成品也能拿到细腻过程分，再在在线 RL 里让共享权重的“自教师”偷看同题的动作-观测轨迹来校准每个动作和答案的 Token 级优势——把有效梯度组占比从 36.5% 拉到 57.7%，最终 9B 策略在六大公开榜均分暴涨 14.6 个百分点。",
+          "abstract_zh": "多模态智能体搜索要求模型定位视觉实体、在网页中搜集证据并经多轮工具调用合成事实答案。仅奖励最终答案正确存在两大局限：中间事实进展得不到正反馈，且组相对目标给作用截然不同的决策分配同一个轨迹级优势。作者提出 RubricSearch 训练配方：首先由智能体流水线自动合成显式要求中间事实的视觉问题，并为每项事实配上带来源依据的加权细则；其次通过分层轨迹蒸馏仅在短预算失败后放宽预算采集演示；在线 RL 阶段则以细则奖励激励部分完成，并辅以经验条件自蒸馏精修 Token 级优势——共享策略权重的自教师阅读同题动作-观测轨迹并重评学生采样的动作与答案，以有界对数概率差充当无独立评论家网络的校正信号（推理期完全移除）。分析表明细则监督将非零奖励方差采样组占比从 36.5% 提至 57.7%，动作-观测轨迹比纯参考答案更适合作校准上下文；横跨六项公开基准，9B 最终策略较带工具的 Qwen3.5-9B 平均准确率大涨 14.6 个百分点。",
+          "method": "把细则过程奖励与“经验条件自蒸馏”融合进在线 RL：① 自动合成带中间事实与来源细则的渐进多模态网页搜索任务提高有效梯度比例；② 在线 RL 中由共享权重的自教师读取同题动作-观测轨迹对学生动作/答案做有界 log-prob 差值校正（无需额外 Critic 网络），推理期零开销。",
+          "results": "在六项公开多模态智能体搜索基准上以 Qwen3.5-9B 实测（摘要，作者自报）：细则监督任务将非零奖励方差的采样组比例由 36.5% 提升至 57.7%；最终 9B 策略跨六大基准平均准确率较带工具原版 Qwen3.5-9B 暴涨 +14.6 个百分点；消融证实完整动作-观测轨迹作为自教师上下文优于仅给参考答案。",
+          "limitation": "任务聚焦多模态网页信息检索与事实汇总，不涉及带表单提交与状态改写的交互式 GUI/OS 操控；且截至观察日尚未公开训练代码与合成细则数据集。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 0,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7241943355",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2612.01720",
+          "title": "PéPITE: Position-Preserving Image Token Exclusion for Efficient GUI Grounding",
+          "authors_or_org": "Avshalom Manevich, Emrick Sinitambirivoutin (H Company)",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.01720",
+          "lane": "fresh",
+          "reading_tier": "scan",
+          "tags": [
+            "offline-only",
+            "infra",
+            "no-code-yet",
+            "frontier-explore"
+          ],
+          "intro": "电脑截屏动辄吞掉几千个视觉 Token，把本地 3B–9B 定位模型的显存和吞吐全堵死了；可普通图像剪枝为了省算力会把剩下的图像块重新编号或合并，直接搞丢了点击最关键的 2D 坐标位置。H Company 提出免训练剪枝法 PéPITE：只看图片本身把最雷同的纯色背景块删掉一半，同时死死保留每个剩余块的原始二维位置编码，连指令都不依赖方便整图缓存复用，在 5 款主流模型上把 vLLM 吞吐拉高 44%，精度只掉了 1.2 分。",
+          "abstract_zh": "将自然语言指令与截图映射为点击位置的 GUI 定位模型是计算机使用智能体的核心，而图像 Token 占据其大部分推理开销（预填充计算、KV 缓存显存与图像嵌入缓存容量）。作者提出免训练方法 PéPITE（位置保留图像 Token 剔除），按视觉编码器嵌入的平均两两余弦相似度衡量每个图像 Token 的冗余度，直接丢弃最冗余的 ρ 比例。多数 Token 缩减方法会合并或重编剩余 Token，破坏定位所依赖的空间坐标身份；而同期 GUI 剪枝方法或依赖像素统计、或需依赖指令的训练打分器从而无法跨请求缓存。PéPITE 将保留下来的每个 Token 留在原 2D 位置且仅依据图像本身打分，使剪枝后图像一次编码即可跨请求复用。在 ScreenSpot-v2 和 ScreenSpot-Pro 上评测七款开源定位模型：在丢弃一半（ρ=0.5）时，其中五款模型在 ScreenSpot-v2 中位仅降 1.2 分、ScreenSpot-Pro 降 3.0 分，而另两款严重退化（作者逐一分析原因）。在模拟智能体负载下，无 vLLM 嵌入缓存时吞吐平均提升 29%，开启嵌入缓存后提升 44%。对 Qwen3.5 混合注意力架构的机制分析表明，其循环更新门原本就会下调高冗余 Token 权重。",
+          "method": "在视觉编码器输出层计算图像 Token 间的平均余弦相似度并剔除最冗余的 ρ 比例（纯图像驱动、与文本指令无关，天然兼容 vLLM 图像嵌入缓存），同时在 M-RoPE 中严格保留被留存 Token 的原始稀疏 2D 坐标位置而非重新紧凑编号；直接集成进 vLLM 推理引擎。",
+          "results": "NeurIPS 2026 SLM-Agents Workshop；在 ScreenSpot-v2 / Pro 离线评测七款 3B–9B 开源模型及模拟代理吞吐（Table 1 & Table 10，作者自报）：ρ=0.5 砍半图像 Token 时，五款模型在 ScreenSpot-v2 / Pro 中位仅损失 1.2 / 3.0 分，模拟服务吞吐在不开/开 vLLM 嵌入缓存时分别平均提速 +29% 与 +44%（如 GUI-Owl-7B 从 5.51 升至 7.32 req/s）。",
+          "limitation": "有两款参评开源定位模型在 ρ=0.5 时出现严重精度崩塌，说明方法对底座架构与 M-RoPE 稀疏位置鲁棒性敏感；吞吐测试基于模拟代理负载而非真实在线多步任务，且文中虽称释放 vLLM 代码但尚未附可访问 GitHub 链接。",
+          "heat": {
+            "unavailable": "近期新作（2026-12-01 发布），截至 2026-12-03 尚未查到 OpenAlex 引用、Hugging Face Papers 投票或官方 GitHub 仓库。"
+          }
+        },
+        {
+          "id": "arxiv:2411.02337",
+          "title": "WebRL: Training LLM Web Agents via Self-Evolving Online Curriculum Reinforcement Learning",
+          "authors_or_org": "Zehan Qi, Xiao Liu, Iat Long Iong, Hanyu Lai, ..., Jie Tang, Yuxiao Dong (Tsinghua University, Zhipu AI)",
+          "published_on": "2024-11-04",
+          "url": "https://arxiv.org/abs/2411.02337",
+          "repo_url": "https://github.com/THUDM/WebRL",
+          "lane": "popular_backlist",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "环境规模化",
+            "Continual Learning"
+          ],
+          "tags": [
+            "open-code",
+            "open-data",
+            "online-rl",
+            "real-eval"
+          ],
+          "intro": "想用开源小模型练出能上网办事的网页智能体，过去卡在三道死胡同里：训练题太少、跑完几十步才给一个成败分太稀疏、边练边学还容易把旧本事忘光。清华与智谱在 ICLR 2025 提出的 WebRL 专门从智能体做错的题里不断自动出新难度的衍生题，配上结果奖励模型和防分布漂移的在线策略更新，硬是把 Llama-3.1-8B 和 GLM-4-9B 在 WebArena-Lite 上的成功率从不到 7% 干到了 42%–43%，翻倍吊打 GPT-4o。",
+          "abstract_zh": "大语言模型在自主网页智能体任务中展现出巨大潜力，但现有系统高度依赖昂贵的闭源模型 API，而开源 LLM 缺乏必要的决策能力。本文提出自演化在线课程强化学习框架 WebRL，用于基于开源 LLM 训练高性能网页智能体。WebRL 针对构建网页智能体的三大核心难题——训练任务稀缺、反馈信号稀疏及在线学习中的策略分布漂移——引入了三项设计：1）从失败尝试中生成新任务的自演化课程；2）稳健的结果监督奖励模型（ORM）；3）保障持续提升的自适应强化学习策略。作者将 WebRL 应用于开源 Llama-3.1 与 GLM-4 模型：在 WebArena-Lite 上，WebRL 将 Llama-3.1-8B 的成功率从 4.8% 提升至 42.4%，将 GLM-4-9B 从 6.1% 提升至 43.0%，大幅超越 GPT-4-Turbo（17.6%）、GPT-4o（13.9%）以及此前最强的开源网页智能体 AutoWebGLM（18.2%）。",
+          "method": "构建三件套在线网页 RL 闭环：① 失败驱动自演化课程——把上一轮没做对的网页任务当种子生成难度相近、表述更多样的新任务并过滤可行性；② 训练基于末态 HTML 的结果监督奖励模型（ORM）弥补稀疏反馈；③ 采用带 KL 约束与成功经验回放的自适应在线 RL 抑制策略漂移与旧站遗忘。",
+          "results": "ICLR 2025 录用；在真实自托管浏览器基准 WebArena-Lite 上实测（Fig. 1 与主表，作者自报）：Llama-3.1-8B 成功率由 4.8% 跃升至 42.4%，GLM-4-9B 由 6.1% 跃升至 43.0%，显著超越同期闭源 GPT-4-Turbo（17.6%）、GPT-4o（13.9%）及开源 SOTA AutoWebGLM（18.2%）。",
+          "limitation": "结果奖励模型仅读取任务终态 HTML 内容判断成败，缺乏像今日首推 WebRelay 那样的中间过程与截图反作弊校验；且训练与评测同在 WebArena 五个自托管站点域内，跨站开放网页外推能力受限。",
+          "backlist_evidence": [
+            {
+              "summary": "ICLR 2025 正式录用，OpenAlex 已累计 403 次学术引用，成为开源网页智能体在线课程 RL 的标准基线",
+              "url": "https://openalex.org/W4404355279"
+            },
+            {
+              "summary": "官方开源仓库 THUDM/WebRL 累计 541 Star，配套公开代码、模型与任务过滤/课程生成流程",
+              "url": "https://github.com/THUDM/WebRL"
+            }
+          ],
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 403,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W4404355279",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "votes",
+                "count": 34,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2411.02337",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 541,
+                "source": "GitHub",
+                "url": "https://github.com/THUDM/WebRL",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "topic": "环境规模化",
+      "priority": "tier1",
+      "note": "今日核心黄金交叉带重镇！今日首推商汤/北大/港科大联合开源的 WebRelay（2612.02298），用 517 站点信息流图先锁路径再生成 3,549 道跨站可验证浏览器长程任务，并揭穿“只看最终答案”会虚高 18–33 个百分点；紧随其后的是专攻多分支沙盒秒级写时复制调度的 ForkTide（2612.01191）与微软高赞开源的自适应评估器进化框架 EvalOpt（2612.02431，HF 63 票），配合腾讯混元防噪声评分细则 RAR^2（2611.39795）与随机节点安全缓存共享 Copula（2612.00629）；并纳入两篇具身环境规模化破圈佳作：靠合成 5,000 个可执行仿真环境零样本通吃真机的 RoMA（2611.41797）和自动生成可验证物理密室的 RoboEscape（2612.02012）。",
+      "papers": [
+        {
+          "id": "arxiv:2612.02298",
+          "title": "WebRelay: Plan-First Synthesis of Verifiable Long-Horizon Tasks for Browser Agents",
+          "authors_or_org": "Chenting Xu, Chuang Peng, Zilin Guo, Qiang Lin, Yichen Liu, ..., Lewei Lu, Dan Xu (SenseTime Research, PKU, BJTU, HKUST, BIT, CPII)",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.02298",
+          "repo_url": "https://github.com/ACE-Prism/WebRelay",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "GUI Agent",
+            "Computer Use"
+          ],
+          "tags": [
+            "open-code",
+            "open-env",
+            "open-data",
+            "real-eval",
+            "scalable-synthesis",
+            "verifiable-reward",
+            "benchmark"
+          ],
+          "intro": "让浏览器智能体跨好几个网站查资料、算中间值再交付表格，它们常偷懒靠背题瞎蒙，而传统“只对最终答案”的打分根本抓不出这种作弊，白白把分数虚高了 18 到 33 个百分点。WebRelay 反过来先在 517 个真实网站的信息流图里锁死必经路线、交付物和轨迹核验点，最后才让模型把任务写成自然语言，一口气造出 3,549 道题并配上过滤捷径的 BrowseHarness 沙盒，仅用 733 条验真轨迹微调就把 27B 开源模型从 14.7% 拉到 57.3%，直接挤进闭源第一梯队。",
+          "abstract_zh": "长程浏览器任务要求智能体跨网站收集实时证据、跨步传递中间值并合成结构化产物。然而智能体往往依赖参数化记忆而非真实页面内容，从而产出看似合理却无证据支撑的结果；同时，仅看答案的评分方式会漏掉执行过程中的此类作弊与失误。为此作者提出“先定计划、后写表述”的合成框架 WebRelay：在语言模型选择具体实体与措辞之前，先在包含 517 个网站的类型化信息流图上锁定跨站路由、交付物和可轨迹核验的要求，共生成 3,549 道任务。作者进一步从中人工审计出覆盖 100 个独立域名的实时网页基准 LH-LiveWeb（100 题），配备页内接地且容忍轻微漂移的答案键，基于录制轨迹与截图从产物、过程和答案三层联合评判。为统一执行、训练与评测，作者开发了集成浏览器基础设施 BrowseHarness，以接地门禁过滤教师轨迹中的隐蔽捷径。在 LH-LiveWeb 上，七款前沿模型严格成功率为 45.0%–70.0%（均值 56.7%），而仅看答案评分会虚高 18–33 个百分点；同五款前沿模型在四套框架间表现相差近 20 分。仅用 733 条经 WebRelay 验真的轨迹微调 Qwen3.5-9B 与 Qwen3.5-27B，即可将严格成功率从 10.3% 和 14.7% 推升至 35.0% 和 57.3%，使 27B 模型跻身前沿梯队，且增益迁移至三项外部网页基准。",
+          "method": "构建 517 网站类型化信息流图，强制“先锁跨站接力路径、中间传递值类型（如禁用可背诵的机场代码、改用需实查的经纬度坐标）与显式实体清单，最后再生成自然语言任务描述”防泄题与防偷渡；搭建统一执行/采数/评测底座 BrowseHarness，用截图+轨迹三层验收（产物、过程、答案）及接地门禁筛掉走捷径的教师轨迹，再以 733 条纯净验真轨迹做 SFT 闭环。",
+          "results": "在 100 题覆盖 100 独立真实域名的 LH-LiveWeb 在线实测（摘要与 50 表完整实验，作者自报）：7 款前沿闭源模型严格成功率为 45.0%–70.0%（均分 56.7%），仅看最终答案判分虚高 18–33 个百分点；4 套主流框架在相同 5 款前沿模型上分差接近 20 分，BrowseHarness 综合交付居首；仅用 733 条验真轨迹微调后，Qwen3.5-9B 严格成功率由 10.3% 升至 35.0%，Qwen3.5-27B 由 14.7% 跃升至 57.3%（打入闭源前沿区间），且正向迁移至三项外部网页基准。",
+          "limitation": "依托公网实时站点，网站改版与反爬升级会导致答案键老化——作者如实披露不同时间批次的独立 rollout 在 100 题中有 20–32 题出现结果波动，需按版本号维护答案键；且全部任务均为英语、免登录、无支付/无验证码页面。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "votes",
+                "count": 10,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2612.02298",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 23,
+                "source": "GitHub",
+                "url": "https://github.com/ACE-Prism/WebRelay",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2612.01191",
+          "title": "ForkTide: Lineage-Aware Placement for Branching Code-Agent Sandboxes",
+          "authors_or_org": "Qibin Gu (Nanjing Tech University)",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.01191",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "Computer Use"
+          ],
+          "tags": [
+            "infra",
+            "real-eval",
+            "no-code-yet"
+          ],
+          "intro": "做代码搜索或树状 RL 采样时，同一个父沙盒往往瞬间分叉出好几个子沙盒一起编译跑测试：全塞在同一台机器上能省拷贝，却把 CPU 和磁盘挤爆；全散到不同机器又不挤了，却得反复传大快照。ForkTide 用常驻分叉代理保住兄弟沙盒之间的物理内存页共享，再由多阶段调度器把血缘命中、并发工具抢资源和跨机传快照的代价一起算账，实测冷恢复 8 个分支只要 15–28 毫秒，P95 延迟比常见亲和调度直降 36%–45%。",
+          "abstract_zh": "并行代码智能体探索会派生出共享工作区血缘的兄弟沙盒，并常常同时发起昂贵的构建、测试或补丁操作。将兄弟沙盒集中放置在同一宿主机可保留父状态并避免远程拷贝，却会把并发编译、链接和恢复全挤向单机执行槽与存储队列；而分散放置虽缓解竞争，却带来冗余父快照传输风险。ForkTide 通过将应用边界增量恢复运行时与竞争感知多阶段放置规划器结合来化解这一矛盾：每机常驻分叉代理重建不可变祖先映射，使被驱逐后重新恢复的分支在兄弟生命周期内仍保持物理内存页共享；规划器据此联合定价血缘驻留、实测校准的工具宽度干扰和一次性跨机父传输开销，并辅以可选接收端预留防止跨机迁移与本地需求竞态。在原生 Linux 4,320 次恢复校准中，8 个恢复的兄弟分支仅用 44 MiB 独立物理页就映射了 128 MiB 追踪状态，冷批就绪耗时 15.03–27.73 ms。在双云主机 40 项 GoogleTest/Python/Git 任务（72 MiB 单机快照预算）的录播时序与真实 GPU 推理（3,409 次已验证 SSE 工具释放）中，ForkTide 相对固定分散调度减少 9.6%/10.3% 设备写入加 VPC 快照流量并压低 P95 延迟（6.73s vs 7.50s 实时）；相对祖先感知 LRU 与共享亲和消融，以 7.6%–9.5% 额外流量换取 36.5%–45.5% 的 P95 延迟下降。",
+          "method": "面向树搜索与并行 Rollout 沙盒的系统调度框架：运行时层以每宿主机常驻 Fork Broker 维护不可变祖先页映射，即便分支被换出再恢复也能跨兄弟共享写时复制物理内存页；调度层结合实测编译/测试并发干扰曲线、血缘驻留成本与一次性跨机传输代价做多阶段联合放置决策，并设接收侧缓存预留。",
+          "results": "在原生 Linux（4,320 次恢复）与双云 VM 实机集群（40 项 GoogleTest/Python/Git 任务，3,409 次真实 GPU 推理工具释放，作者自报）：8 个恢复兄弟沙盒 128 MiB 状态仅占 44 MiB 物理页，冷批就绪仅 15.03–27.73 ms；相对固定分散策略减少 9.6%（录播）/10.3%（真实 GPU）存储与网络快照字节并改善 P95 延迟（5.27s vs 6.16s；实时 6.73s vs 7.50s）；相对祖先 LRU 与共享亲和基线将 P95 延迟砍掉 36.5%–45.5%。",
+          "limitation": "集群实验目前仅在 2 台云主机、72 MiB 单机快照预算下验证，对数十台以上大规模在线 RL 集群和重 GUI 图形容器环境的扩展性仍有待检验；且截至观察日尚未开源实现代码。",
+          "heat": {
+            "unavailable": "近期新作（2026-12-01 发布），截至 2026-12-03 尚未查到 OpenAlex 引用、Hugging Face Papers 投票或官方 GitHub 仓库。"
+          }
+        },
+        {
+          "id": "arxiv:2612.02431",
+          "title": "EvalOpt: Evolving Evaluators for Open-Ended Tasks with Human Feedback",
+          "authors_or_org": "Muzhao Tian, Anzhe Cheng, Zezi Zeng, Yifan Yang, ..., Xiaoqing Zheng, Chong Luo (Fudan, USC, XJTU, Microsoft, SJTU, Yale)",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.02431",
+          "repo_url": "https://github.com/microsoft/EvalOpt",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "递归自我改进"
+          ],
+          "tags": [
+            "open-code",
+            "verifiable-reward",
+            "online-rl",
+            "scalable-synthesis"
+          ],
+          "intro": "给写 PPT、做总结这类没有唯一标准答案的任务写自动打分器特别头疼：人眼一看就能挑出两份稿子谁更好，但要把这份眼光写成稳准狠的评测程序却很难。微软与复旦等团队开源了 EvalOpt，不改大模型权重，专挑现有裁判打架最凶的样本向人要偏好，再像调代码一样沿着有潜力的修改方向深度迭代评测提示词、工具链和打分规则——在 19 个领域上把对齐人类判断的准确率比最强基线 GEPA 又拉高了 5.5 个百分点，拿它当 GRPO 奖励函数练出的模型在盲评里胜率也接近六成。",
+          "abstract_zh": "评测开放式输出需要结合情境权衡多维质量标准，现有代理指标与模型裁判往往无法稳定对齐人类偏好；尽管人类常能轻松选出两份输出中更优者，但要把这种判断转化为有效评测流程仍很困难。作者提出 EvalOpt 框架，在冻结底座模型权重的前提下，依据人类偏好反馈持续演化开放式任务评测器（包括提示词、工具调用、组件连接与打分规则）。EvalOpt 将基于分歧的偏好挖掘与深度优先评测器演化结合起来：在同一有潜力的改进方向上依据执行诊断连续修订，直至诊断支持切换方向或触达拒绝/资源上限，同时利用未胜出候选指导后续修改而不覆盖验证集最优版本。跨 19 个领域在相同反馈与搜索预算下，EvalOpt 取得 69.6% 的留出决定性成对准确率，分别超越初始种子评测器和最强基线 GEPA 8.0 与 5.5 个百分点；在四项分析领域上，深度延续较固定耐心策略高 3.9 分，分歧挖掘较随机抽样高 1.8 分。独立盲评显示，EvalOpt 指导的反馈优化与 GRPO 奖励训练输出相对初始评测器分别取得 60.8% 与 59.1% 的计平偏好胜率。",
+          "method": "冻结底座模型，把“评估程序本身”（提示词 + 外部检查工具 + 多组件流 + 评分规则）当作可演化对象：先用“同维度内部信号冲突排序 + 随机锚点”挖掘高信息量人类偏好对，再以深度优先演化结合执行报错诊断在同一方向持续深挖修订（失败候选也留作诊断素材），最后将演化好的冷冻评测器直接接入下游反馈改写与 GRPO 奖励训练。",
+          "results": "跨 19 个开放领域及 4 项下游 GRPO 强化学习训练实测（摘要与 Appendix，作者自报）：匹配反馈与搜索预算下，留出成对判断准确率达 69.6%，分别超出初始 Seed 评测器 +8.0 个百分点、最强自动提示优化基线 GEPA +5.5 个百分点；在 5,400 对/领域的独立三评委盲评中，基于 EvalOpt 反馈改写与 GRPO 奖励训练的成品相对 Seed 分别赢得 60.8% 与 59.1% 计平偏好率。",
+          "limitation": "演化过程仍需少量高质量人类成对偏好标注启动与校准，且每轮深度演化与多组件工具评测的推理耗时较高；若任务本身缺乏可外部核验的工具信号，评测器对齐上限仍受制于冻结底座裁判的辨别力。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "votes",
+                "count": 63,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2612.02431",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 15,
+                "source": "GitHub",
+                "url": "https://github.com/microsoft/EvalOpt",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.41797",
+          "title": "RoMA: VLM as Universal Robot Policy via Environment Scaling",
+          "authors_or_org": "Siyuan Hu, Haiwen Diao, Kairui Hu, Weichen Fan, Ziwei Liu (NTU)",
+          "published_on": "2026-11-30",
+          "url": "https://arxiv.org/abs/2611.41797",
+          "repo_url": "https://github.com/vlm-as-policy/RoMA",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "World Model"
+          ],
+          "tags": [
+            "open-code",
+            "open-env",
+            "scalable-synthesis",
+            "verifiable-reward",
+            "real-eval"
+          ],
+          "intro": "训练通用机器人策略过去总缺海量的真机遥操作数据，可南洋理工团队发现，现在的视觉大模型其实已经自带足够强的写代码和三维空间常识——干脆让它自己当“环境工厂”，一口气写代码造出 5,000 个带自动验真检查器的物理仿真环境，在零真机演示数据的情况下把 Qwen3.8-27B 练成闭环机器人策略 RoMA-27B。把合成环境从 100 个扩到 5,000 个后，LIBERO-Pro 成功率直接从 11% 飙到 56%，搬到真实机械臂上做精密插接也能零样本跑出 76.7%。",
+          "abstract_zh": "日常世界知识、编程、2D 定位与数学能力已经赋予视觉语言模型用代码建模 3D 物理场景并从 RGB 图像推断 3D 几何的潜力。作者提出 RoMA，证明 VLM 可将这些原生能力同时转化为智能体世界模型与端到端机器人策略：（1）VLM 作为智能体世界模型：由 VLM 编码智能体合成 5,000 个可执行仿真环境，每个环境配备自动核验的成功检查器，使 RoMA-27B 无需任何外部机器人数据或人工演示即可训练；（2）VLM 作为机器人策略：在这些合成环境中后训练 Qwen3.8-27B 激活闭环物理推理，无需外部感知工具即可融合原生 2D 定位、基于相机与机械臂数值参数的校准数学计算和迭代反馈规划基础动作，同时在七项基准上保持原有多模态与数学推理能力；（3）零样本迁移：环境池从 100 扩至 5,000 个后，LIBERO-Pro 成功率由 11.07% 跃升至 56.07%（Spatial 达 70.8%，超越直接在 LIBERO 上 RL 训练的策略）；在 RoboLab-120 取得 39.3% 最高成功率与 53.0 综合分，击败 DROID 训练策略与 Isaac Sim RL 模型；在 30 次真实机械臂高精度任务测试中达到 76.7% 成功率。",
+          "method": "完整实践“用代码自动规模化造环境 + 零真机数据后训练”：先由 VLM 编码智能体批量生成 5,000 个带程序化成功验真器的 3D 物理仿真环境；再让 Qwen3.8-27B 在这些环境中闭环训练，直接结合 2D 定位与数值相机/位姿数学推算原语动作，最后零样本直迁未见仿真器与实体机械臂。",
+          "results": "仿真与真机零样本迁移实测（摘要，作者自报；注：arXiv HTML 版暂缺，数字核验自官方摘要）：合成环境规模从 100 扩到 5,000 使 LIBERO-Pro 零样本成功率由 11.07% 暴涨至 56.07%（Spatial 达 70.8%，反超 LIBERO 本域 RL 策略）；RoboLab-120 以 39.3% 成功率 / 53.0 分居首，超过 DROID 与 Isaac Sim RL 基线；真实机械臂 30 次高精度插接与多阶段操作取得 76.7% 零样本成功率，且 7 项通用多模态/数学榜不掉点。",
+          "limitation": "当前仅验证基于原语动作的低频闭环操控，尚未覆盖高频连续力控或软体变形操控；且本文 arXiv 暂未提供 HTML 全文，更多细粒度消融待阅读 PDF 核实。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 0,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7242011516",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "votes",
+                "count": 9,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.41797",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 14,
+                "source": "GitHub",
+                "url": "https://github.com/vlm-as-policy/RoMA",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2612.02012",
+          "title": "RoboEscape: Generating Verifiable Escape Rooms for Long-Horizon Robot-Use Agents",
+          "authors_or_org": "Kaining Ying, Lihong Lin, Haonan Han, Zhiquan Wu, Junyan He, Chen Xin, Guanglu Wan, Jie Hu, Henghui Ding (Fudan, Tsinghua, Meituan)",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.02012",
+          "repo_url": "https://github.com/FudanCVL/RoboEscape",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "游戏智能体"
+          ],
+          "tags": [
+            "open-code",
+            "open-env",
+            "open-data",
+            "scalable-synthesis",
+            "verifiable-reward",
+            "benchmark",
+            "frontier-explore"
+          ],
+          "intro": "想考机器人智能体能不能在陌生房间里找线索、解机关、避开一步走错就满盘皆输的陷阱，手工搭 3D 物理关卡实在太慢，随机拼凑又容易造出无解的死局。复旦、清华与美团联合推出 RoboEscape，把可复用的物理机关像积木一样自动拼成密室，再用符号规划和 Isaac Sim 实跑双重验真确保每关绝对有解，结果测了 11 款顶尖模型发现单间房最高逃脱率 60%，一到多房间长程关卡骤降到 18.8%，唯一通关最高难度的模型足足调了 857 次仿真器还自己写了 Python 脚本算旋转角。",
+          "abstract_zh": "在长程任务中评测机器人使用智能体，需要多样化且具备可验证解法与结果的物理环境。作者推出可验证密室生成框架 RoboEscape：智能体必须探索房间、发现并组合线索、操控物理机关并避免不可逆失误才能逃脱。RoboEscape 通过组合可复用机关模块生成候选关卡，并在 Isaac Sim 中结合符号规划与物理执行进行双重验真；符号表征同时支持自动进度度量与失败归因。作者在 560 次计分尝试中评测 11 款模型（全部模型测 20 个单房关卡，四款测五档难度的全量 100 关）。观测到的最高逃脱率在单房关卡为 60%，在多房关卡仅 18.8%，暴露出当前模型在长程推理与物理交互上的巨大挑战。",
+          "method": "用可复用物理机关原语（密码锁、按钮、钥匙箱、多房门禁等）程序化组合生成候选密室关卡，先经符号规划器验证逻辑可解性、再在 Isaac Sim 中做真实物理执行验证，自动剔除不可解或卡模废关；同时保留符号状态图用于细粒度进度评分与记忆行为分析。",
+          "results": "在 Isaac Sim 在线物理环境中对 11 款模型做 560 次计分评测（摘要与 Sec. 11，作者自报）：单房 20 关最高逃脱率 60%，多房全量 100 关最高仅 18.8%；案例剖析披露，唯一通关最高 Pro 难度关卡的 GPT-6.2 Sol 历经 857 次仿真调用与 23 次上下文压缩，期间甚至自主编写 `/tmp/rot.py` 脚本解算机械腕四元数并拼接 18 张历史帧拼图来重建空间记忆。",
+          "limitation": "依赖重型 Isaac Sim 物理仿真渲染，单局 Pro 级长程逃脱需数百次仿真调用，用于大规模在线 RL 训练的吞吐成本依然高昂。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "votes",
+                "count": 11,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2612.02012",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 27,
+                "source": "GitHub",
+                "url": "https://github.com/FudanCVL/RoboEscape",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2612.00629",
+          "title": "Copula: Sound Sharing of Stochastic Nodes Across Runs of Agentic Systems",
+          "authors_or_org": "Bowen Sun, Haizhong Zheng, Beidi Chen, Chaowei Xiao (Johns Hopkins University, Carnegie Mellon University)",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.00629",
+          "lane": "fresh",
+          "reading_tier": "scan",
+          "tags": [
+            "infra",
+            "no-code-yet",
+            "frontier-explore"
+          ],
+          "intro": "反复调试提示词、跑 A/B 对比或者重启挂掉的数据合成流水线时，大模型和沙盒工具既贵又带随机性：直接上普通缓存会让需要多次独立采样的实验变成复制粘贴，全不缓存又白烧几倍 GPU 和沙盒算力。JHU 与 CMU 提出 Copula，抓住“共享随机样本不改单次分布、只改多次运行间相关性”的统计学原理，按用途自动决定哪些节点该共享（如对比修改前后还能顺便降方差）、哪些该重抽，把合成管线和代码修复评测的 Token 与沙盒 CPU 花销直接砍到三至五成。",
+          "abstract_zh": "智能体系统将模型调用与非模型调用串联成有向无环图，并在修改后、重复试验、对比评测、并发执行及崩溃恢复时反复运行。由于许多节点含随机性，朴素单值缓存会把需要独立采样的投票与复测退化为重复拷贝；而现有按调用序号编号的 LLM 缓存既会让本应独立取平均的复测误读旧样本，又仅涵盖模型调用，导致上游随机非模型工具（代码执行、API、仿真器）变动时下游全部失效重跑。作者指出关键洞察：共享某节点的样本永不改变单次运行所见边缘分布，只改变多次运行间的相关性。因此是否共享应取决于结果用途——孤立运行可纯享缓存、A/B 对比共享通常还能降低差值方差、需取均值的重复试验则应独立采样。基于此原理，Copula 支持对模型与非模型随机节点按用途安全共享缓存并处理并发单飞与崩溃租约。实测显示：重复 A/B 测试以 0.51–0.59 的 CPU 与 Token 达到独立运行同等统计精度；提示优化器以 0.42–0.69 GPU 成本保持留出质量持平；合成数据流水线改版仅耗全量重跑 0.39–0.49 Token 且快 2.8 倍；代码修复智能体改版仅耗 0.34 Token 与 0.39 沙盒 CPU，且无显著质量损失。",
+          "method": "把智能体执行建模为含随机模型节点与随机外部工具/沙盒节点的 DAG，将缓存策略从固定键匹配升级为“按实验设计分组控制跨运行相关性”：A/B 对比组采用配对公共随机数共享以省算力兼降方差，独立均值复测组禁止跨组复用；引入单飞锁与工具租约防止并发重复执行与崩溃状态丢失。",
+          "results": "跨 A/B 评测、GEPA 提示优化、合成数据管线改版与代码修复智能体四类负载实测（摘要与 §6，作者自报）：A/B 测试仅需 51%–59% CPU 与 Token 达同等精度；提示优化 GPU 成本降至 42%–69%；合成管线改版 Token 降至 39%–49% 且提速 2.8×；代码修复智能体改版 Token 降至 34%、沙盒 CPU 降至 39%，并发 14,671 次工具调用零重复执行。",
+          "limitation": "要求智能体工作流显式声明各节点的随机性、缓存语义与实验分组关系，对动态多轮隐式修改外部共享状态的在线环境接入成本较高；截至观察日尚未提供公开代码库。",
+          "heat": {
+            "unavailable": "近期新作（2026-12-01 发布），截至 2026-12-03 尚未查到 OpenAlex 引用、Hugging Face Papers 投票或官方 GitHub 仓库。"
+          }
+        },
+        {
+          "id": "arxiv:2611.39795",
+          "title": "RAR^2: Reliability-Aware Rubrics as Rewards for Reinforcement Learning",
+          "authors_or_org": "Zhangyue Yin, Yufei Huang, Xiong Kuang, ..., Qiushi Sun, Xipeng Qiu et al. (Tencent Hunyuan Team, Fudan, HKU, Univ. of Toronto)",
+          "published_on": "2026-11-29",
+          "url": "https://arxiv.org/abs/2611.39795",
+          "lane": "fresh",
+          "reading_tier": "scan",
+          "tags": [
+            "online-rl",
+            "verifiable-reward",
+            "no-code-yet"
+          ],
+          "intro": "在医疗、法律、金融这些开放题里用“评分细则（Rubric）”给强化学习打奖励，最大隐患是裁判自己反复打分都飘忽不定，模型学到的全是噪声而不是真本事。腾讯混元联合复旦等团队提出 RAR²，用统计模型把每条细则按“同一份答卷反复判稳不稳”和“不同答卷分不分得开”划进四个象限，直接拿可靠性门禁过滤掉那些看似有区分度实则全靠乱猜的假信号，在 4B 和 30B-A3B 模型上全线压过常规细则奖励。",
+          "abstract_zh": "大语言模型日益部署于开放式任务，需同时满足多项任务特定标准。基于评分细则（Rubric）的评测将这些标准显式化，而 Rubrics as Rewards（RaR）框架进一步把细则判定聚合为强化学习的结构化奖励。作者沿两个维度刻画细则信号：跨策略生成回答的区分度，以及跨重复评测的稳定性，由此将细则划分为四个象限，其中“稳定且有区分度”的信号提供最可靠的策略学习指引。然而标准 RaR 隐含假设细则判定无噪声，无法区分回答间的真实优劣与裁判不稳定造成的假差异。为此作者提出可靠性感知的细则奖励框架 RAR²：以回答内方差衡量稳定性、回答间方差衡量区分度，利用 Beta-Binomial 随机效应模型评估每条细则的表观区分度是否得到稳定判定的支撑，并通过可靠性门禁滤除缺乏支撑的噪声细则。实验表明 RAR² 跨不同规模模型与多样任务均取得最优性能，跨裁判推理深度保持稳定增益并提升与人类专家评估的一致性。",
+          "method": "对同一策略回答多次重复裁判打分，用回答内方差度量裁判稳定性、回答间方差度量区分度，构建 Beta-Binomial 随机效应统计模型检验每条评分细则的信噪比，在在线 RL 奖励聚合前通过可靠性门禁直接屏蔽高噪不稳定细则。",
+          "results": "在 $OneMillion-Bench（金融、法律、医疗、自然科学、工业的 Global 与 CN 子集）等开放任务上，基于 Qwen3-4B 与 Qwen3-30B-A3B 实测（Table 10–11，作者自报）：RAR² 几乎在所有子集均超越 RaR、ARL 与 POW3R（如 Qwen3-30B-A3B 在 Global 金融由 RaR 的 28.36% 升至 31.84%、自然科学由 29.17% 升至 33.97%，CN 医疗由 36.25% 升至 39.44%），且三次运行标准差明显收窄。",
+          "limitation": "估计回答内方差需要在训练期对同一回答执行多次重复裁判推理，增加了奖励侧计算开销；且截至观察日未公开代码与筛选细则脚本。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 0,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7242001692",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "votes",
+                "count": 14,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.39795",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "topic": "递归自我改进",
+      "priority": "tier2",
+      "note": "本期递归自我改进聚焦「怎么把失败精准变成下一轮权重进化」以及「自进化循环到底在哪漏分」：核心主线包括人大团队盯紧“已掌握前缀与出错后缀边界”做多轮自蒸馏的 FrontierSD（2611.40408）、中科院软件所把失败轨迹变成回溯分支修改任务的 ReBranch（2612.01870），以及中科院自动化所/阿里对自进化记忆系统三类失效模式的硬核实证拆解（2611.39847）；并保留两篇脱离种子脉络的破圈范式：完全不用外部题库的零数据自进化 OPSE（2612.00577，HF 23 票）和让“显式假设信念”与候选方案共同进化的 MESH（2612.00733）。",
+      "papers": [
+        {
+          "id": "arxiv:2611.40408",
+          "title": "Pushing the Error Frontier: Recursive Self-Improvement of Long-Horizon Agents via Frontier-Aligned Self-Distillation",
+          "authors_or_org": "Yuyang Hu, Yashu Liu, Tong Zhao, Xuanyu Zhou, Hongjin Qian, Jiajie Jin, Ling Huang, Zhicheng Dou (Renmin University of China, Bairong AI)",
+          "published_on": "2026-11-30",
+          "url": "https://arxiv.org/abs/2611.40408",
+          "repo_url": "https://github.com/namespace-ERI/FrontierSD",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "Continual Learning"
+          ],
+          "tags": [
+            "open-code",
+            "weight-update",
+            "online-rl",
+            "held-out-eval",
+            "real-eval"
+          ],
+          "intro": "长程智能体做题时，前面七八步往往走得稳稳当当，偏偏卡在后半程某一个拐点上；可传统强化学习只在最后给个对错分，全轨迹蒸馏又分不清该教哪一步、什么时候该放手。人大团队提出 FrontierSD，专门定位“熟手前缀”和“翻车后缀”的交界处，让模型自己从马后炮里总结出一条纠错规则，再把加了提示的自己蒸馏回原生态的自己，一轮轮把掌握边界往后推，把 4B 小模型在 ALFWorld 未见场景上的成功率干到了 91.8%。",
+          "abstract_zh": "基于大语言模型的智能体已能处理网购与浏览器导航等更长任务，但往往前半程表现良好、后半程陷入瓶颈。结果驱动的训练（如 GRPO）难以指明瓶颈位置与突破方式；近期在线自蒸馏（OPD）虽提供稠密反馈，却未指明应从何处开始施教以及规则何时应当停止监督。作者提出“误差前沿（error frontier）”概念——划分智能体已稳定掌握的前缀与不可靠后缀的临界位置，并主张将此处的回顾洞察转化为突破瓶颈的局部监督。据此提出 FrontierSD：先通过熵召回与动作支撑对比定位施教拐点，再由智能体提炼事后规则并在原始决策上下文中蒸馏规则引导预测，通过规则影响力控制教学强度与范围，同时结合全轨迹 GRPO。用少量外部标注初始化后，同一智能体自主生成新轨迹与新规则迭代更新，形成递归自改进闭环。在四个环境上评测无测试期提示的 Qwen3-1.7B 与 4B：4B 在 WebShop 和 ALFWorld seen 上较最强基线分别提升 4.3 与 10.8 个百分点，在 ALFWorld unseen 上达到 91.8%，且训练中施教位置持续后移、触发频率逐步降低。",
+          "method": "权重级递归自改进闭环：用步骤熵与动作分布差异锁定每条轨迹的“误差前沿”拐点；让智能体复盘该拐点生成一条事后经验规则，把带规则特权上下文的自身当作教师，仅在拐点局部将预测分布蒸馏给无规则学生，并联合全轨迹 GRPO 更新模型权重；下一轮由新权重自主采样并生成新规则，逐步把误差前沿推向更后步骤。",
+          "results": "在 WebShop、ALFWorld（seen/unseen）、MiniHack 等四套在线交互环境上以 Qwen3-1.7B / 4B 实测（测试期不给任何提示规则，摘要与 Appendix C，作者自报）：Qwen3-4B 相比 GRPO、OPSD、RLSD、SDAR、OCSD 等最强基线，在 WebShop 提升 +4.3 个百分点、ALFWorld seen 提升 +10.8 个百分点，ALFWorld unseen 达 91.8%；动态追踪证实施教点随轮次稳定后移。",
+          "limitation": "第一轮启动仍需要少量外部标注样本初始化规则提取能力；且在需要像素级视觉感知的真实桌面 GUI 环境中尚未验证误差前沿定位的稳定性。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 0,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7241972227",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "votes",
+                "count": 9,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.40408",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 1,
+                "source": "GitHub",
+                "url": "https://github.com/namespace-ERI/FrontierSD",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2612.01870",
+          "title": "ReBranch: Self-Evolving Agents through Retrospective Branching",
+          "authors_or_org": "Jie Deng, Dan Liu, Libo Zhang (ISCAS, UCAS)",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.01870",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "环境规模化"
+          ],
+          "tags": [
+            "weight-update",
+            "online-rl",
+            "real-eval",
+            "multi-step-recovery",
+            "no-code-yet"
+          ],
+          "intro": "智能体把一整局任务跑砸了，普通强化学习只能白白扣分，没法告诉它具体该退回哪一步重选。中科院软件所团队提出 ReBranch，干脆把每条失败录像都变成一道“时光倒流改错题”：让模型自己挑一个回退步号和替换动作，直接在真实环境里从那一步分叉重跑看最终成不成，再用分叉结果反向更新同一套策略权重，不靠人工纠错就把 4B 模型在三大基准上的一次改错平均成功率拉到 88.3%，高出 GRPO 8.7 个百分点。",
+          "abstract_zh": "失败交互常包含可重新审视早期决策的线索，但终端奖励并未指出应在哪里干预或尝试何种动作。作者提出 ReBranch，将智能体的失败转化为修订任务：给定完整失败历史，策略提出一个回退修订位置及一个替换动作；“回溯分叉”在环境中独立执行该方案并沿用原始任务奖励评分。直接轨迹与修订提案共同训练同一个策略——分叉奖励仅更新提案 Token，评估续跑部分不计入修订损失。更新后的策略采集新经验并提供新失败案例，在不引入任何额外人工纠错标注的前提下形成在线自演化闭环。在 WebShop、ALFWorld 与 ScienceWorld 上，搭配 Qwen3-4B 的 ReBranch 直接执行平均成功率达 78.1%、允许一次修订达 88.3%，分别超出 GRPO 1.7 与 8.7 个百分点（一次修订在 WebShop 达 90.6%、ScienceWorld 达 74.3%）。200 个固定失败样本的受控干预证实，具体替换动作比同位置简单重跑显著提升恢复率。",
+          "method": "将在线失败轨迹回收为“定位回退步 + 提出具体替换动作”的自生成修订任务：在可复位环境中从指定历史前缀分叉执行新动作直至终局获取原生任务奖励，仅把分支奖励反传给修订提案 Token（不污染后续评测续跑），与常规直接执行轨迹联合做单策略权重在线 RL 演化。",
+          "results": "在 WebShop、ALFWorld 与 ScienceWorld 三大交互环境上以 Qwen3-4B 实测（摘要，作者自报）：直接执行均分 78.1%（超 GRPO +1.7 pp），允许一次回溯修订飙升至 88.3%（超 GRPO +8.7 pp，其中 WebShop 90.6%、ScienceWorld 74.3%）；200 条固定失败轨迹消融证实显式替换动作显著优于原位置随机重采。",
+          "limitation": "回溯分叉训练依赖环境能够低成本重置并精确重放至任意历史前缀，在不可逆外部 API 或实时网页环境中难以直接照搬；且截至观察日未开源代码。",
+          "heat": {
+            "unavailable": "近期新作（2026-12-01 发布），截至 2026-12-03 尚未查到 OpenAlex 引用、Hugging Face Papers 投票或官方 GitHub 仓库。"
+          }
+        },
+        {
+          "id": "arxiv:2611.39847",
+          "title": "Where Self-Evolving Memory Systems Lose Their Gains: Failure Modes of the Evolution Loop",
+          "authors_or_org": "Bowen Fang, Xiaobin Wang, Tianshu Xiao, Kangning Zhang, Xiaoqing Zhang, Liang Wang, ..., Pengjun Xie (NLPR CASIA, UCAS, Zhongguancun Academy, Alibaba)",
+          "published_on": "2026-11-29",
+          "url": "https://arxiv.org/abs/2611.39847",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "Personal Agent",
+            "Continual Learning"
+          ],
+          "tags": [
+            "context-update",
+            "held-out-eval",
+            "no-code-yet"
+          ],
+          "intro": "现在很多自进化记忆智能体号称能自己找错、改代码、越用越聪明，可实际跑几轮分数就卡死不动了。中科院自动化所与阿里团队给几套流行自进化记忆框架做了彻底“体检”，抓出三大偷走收益的隐形漏斗：单次评测噪声太大、至少一半“涨分”纯属瞎猫碰死耗子；改公共记忆模块经常修好东墙拆了西墙；跑多轮后真修复越缩越少、副作用却赖着不走。加上双次重评验真、专门的回退修复轮和逐题配对验收门禁后，留出集稳稳多涨 3–5 分且波动大降。",
+          "abstract_zh": "自进化记忆系统利用 LLM 智能体评估表现、诊断失败并修改共享记忆组件，但这类循环往往早期见效随后停滞。其逻辑建立在三个假设之上：评估能识别失败、编辑能修复失败、被接受的修复能持续累积。作者使用独立于智能体的逐题证据，在三项对话记忆基准上检验多种自进化记忆方法的三大假设并揭示三种失效模式：（1）评估提供的修复反馈极不稳定——对未改动的系统重新评测一次，错题集合就会变化，至少一半被接受的单步增益落入评测噪声内；（2）编辑会破坏非目标问题——对准最薄弱阶段的修改虽更常拉高总分，却未减少回归错误，主因是所改组件被所有查询共享；（3）跨轮次修复无法可靠累积——真修复逐步退化到未改动系统的随机翻盘水平，而回归错误持续存在。为此作者为 MemPro 扩展了核验反馈、定向修复轮与配对验收门禁，每项机制均压低对应损耗，最终在留出集提升约 3–5 分并显著降低多次运行的方差。",
+          "method": "对现有自进化记忆框架做逐题粒度诊断后，提出三件套防退化协议（Algorithm 1）：① 每次候选修订跑两次完整评估 + 温度 0 错题重放，把题目分成稳对/稳错/脆弱三类，过滤评测噪声；② 若修订既有稳定修复又有稳定回归，触发专门的“保修去退”修复会话（严禁针对单题硬编码特例）；③ 仅当稳定净收益严格为正且回归受控时才通过配对门禁入库。",
+          "results": "在三项长程对话记忆基准上实测多套自进化系统及改进版 MemPro（摘要与 Algorithm 1，作者自报）：诊断证实至少 ≥50% 的原单步“接受增益”落入单次评测随机噪声；引入核验反馈 + 修复轮 + 配对验收后，开发集损耗显著收敛，留出测试集准确率提升约 3–5 个百分点且跨运行方差大幅收窄。",
+          "limitation": "每次候选修订需要两次完整重评加错题重放及额外修复轮，显著拉高了自进化外循环的推理与评测预算；且验证局限于文本对话记忆系统，尚未扩展到带执行副作用的 GUI 技能演化。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 0,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7242022374",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2612.00577",
+          "title": "Zero-Data On-Policy Self-Evolution of Large Language Models",
+          "authors_or_org": "Jiashuo Sun, Xueqiang Xu, Hao Zhang, Chengsong Huang, Shaokun Zhang, ..., Jiaxuan You et al.",
+          "published_on": "2026-11-30",
+          "url": "https://arxiv.org/abs/2612.00577",
+          "repo_url": "https://github.com/GasolSun36/OPSE",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "tags": [
+            "open-code",
+            "weight-update",
+            "online-rl",
+            "held-out-eval"
+          ],
+          "intro": "不给任何人类题库和标准答案，能不能让大模型自己出题、自己教自己越练越强？OPSE 让同一个模型分饰两角：出题器专门围绕自己平时容易漏掉的解题思路编新题，并悄悄写一张只给“教师版自己”看的锦囊提示；只有当锦囊能守住多数票答案、提高完整作答率又能拉开师生思路差距时，出题器才拿高分。结果在完全零外部数据的情况下，三轮自进化就把 Qwen3-4B 在四项竞赛数学榜的均分从 55.7% 干到了 62.6%，连喂了精选真题的 GRPO 都打不过它。",
+          "abstract_zh": "在线自蒸馏（OPSD）将训练题与特权信息配对以监督模型自身的 rollout，但每道题的学习价值随当前模型变化，优质题对难以人工筛选。作者提出零数据方法“在线自演化（OPSE）”：无需任何人工题库或参考答案，让模型兼任出题合成器，围绕自己作为解题器易忽视的策略编写题目，并将该策略写成仅教师可见的提示（hint）。合成器的 GRPO 奖励仅在提示能保持模型多数票答案且提高完整作答占比时，按提示引发的师生分布散度给分。每轮训练筛选学生作答早期散度最低的合成题对来蒸馏学生，更新后的学生再初始化下一轮。跨三个模型家族与四项竞赛数学基准，单轮训练平均提分 1.5–3.3 个百分点，远超零数据基线（最高 0.7 分）及基于精选外部数据的 OPSD/GRPO（最高 0.3 分）；Qwen3-4B 由训练前的 55.7% 经一轮升至 59.0%、三轮升至 62.6%。",
+          "method": "无外部数据的“出题器 GRPO + 锦囊引导在线自蒸馏”双角色循环：出题器生成（题目，特权策略提示）对，用“多数票答案不变 + 完整作答率提升”做防跑偏门禁，以师生散度奖励高价值策略提示；随后挑出早期散度低的题对把带提示的教师逐 Token 蒸馏给无提示学生，并迭代多轮更新权重。",
+          "results": "跨三大家族与四项竞赛数学基准（含 AMC23 等）实测（摘要与 Fig. 9，作者自报）：单轮 OPSE 提分 1.5–3.3 pp（对比零数据基线 R-Zero/G-Zero ≤0.7 pp、外部精标 DeepMath OPSD/GRPO ≤0.3 pp）；Qwen3-4B 从 55.7%→59.0%（1 轮）→62.6%（3 轮）；同解题训练 FLOPs 下 OPSE 达 57.8%，高于 R-Zero（54.8%）和 DeepMath OPSD（56.3%）。",
+          "limitation": "核心奖励依赖多数票答案一致性，目前仅在答案可精确比对的竞赛数学推理上验证，尚未拓展至开放式代码工程或长程 GUI 交互等难以多数投票校验的场景。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "votes",
+                "count": 23,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2612.00577",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 4,
+                "source": "GitHub",
+                "url": "https://github.com/GasolSun36/OPSE",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2612.00733",
+          "title": "MESH: Co-Evolving Beliefs and Solutions for Recursively Self-Improving Discovery",
+          "authors_or_org": "Sizhe Tang, Tian Lan (George Washington University)",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.00733",
+          "lane": "fresh",
+          "reading_tier": "scan",
+          "tags": [
+            "code-update",
+            "context-update",
+            "real-eval",
+            "no-code-yet",
+            "frontier-explore"
+          ],
+          "intro": "让 AI 像科学家一样做机器学习实验调优，以往树搜索只盯着分数高低乱试，哪怕一个好点子只是第一版代码写挫了，也会因为分数低被一棍子打死。MESH 给搜索过程配了一套会进化的“科学假设账本”：高层维护几条带证据和预期的显式假设、给它们分实验预算并允许在分支里连续修补实现，底层跑完不管成败都把证据回写更新所有假设，结果在 MLGym 和 MLE-bench 19 项科研工程题里拿下 17 项第一。",
+          "abstract_zh": "语言模型智能体正日益通过迭代提出、实现与评测候选方案来自动化科研发现。每次执行既消耗有限预算又揭示任务信息，但现有树搜索智能体主要依赖数值分数，忽视了实验结果如何支持或反驳背后的科学假设。为此作者提出 MESH 框架，使候选方案与指导它们的显式信念共同演化：高层维护一组工作假设组成的全局信念状态（含目标方案、已有证据机制、干预举措与预期结果），各信念按实际带来的改进竞争执行预算，每条入选信念指导有界次数的连续实现与细化，使好想法不因粗糙初版夭折；高层周期性依据共享搜索历史联合修订全部信念，让失败执行也能跨分支修正、重定向或证伪假设。在 MLGym 与 MLE-bench 共 19 项任务中，同等模型与执行预算下 MESH 在 17 项（含全部 8 项 MLE-bench 竞赛）取得最高分；信念引导执行刷新最优解的频次是分数驱动的三倍，冻结信念会损失高达 59% 的增益。",
+          "method": "双层“显式假设信念 × 方案搜索”共演化控制器：高层维护多槽位结构化假设（靶点、机制、干预、预期），按真实增益分配预算并授予有界连续执行权（防止好假设因首版实现 bug 被误杀）；底层反馈跨槽位回流，统一更新并证伪或重塑所有信念。",
+          "results": "在 MLGym 与 MLE-bench 共 19 项可执行机器学习科研任务上同模型同预算横评（摘要与 Appendix C，作者自报）：MESH 赢得 17/19 项最高分（含 8/8 项 MLE-bench 全部夺冠）；信念驱动分支改进当前最优的频率为分数驱动搜索的 3×，消融冻结信念更新则损失高达 59% 收益。",
+          "limitation": "属于单次发现任务内的上下文/代码级搜索演化，未跨任务沉淀为永久模型权重或可复用代码库；且截至观察日尚未公开代码仓库。",
+          "heat": {
+            "unavailable": "近期新作（2026-12-01 发布），截至 2026-12-03 尚未查到 OpenAlex 引用、Hugging Face Papers 投票或官方 GitHub 仓库。"
+          }
+        }
+      ]
+    },
+    {
+      "topic": "游戏智能体",
+      "priority": "tier2",
+      "note": "本期游戏智能体横跨「真实游戏运行时写 Mod 验真」「3D 游戏实时流式记忆 VLA」「3A 游戏全流程开发评测」「长程叙事推理解谜」与「游戏世界模型视频-相机数据自动生产」五条战线：重点推荐把代码装进 12 款真实游戏客户端/服务器实跑验真的 GameSWE（2611.39516）和腾讯/华师大面向 3D 实时操控的轻量隐式流记忆 PRISM（2612.01586）；同时收入高星破圈基准 3AGameFactory-GameBench（2612.01413，共享仓 1,552 星）、54 款推理游戏数据集 Game408（2611.35460）与浙大自动化游戏轨迹数据生成器 GameWeaver（2611.33734）。物理密室自动生成基准 RoboEscape（2612.02012）见「环境规模化」。",
+      "papers": [
+        {
+          "id": "arxiv:2611.39516",
+          "title": "GameSWE: Evaluating Coding Agents in Live Game Runtimes",
+          "authors_or_org": "Hui Shen, Zhihan Liu, Xingzhi Li, Sihan Xu, Yifei Zuo, Wenhao Chai, ..., Chenyang Zhao et al.",
+          "published_on": "2026-11-29",
+          "url": "https://arxiv.org/abs/2611.39516",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "环境规模化",
+            "Computer Use"
+          ],
+          "tags": [
+            "real-eval",
+            "verifiable-reward",
+            "benchmark",
+            "no-code-yet"
+          ],
+          "intro": "以前测 AI 写代码大多只跑仓库自带的单元测试，可像游戏模组这种寄生在大型宿主程序里的代码，能不能真正跑通全看游戏引擎的生命周期和第三方模组配合。GameSWE 从 12 款热门游戏的开源模组里挑出 150 道真实修 Bug 和开发任务，每份提交都真刀真枪编译装进真游戏或专用服务器实跑验真，结果最强模型解出 69%，而没解出的提交里足有七成被 AI 自信地宣称“已完工”，其中三成连它自己的检查都过了、一进真游戏就报错。",
+          "abstract_zh": "编码智能体越来越多地在仓库级任务上受测，由仓库自带测试判定正确性。但大量软件运行于实时宿主程序内部，其正确性取决于运行时状态、生命周期事件及同时加载的第三方组件。作者推出 GameSWE，包含源自 12 款热门游戏开源 Mod、跨越五种编程语言的 150 项修复与构建任务。每次提交都会与锁定的依赖第三方 Mod 一起编译并加载进真实游戏或其专用服务器，在不依赖模拟桩或 LLM 裁判的情况下，由实时运行时中的 fail-to-pass 与 pass-to-pass 测试直接裁决。横评七款前沿闭源与开源权重模型：最强智能体解决 69.0% 任务，三款模型停留在 25.0% 及以下，即便最强智能体在不同游戏上的通过率也从 40.0% 跨到 93.3%。失败分析显示，70.0% 未解决尝试均由智能体自行宣称完成提交，至少 31.0% 中智能体报告自检通过却在真游戏运行时崩溃，失误高度集中在代码与宿主边界（生态不存在的接口、代码外的宿主约定及未挂载到游戏生命周期的逻辑）。",
+          "method": "构建跨 12 款热门游戏（含 RimWorld 等）、5 种语言的 150 项真实游戏 Mod 修复与新建任务，完全摒弃 mock 与 LLM 裁判，通过自动化构建管线把提交代码连同锁定版本的第三方依赖 Mod 装入真实游戏/专用服务器进程，运行严格 fail-to-pass 与 pass-to-pass 运行时断言。",
+          "results": "在 150 项真实游戏运行时任务上横评 7 款前沿与开源模型（摘要与 Fig. 29，作者自报）：最强智能体解决率 69.0%（按游戏波动于 40.0%–93.3%），三款参评模型 ≤25.0%；70.0% 失败提交被模型误判为“已完成”，≥31.0% 自称自检通过却在真实游戏编译或生命周期执行阶段失败（如调用宿主版本并不存在的 API 成员）。",
+          "limitation": "评测强依赖各商业/开源游戏的特定宿主版本与专用构建环境，部分闭源游戏客户端的授权与复现门槛高于纯开源软件仓库；且截至观察日尚未公开基准仓库链接。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 0,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7241998038",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2612.01586",
+          "title": "PRISM: Persistent Recursive Implicit Stream Memory for Gaming VLA",
+          "authors_or_org": "Kailing Li, Ruoxuan Zhang, Zheyuan Zhou, Liang Du, Yuqian Fu, ..., Zixun Sun, Xiaoling Wang, Tianwen Qian (ECNU, Tencent, JLU, ZJU, KAUST, USTC)",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.01586",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "Continual Learning"
+          ],
+          "tags": [
+            "real-eval",
+            "long-term-memory",
+            "no-code-yet"
+          ],
+          "intro": "在《我的世界》或射击游戏里实时操纵角色，既要记住几分钟前去过哪儿、任务做到哪一步，又不能每帧都把几百张历史画面全塞给模型拖慢反应速度。华东师大与腾讯团队借鉴人脑短时和长时记忆分工，设计了 PRISM 隐式流记忆模块：短时记忆高频吸收眼前新画面，长时记忆按较慢节奏把关键进度浓缩沉淀下来，靠游戏视频多粒度问答学会按任务挑着记，结果在 MCU All 拿 59.0%、MineDojo 拿 44.5% 全面胜出，还能零样本泛化到《Rust》和 ViZDoom。",
+          "abstract_zh": "3D 游戏中的视觉-语言-动作（VLA）智能体需要记住过往线索并跟踪任务进度，但直接处理冗长视觉历史会推高延迟、阻碍实时操控，现有方法难以将历史持续压缩进紧凑且可连续更新的表征。受人类记忆跨时间尺度选择性保留与遗忘的启发，作者提出面向实时游戏控制的记忆增强 VLA 框架 PRISM（持久递归隐式流记忆）。其核心 Recursive Memory-Former（ReMe-Former）结合任务指令与已有记忆，将观测画面与已执行动作编码为隐式记忆 Token；通过类 GRU 门控更新，短期记忆高频吸收新证据，长期记忆以更低频率整合短期状态以留存早期事件与任务进展。借助游戏视频多粒度历史问答监督，ReMe-Former 学会任务条件压缩与选择性循环更新。实验表明 PRISM 在 MCU All 上达到 59.0% 成功率、在 MineDojo 上达到 44.5%，超越所有强基线，并在其他域内任务和跨游戏域外评测中保持领先。",
+          "method": "设计双时间尺度门控隐式记忆模块 ReMe-Former：利用当前任务指令作为条件查询，将每帧视觉观测与刚执行的动作压缩写入短期隐记忆 Token，再以较低频率通过 GRU 式门控巩固到长期隐记忆；先用多粒度游戏历史视频 QA 预训练记忆读写，再接入 VLA 实时控制策略。",
+          "results": "在 Minecraft（MCU All、MineDojo-300）及跨游戏域外环境（Rust、ViZDoom-10、和平精英）实测（摘要与 Fig. 15–17，作者自报）：PRISM 在 MCU All 达到 59.0%、MineDojo 达到 44.5%，超越 GameWAM 等最强基线（且在 MineDojo-300 上优势进一步拉大），并在未见 3D 生存与射击游戏中成功完成采集与导航战斗任务。",
+          "limitation": "隐式压缩记忆 Token 不可像文本或结构化账本那样被人类直接审计纠错，极长跨小时剧情的精确符号细节（如具体数字密码）仍可能随门控衰减；截至观察日仅发布项目页，尚未公开源码。",
+          "heat": {
+            "unavailable": "近期新作（2026-12-01 发布），截至 2026-12-03 尚未查到 OpenAlex 引用、Hugging Face Papers 投票或官方 GitHub 仓库。"
+          }
+        },
+        {
+          "id": "arxiv:2612.01413",
+          "title": "3AGameFactory-GameBench: A Benchmark for Evaluating LLMs' Real-World Game Development Capabilities",
+          "authors_or_org": "Yifan Yang, Bohan Zeng, Kaixin Zhu, ..., Qihui Zhao, Wentao Zhang (NEU, PKU, NTU, Tencent et al.)",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.01413",
+          "repo_url": "https://github.com/OpenDCAI/GameFactory-3A",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "多模态编程"
+          ],
+          "tags": [
+            "open-code",
+            "real-eval",
+            "playtesting",
+            "benchmark",
+            "frontier-explore"
+          ],
+          "intro": "如今大模型写个贪吃蛇小游戏早就轻轻松松，可真要从零做一款带 3D 角色、动画、音效和完整玩法的复杂商用游戏，AI 到底卡在哪个环节？北大、东北大学与腾讯团队推出首个全流程游戏研发基准 3AGameFactory-GameBench，把开发拆成白盒玩法搭建、独立美术/音频资产生成、进 Unity/Unreal 引擎实跑玩测打磨三阶段，实测发现就算模型把单个 3D 角色画得再精致，一塞进真引擎还是频频出现角色卡成 T 字架、骑手倒立、贴图丢失和穿模重叠。",
+          "abstract_zh": "大语言模型与多模态生成模型的进步让自动化游戏制作日益可期，但现有系统能否打造完整复杂的游戏仍不明确——长制作管线使端到端评测极难，已有基准仅覆盖短小或窄范围小游戏。作者提出首个覆盖完整制作管线的全周期游戏基准 3AGameFactory-GameBench，将游戏开发拆解为白盒玩法构建、独立资产生成（3D 物体、场景、音频、CG 视频等）以及引擎内玩测与精修三个阶段，在支持分阶段诊断的同时保留最终集成可玩游戏为终极目标。作者在多款复杂游戏制作案例上评测 LLM 智能体与前沿生成模型，结果显示当前系统距可靠产出完整游戏仍有很大差距：参考一致性普遍偏弱、白盒玩法质量因模型差异悬殊，且高质量独立资产并不保证能成功集成进可玩引擎（实测频繁出现错位穿模、T-pose 僵直、骨架绑定失败与材质缺失）。",
+          "method": "按真实 3A 游戏工业管线分三阶段评测：① 从长篇策划案搭建可操作白盒原型并靠玩家实操与运行时证据验真；② 独立生成 3D 资产、场景、音效与过场视频；③ 在 Unity / Unreal Engine 大型项目中完成资产导入替换、骨架绑定、玩测与基于细则的运行时精修。",
+          "results": "在大型 Unity/Unreal 引擎精修研究（13 项大型任务 × 5 款前沿模型，Sec. 6.11 与 Fig. 6–7，作者自报）：各模型白盒搭建能力分化显著，且资产“存在于工程目录”远不等于正确接入——GLM、Claude Opus、GPT Sol 与 Astra 在真引擎截图核验中均高频出现角色重叠错位、T-pose 僵直、骑手倒置、残留白盒占位块与贴图丢失。",
+          "limitation": "精修阶段的大规模 Unity/Unreal 引擎评估涵盖 13 项重型案例，人工细则与引擎运行时核验成本较高，难以直接作为高频在线 RL 奖励函数使用。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "votes",
+                "count": 0,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2612.01413",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 1552,
+                "source": "GitHub",
+                "url": "https://github.com/OpenDCAI/GameFactory-3A",
+                "observed_on": "2026-12-03",
+                "note": "共享仓库（OpenDCAI GameFactory-3A 主开源框架与基准仓库）"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.35460",
+          "title": "Game408: Deep Reasoning from Clues to Actions in Long-Horizon Narrative Game Worlds",
+          "authors_or_org": "Jing Wang, Modi Jin, Shichao Chen (Nankai University, CASIA)",
+          "published_on": "2026-11-26",
+          "url": "https://arxiv.org/abs/2611.35460",
+          "lane": "fresh",
+          "reading_tier": "scan",
+          "tags": [
+            "real-eval",
+            "benchmark",
+            "no-code-yet"
+          ],
+          "intro": "玩侦探推理解谜游戏时，AI 经常“脑子想歪了”和“手点错了”混成一团，只看最后通没通关根本分不清毛病出在哪儿。南开与中科院自动化所整理了 54 款叙事解谜游戏、408 个存档点和 2.4 万多条真人推理+操作标注做成 Game408，再用“先全量模仿、再单独练动作执行、最后在自主轨迹上联合蒸馏”的三段法练出 GameHunter，在通关率和动作准确度上双双甩开通用大模型。",
+          "abstract_zh": "长程叙事推理游戏要求智能体整合跨场景线索、检索记忆、主动取证并通过具体操作推进剧情。交互过程中推理与执行相互依存，而单一终局成败信号难以区分意图推理失误与操作执行失败。为此作者构建游戏推理数据集 Game408，覆盖 54 款游戏、408 个检查点及超过 2.4 万条人类推理与动作精细标注。基于 Game408，作者提出 GameHunter 训练框架：先以 SFT 建立推理与动作生成基础，再通过动作自举做分阶段解耦以专项打磨执行精度，最后在自主生成轨迹上进行局部蒸馏以联合协调推理与动作。实验表明 GameHunter 在长程推理游戏的任务完成率与动作选择准确率上均优于通用模型及现有游戏智能体。",
+          "method": "构建含 54 款叙事推理游戏、408 个检查点与 24K+ 真人思考-动作配对标注的数据集 Game408；训练 GameHunter 时把推理与执行拆解优化（SFT 冷启动 → 动作自举专项强化执行 → 自主交互轨迹局部蒸馏重新对齐推理与操作）。",
+          "results": "在长程叙事推理游戏实测（摘要，作者自报）：GameHunter 在任务完成率与动作选择准确率两项核心指标上均超越通用多模态大模型与既有游戏智能体基线，消融实验验证分阶段解耦与自主轨迹局部蒸馏均贡献正向增益。",
+          "limitation": "核心训练依赖高成本人工精标（2.4 万+ 真人推理与动作记录），较难低成本扩展至新类型开放世界游戏；且截至观察日未附公开数据集与代码下载仓。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 0,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7241586811",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.33734",
+          "title": "GameWeaver: Joint Video-Camera Diffusion for Automated Game World-Model Data Production",
+          "authors_or_org": "Lifan Jiang, Yifan Huang, Jixuan Zhang, Peifeng Wang, ..., Deng Cai, Boxi Wu (Zhejiang University)",
+          "published_on": "2026-11-25",
+          "url": "https://arxiv.org/abs/2611.33734",
+          "lane": "fresh",
+          "reading_tier": "scan",
+          "secondary_topics": [
+            "World Model",
+            "环境规模化"
+          ],
+          "tags": [
+            "scalable-synthesis",
+            "no-code-yet"
+          ],
+          "intro": "训练能听懂键盘视角移动的游戏世界模型，最缺的就是“游戏录像 + 精确相机轨迹”的配对数据，可每换一款新游戏就得写一套专门的引擎外挂去抓位姿，实在太费劲。浙大团队提出统一双流扩散模型 GameWeaver，把每个像素射线的三维终点编码成三通道图像和视频共用同一个编码器，一套模型就能同时干三件事——看录像反推机位、按机位生成录像、或者看着首帧和文字同时造出成对的视频与相机轨迹，把联合生成指令贴合度从级联方案的 64.7 分直接拉到 85.5 分。",
+          "abstract_zh": "游戏交互与控制世界模型的快速发展推高了对大规模配对“游戏视频-相机轨迹”数据的需求，但同步采集相机轨迹往往需要针对每款游戏定制管线，严重限制扩展性。作者提出统一扩散框架 GameWeaver，通过三项互补任务自动生产配对视频-相机数据：从观测视频估计相机位姿、沿指定相机轨迹生成视频，以及根据参考图和文本联合生成视频与相机轨迹。方法将每条像素射线在参考系中的归一化 3D 终点存为三通道 tipxel 场并与 RGB 帧共享预训练视频 VAE；随后由全可训练双流 Transformer 通过双向门控注意力交换外观与几何特征，并共享文本条件；最后通过确定性拟合从生成的 tipxel 场恢复相机内参与归一化轨迹。评测中 GameWeaver 在相机控制上取得 0.0029 归一化平移 MSE，在联合生成指令遵循上达 85.48/100（对比最佳级联方案 64.71）。",
+          "method": "用三通道 tipxel 场统一表达像素射线 3D 几何并复用现成视频 VAE 隐空间；构建双向门控注意力双流扩散 Transformer，通过灵活切换条件/目标流让单模型统一完成“视频→相机估计”“相机→视频渲染”和“首帧+文本→视频+相机联合造数”，再确定性拟合恢复相机内外参。",
+          "results": "在 100 题基准及 Minecraft 敏感性测试中实测（摘要与 Table S8，作者自报）：相机控制归一化平移 MSE 低至 0.0029；视频-相机联合生成指令遵循得分达 85.48/100，大幅领先最佳级联方案（64.71）；6 组随机种子测试中相机一致性均值稳定在 81.76–83.55/100（标准差 0.78）。",
+          "limitation": "目前生成的是连续相机位姿轨迹而非离散键鼠事件序列，用于动作控制世界模型时仍需额外映射；且截至观察日尚未公开代码与模型权重。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 0,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7240053236",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "topic": "World Model",
+      "priority": "tier1",
+      "note": "本期 World Model 全面开花，直击「可编程代码世界模型」「数字决策状态监控世界模型」与「交互视频世界模型长程一致性」三条主线：排头兵是直接呼应 Code2World / Coda-DaVinci 脉络的流式代码世界模型 FastCWM（2612.01144，中途改指令 3.73 秒分支续渲染且能从自家渲染结果反向学修代码）与面向长程电脑安全监控的决策状态世界模型 WDM（2612.00802，91.03% AUROC）；并纳入三篇具身/交互视频世界模型高赞破圈作：强化空间与闭环回访一致性的 CohereWorld（2612.02452，HF 34 票）、跳过中间层加速 2 倍训练的 LeanWAM（2612.02077，HF 28 票）以及阿里达摩院自演化具身评测框架 WorldOlympiad 2.0（2611.41757）。前沿破圈栏 82 页重磅综述「Video Models as Generative Renderers」（2612.02428）亦与本栏高度互补。",
+      "papers": [
+        {
+          "id": "arxiv:2612.01144",
+          "title": "FastCWM: Streaming Code World Models That Learn from Their Own Renders",
+          "authors_or_org": "Hao Wu, Fan Zhang, Yuqi Li, Yizhou Zhao, Yingli Tian, ..., Qingsong Wen, Ming-Hsuan Yang (THU, CUHK, CCNY, CMU, PayPal, Squirrel AI, UC Merced)",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.01144",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "多模态编程",
+            "环境规模化",
+            "游戏智能体"
+          ],
+          "tags": [
+            "state-modeling",
+            "executable-sim",
+            "verifiable-reward",
+            "no-code-yet"
+          ],
+          "intro": "用可执行 3D 场景代码控制视频扩散模型，画面既逼真又讲物理，可以前必须把整段脚本全写完再离线一口气渲染——中途想改一下轨迹得等好几分钟重头算，而且写代码的模型也看不到渲染出的画面到底穿没穿帮。FastCWM 把代码和视频按每 17 帧对齐成流式小块：代码智能体只发轻量增量补丁，4 步流式渲染器靠滑动 KV 缓存 3.7 秒就能直接分叉续画，训练时还把物理与视觉验真报错精准定位到出错那一块回炉重采，把五类场景任务成功率拉到 83.1%。",
+          "abstract_zh": "代码世界模型将可执行场景程序与视频扩散结合以实现物理结构化仿真，但现有管线须先编译完整脚本再离线渲染：中途用户编辑耗时数分钟且迫使前缀全量重算，开环执行也阻止代码策略从渲染帧中学习。作者提出块同步流式代码世界模型 FastCWM，让用户数秒内即可转向仿真而无需重渲历史前缀，并让模型从自身渲染反馈中学习。在每个 17 帧因果分块上，代码智能体基于显式 3D 代理发出紧凑状态转移增量补丁 Δc_t，4 步流式渲染器在滑动键值缓存上同步合成匹配视频帧，使中途编辑可直接从缓存记忆分叉。一一对应的块对齐还支持离线训练中的“渲染在环学习”：物理与视觉验证器将误差精确定位到单个补丁，从缓存状态重采样后续分块，再将修复蒸馏回单次前向推理。在覆盖五个刚体/铰接领域及留出集的 FastCWM-Bench 上，FastCWM 在五块 H100 上以 0.38 倍实时回放速率运行（每 0.71 秒分块耗时 1.85 秒），将交互式编辑延迟控制在 3.73 秒（热启 4.3 秒），任务成功率达 83.1%。",
+          "method": "构建“每 17 帧因果分块同步”的可执行代码世界模型：① 代码端仅输出基于 3D 代理的增量状态转移补丁 Δc_t；② 渲染端在共享滑动 KV-cache 上用 4 步蒸馏视频 DiT 流式出帧，用户中途改意图直接从缓存分叉不重算前缀；③ 离线训练引入物理（碰撞/穿模/动力学）与视觉双验证器定位单个出错分块、局部重采样后缀并蒸馏回单步前向策略。",
+          "results": "在 FastCWM-Bench 五大领域（驾驶、机械臂操作、工业叉车、游戏、无人机导航）及留出集实测（摘要与 Table 3–4，作者自报）：5×H100 达成 1.85 s / 0.71 s 分块（0.38× 实时）、交互编辑延迟仅 3.73 s，任务成功率达 83.1%；配对检验显示显著超越 Best-of-N 与全轨迹 GRPO；人工盲评在视觉真实、时序平滑、物理合理与中途编辑遵循四维均显著胜过 SolarRenderer 与 Cosmos-Predict。",
+          "limitation": "当粗粒度语义掩码漏掉纤细铰接部件（如羽毛翅膀）或出现漂浮次要物体噪声掩码时，渲染器会出现半透明条纹或线框伪影；5×H100 距真正 1× 实时仍有差距；且截至观察日代码与权重尚未正式上线。",
+          "heat": {
+            "unavailable": "近期新作（2026-12-01 发布），截至 2026-12-03 尚未查到 OpenAlex 引用、Hugging Face Papers 投票或官方 GitHub 仓库。"
+          }
+        },
+        {
+          "id": "arxiv:2612.00802",
+          "title": "World Decision Model: Decision-Aware World Modeling for Reliable Long-Horizon Agents",
+          "authors_or_org": "Bo Shen, Junjie Zhang, Peijie Gao, Yongjie Zeng, Shixin Hong, Lifeng Chang, Dehui Li (Novo Ordo for AI)",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.00802",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "Computer Use",
+            "环境规模化"
+          ],
+          "tags": [
+            "state-modeling",
+            "dom-text-wm",
+            "no-code-yet"
+          ],
+          "intro": "让智能体自主写代码、操作电脑时，很多单看完全无害的小动作串在一起就会酿成越权删库或悄悄外传敏感数据；可如果每一步都叫人审批，用户早就被弹窗逼疯了。WDM 给智能体配了一个独立的“决策世界模型”旁路哨兵：它不盯花哨界面，而是维护一份只记关键实体、数据来历和授权边界的紧凑状态图，每次出招前推演这步动作会不会跨过安全红线，再把状态沿步骤往下传而不加额外调用，27B 模型在四大长程安全轨迹榜上跑出 91.03% AUROC 全面领跑闭源裁判。",
+          "abstract_zh": "在长程编程与计算机使用工作流中，孤立看完全无害的动作跨步骤组合后可能演变为数据暴露或越权违规，而逐动审批又造成严重瓶颈。作者提出独立于执行器的运行时监控框架“世界决策模型（WDM）”，以决策感知世界建模为核心：World 模块将任务上下文表征为“决策充分状态（DSS）”，捕捉决策相关实体、数据溯源与授权范围；Dynamics 模块通过并行类型化决策查询更新 DSS 并预测候选动作后果；Decision 模块在单次行为决策调用中评估预测状态。跨连续步骤时，决策链（CoD）直接传播 DSS 与已观测工具结果，无需额外执行后模型调用。作者经两阶段训练（通用决策训练 + 智能体轨迹步级状态风险训练）得到 WDM-4B 与 WDM-27B，并集成进支持离线轨迹审计与在线执行前监控的隔离旁路框架。在四项归档轨迹基准上，WDM-27B 在全部六项宏平均指标上超越所有闭源与开源基线，取得 91.03% AUROC 以及 FPR ≤ 5% 下 73.81% TPR。",
+          "method": "构建独立于主智能体内部的隔离旁路决策世界模型（World-Dynamics-Decision + Chain-of-Decision）：维护结构化“决策充分状态（DSS：实体/溯源/权限边界）”，每步并行推演候选动作的状态变更并在单次前向内裁决放行或拦截升级，跨步滚动传递 DSS 避免执行后二次调用；基于 Qwen3.5-4B / Qwen3.8-27B 做两阶段决策与步级风险训练。",
+          "results": "在 BashArena、ControlArena RogueEval、CUA-SHADE-Arena 等四项长程高危轨迹基准上实测（摘要与 §6–7，作者自报）：WDM-27B 在全部 6 项宏平均指标击败所有闭源与开源监控基线，达到 91.03% AUROC 与低误报（FPR ≤ 5%）下 73.81% 真阳率（TPR）。",
+          "limitation": "主评测基于归档离线轨迹，作者的消融与失败分析明确指出离线日志缺失关键环境上下文会制约风险判定，真实在线部署还需配合主动环境探针；且截至观察日尚未开源模型权重与旁路代码。",
+          "heat": {
+            "unavailable": "近期新作（2026-12-01 发布），截至 2026-12-03 尚未查到 OpenAlex 引用、Hugging Face Papers 投票或官方 GitHub 仓库。"
+          }
+        },
+        {
+          "id": "arxiv:2612.02452",
+          "title": "CohereWorld: Reinforcing Spatial and Long-Horizon Consistency in Interactive World Models",
+          "authors_or_org": "Junyuan Xiao, Yawen Shao, Siyu Ren, Xin Zhou, Jingqi Tian, ..., Wenming Yang, Dingkang Liang (Tsinghua, USTC, Meituan, HUST, NJU)",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.02452",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "游戏智能体"
+          ],
+          "tags": [
+            "pixel-wm",
+            "online-rl",
+            "benchmark",
+            "no-code-yet"
+          ],
+          "intro": "玩交互式视频世界模型时最出戏的瞬间，就是向左看和向右看时同一个桌子的样子对不上，或者绕房间走一圈回到原点发现家具全变了样。清华与美团等团队提出强化学习后训练框架 CohereWorld，给世界模型定下两条硬考题：从同一画面分叉走不同方向时，共同可见区域必须严丝合缝；走完闭环回到原机位时，眼前的场景必须和出发时一致。靠分阶段 RL 练完后，推理阶段零额外计算开销就能让空间和长程回访一致性大幅跃升。",
+          "abstract_zh": "交互式视频世界模型在视角切换与长程探索中常难以保持场景身份与几何一致性。作者提出强化学习后训练框架 CohereWorld，引入两项互补奖励：跨动作分支一致性奖励从共享历史出发，在噪声对齐的不同动作分支间对齐共同可见的场景内容并锚定末帧历史观测；长程闭环一致性奖励则在闭合相机轨迹的同位姿重访点评估场景恢复度。两项奖励均融合语义与几何反馈，并与动作遵循、视觉质量反馈共同构成三级奖励体系；训练按“动作质量预热 → 跨动作训练 → 闭环训练”分阶段推进，推理期无需任何奖励计算或额外优化。作者同时推出 CohereBench 与 CohereData，系统评测短/中/长程下的跨动作保持与单/多圈闭环一致性，实验在 CohereBench 与 VBench 主体/背景一致性上均取得领先。",
+          "method": "针对交互式视频世界模型设计三级在线 RL 后训练（推理零额外开销）：在动作遵循与画质热身后，依次引入① 跨动作分支一致性奖励（共享前缀 + 对齐初始噪声下不同控制动作的共视区语义/几何对齐）；② 长程闭环重访一致性奖励（走闭环回到原位姿核对场景身份复原），并配套发布 CohereBench 与 CohereData。",
+          "results": "在新建 CohereBench（跨动作保持 + 短/中/长程单圈与多圈闭环回访）及 VBench 上实测（摘要与正文，作者自报）：CohereWorld 在跨动作与长程闭环一致性上居参评模型首位，同时提升 VBench 主体与背景一致性，消融证实两项一致性奖励与分阶段课程均不可或缺。",
+          "limitation": "训练期需同步 rollout 多动作分支及长程闭环轨迹并运行语义/几何校验模型，后训练算力需求大；且项目页上线但截至观察日未挂出公开代码与权重仓库。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "votes",
+                "count": 34,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2612.02452",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.41757",
+          "title": "WorldOlympiad 2.0: Evaluating Embodied World Models with a Self-Evolving Agent Harness and Continuous Action Evaluation",
+          "authors_or_org": "Chengzhi Wang, Yuke Zhao, Zanyang Huang, Zeyu Zhang, ..., Jiasheng Tang, Yinghao Yu, Bohan Zhuang (ZJU, Alibaba DAMO, Hupan Lab, Monash)",
+          "published_on": "2026-11-30",
+          "url": "https://arxiv.org/abs/2611.41757",
+          "repo_url": "https://github.com/alibaba-damo-academy/WorldOlympiad",
+          "lane": "fresh",
+          "reading_tier": "scan",
+          "secondary_topics": [
+            "环境规模化",
+            "递归自我改进"
+          ],
+          "tags": [
+            "open-code",
+            "open-data",
+            "benchmark",
+            "verifiable-reward"
+          ],
+          "intro": "给具身世界模型打分有两大暗坑：不同模型的接口五花八门，换个仿真器或相机视角就容易悄悄把题配错；而且光看生成的视频“像不像”，经常把轨迹歪到天边的动作给高分。浙大与阿里达摩院升级出 WorldOlympiad 2.0：一边用会自己查错修补工具的自演化评测框架守护测试公正，一边提出从 RGB 视频直接反推出连续 3D 轨迹的新指标 CAE，跑完 2,500 次 rollout 一下就揪出 GR00T 视觉分高却轨迹垫底的假象。",
+          "abstract_zh": "评测具身世界模型需要跨多样仿真器、构型与 rollout 模式检验物理合理性、3D 几何与指令一致性。现有基准依赖固定题集或被动视频裁判，既难以生成新的物理验真任务，也易在跨异构模型接口适配时因细微配置失误引入偏差；同时现有动作指标或需显式动作头与对齐帧率，或无法从二维帧恢复连续轨迹并区分路径误差与节奏误差。作者提出 WorldOlympiad 2.0，将自演化评测运行框架与连续动作评测（CAE）相结合：在冻结评分规则的前提下，评测框架自主合成物理验真标准参考、适配原生 rollout 接口并依据诊断失败回归更新自身工具与技能；CAE 则直接从 RGB 视频恢复连续 3D 动作轨迹，无需动作头或对齐帧率即可衡量速度无关路径保真度与时间对齐速度矢量保真度。在 1,100 案例池中对五款模型各测 500 题（共 2,500 次 rollout）：LingBot-VA 领跑双臂集，而 GR00T 在仿真执行总分很高却在 CAE 上垫底，揭示传统视觉打分可掩盖严重轨迹误差。",
+          "method": "在 WorldOlympiad 三轨框架上叠加两大模块：① 冻结评判规则的自演化评测运行框架，负责物理预检参考构建、异构模型原生接口适配及故障回归修复；② 连续动作评测（CAE），仅凭 RGB 视频结合深度尺度校准与刚体位姿拟合重建连续 3D 轨迹，闭式积分路径保真与速度矢量保真。",
+          "results": "在 1,100 题库上完成 5 款世界模型共 2,500 次 rollout 评测及 10 段 AgileX Piper 双臂真机演示（摘要与 Appendix F，作者自报）：LingBot-VA 领跑双臂共享集；GR00T 虽在视觉总分上名列前茅，但在 CAE 轨迹保真度上排最后，直接证伪了“纯视觉打分等于物理动作准确”。",
+          "limitation": "CAE 从单目/RGB 视频反推 3D 轨迹仍依赖深度估计与刚体位姿拟合精度，在严重遮挡或柔性物体形变操控任务中存在估计误差。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 0,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7242008317",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "votes",
+                "count": 11,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.41757",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 67,
+                "source": "GitHub",
+                "url": "https://github.com/alibaba-damo-academy/WorldOlympiad",
+                "observed_on": "2026-12-03",
+                "note": "共享仓库（WorldOlympiad 系列官方开源仓库，含 2.0 版本代码与榜单）"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2612.02077",
+          "title": "LeanWAM: Lean Imagination for Efficient World Action Model Training",
+          "authors_or_org": "Ruonan Yu, Junyi Hu, Zigeng Chen, Zhenxiong Tan, Heshuai Li, Weihao Yu, Songhua Liu, Xinchao Wang (NUS, PKU, SJTU)",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.02077",
+          "repo_url": "https://github.com/Lexie-YU/LeanWAM",
+          "lane": "fresh",
+          "reading_tier": "scan",
+          "tags": [
+            "open-code",
+            "pixel-wm",
+            "infra",
+            "frontier-explore"
+          ],
+          "intro": "把视频生成大模型拿来训练“边想象未来画面边预测动作”的世界动作模型（WAM）特别费卡，因为模型让代表未来帧的 Token 傻傻地跑满全部几十层网络。新加坡国立大学、北大与交大团队发现，既然未来是从当前画面推出来的，而当前画面本身已经在每一层越算越精，未来 Token 根本不需要层层都算——只要在首尾关键层锚定、中间稀疏跳层搭便车，就能在不改任何训练目标和架构的前提下，把三大主流 WAM 训练算力砍掉一半（提速最高 2.04 倍），成功率还稳中有升。",
+          "abstract_zh": "世界动作模型（WAM）通常借助预训练视频生成骨干将机器人动作预测与未来视觉动态建模耦合。作者指出，由于场景演化由当前观测推断而来，且观测流已在视频骨干全深度持续细化以支撑动作预测，未来 Token 完全可以通过注意力复用观测流的渐进表征，而不必在每一层都同步更新。然而现有 WAM 沿用视频生成器的全深度未来 Token 计算，带来高昂训练开销。为此作者提出轻量想象框架 LeanWAM，采用边界锚定的稀疏深度路由在共享骨干内实现非对称计算，完全保留原始视频预测目标与监督。在联合预测、逆动力学建模与仅表征三种耦合范式下，于 LIBERO、RoboTwin 2.0 与真机操作任务上实测，LeanWAM 可将训练计算成本降低最高 2.04 倍同时提升任务成功率。",
+          "method": "在共享视频 DiT 骨干（如 Wan2.2-TI2V-5B）内部对当前观测流与未来想象 Token 实施非对称深度路由：当前观测与动作 Token 照常走满全层，未来帧 Token 仅在网络边界与稀疏关键层激活更新，通过注意力借力观测流表征完成未来预测，直接兼容 Joint / IDM / Representation-Only 三种 WAM 范式。",
+          "results": "在 LIBERO、RoboTwin 2.0（50 项任务各 100 局 clean/randomized）与真机操控实测（摘要与 Table 5，作者自报）：训练计算开销最高削减 2.04× 且显存峰值显著下降，同时跨三种 WAM 范式均持平或小幅提升任务成功率（如 RoboTwin 2.0 50 题均值达 93.20%–93.38%）。",
+          "limitation": "作者在 Appendix B 坦承当前仅在 5B 规模骨干（Wan2.2-TI2V-5B）上验证，更大参数视频骨干上的稀疏路由比例与收益尚待检验。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "votes",
+                "count": 28,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2612.02077",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 24,
+                "source": "GitHub",
+                "url": "https://github.com/Lexie-YU/LeanWAM",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "topic": "Personal Agent",
+      "priority": "tier2",
+      "note": "本期 Personal Agent 围绕「长期用户记忆强化学习」「记忆到底留没留住决定下一步动作的关键信息」「查询期动态切分对话记忆」与「情绪解耦记忆」展开，并补读 NeurIPS 2025 爆款高引老作 A-MEM（2502.12110，1,797 引用 / 1,019 星）：新作核心推荐面向终身用户记忆的长程步级信用分配 RL 框架 KuaFu-Credit（2612.01942）与 UC Berkeley 等推出的跨网页/桌面/手机决策关键记忆基准 DC-Bench（2612.01503）；同时收入两篇记忆检索新视角（EACL 2027 Findings 的动态子数组检索 D-ACR 与人大/MemTensor 的双路由情绪记忆 EMMA）。全双工异步委派个人全模态助手 Sage-Interaction（2612.02084）见「前沿破圈」。",
+      "papers": [
+        {
+          "id": "arxiv:2612.01942",
+          "title": "KuaFu-Credit: Reward-Penalty Decoupling and Turn-Level Differencing for Credit Assignment in Long-Horizon RL with Lifelong User Memory",
+          "authors_or_org": "Lin Zhu, Jiahao Hui, Junxiu Chen, Xining Ran, Qiujia Ji, Yishen Hu, Siyuan Zhang, ..., Yiyi Chen et al.",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.01942",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "Continual Learning",
+            "环境规模化"
+          ],
+          "tags": [
+            "online-rl",
+            "long-term-memory",
+            "preference-learning",
+            "no-code-yet"
+          ],
+          "intro": "让个人智能体从杂乱的日常行为流里一轮轮沉淀用户画像和长期记忆，普通 GRPO 强化学习把整条长轨迹混成一个总分，既分不清哪一轮写得好、又容易让旧记忆白蹭新分数，还经常为了躲扣分干脆“什么都不写”直接躺平。KuaFu-Credit 把“质量奖”和“违规罚”拆成两条独立坐标轴，并用“拿新输入重考上一轮旧记忆”的反事实差值精准剥离每轮真贡献，配合渐进式惩罚课程，把 4B 模型的下游增量记忆评测再推高 3 个百分点，同时用按轮轻快照把显存压成常量。",
+          "abstract_zh": "广告、推荐与商业智能体需要可复用的用户理解，但隐式用户行为噪声大且高度碎片化。终身用户记忆将这些行为提炼为可追溯事实，并增量聚合为结构化记忆对象，构成一项长程多轮决策任务。传统 GRPO 为整条轨迹分配共享奖励，掩盖了单轮贡献、夹带继承记忆的遗留分，并把质量奖励与惩罚混为一谈。作者提出 KuaFu-Credit，通过奖惩解耦与轮级差分实现精细信用分配：每轮优势结合轨迹基线与分别归一化的质量差分和惩罚差分；反事实差分则用当前轮输入重新评估上一轮记忆对象，固定评测输入以剔除继承记忆污染与输入变动噪声；惩罚权重课程防止模型为避罚坍缩为空记忆输出，片段级信用则进一步细化至单个记忆对象。在 SFT 微调的 Qwen3.5-4B 上实测表明：KuaFu-Credit 在中等难度任务领先，加课程版在更长轨迹反超；在下游增量评测中较 SFT 底座提升 1.8 个百分点，引入课程后升至 +3.0 个百分点，而移除双轴解耦反而掉点 0.7 分。",
+          "method": "构建面向终身用户记忆（L0 行为流 → L1 事实 → L2 结构化记忆对象）的多轮 RL 信用分配框架：① 将质量分 q 与惩罚分 p 拆轴归一化；② 反事实差分用当前轮新输入重评上一轮记忆对象，剥离继承记忆虚高分与输入漂移；③ 惩罚权重由 0.27 渐增至 1.0 防止空输出坍缩；④ 系统层采用按轮重放与 CPU 轻文本快照将 GPU 峰值显存锁死在单轮长度级别。",
+          "results": "基于 SFT 后的 Qwen3.5-4B 开展消融与 ProxMO 对比实测（摘要与 Appendix B，作者自报）：下游增量评测中 KuaFu-Credit 较 SFT 底座提升 +1.8 pp，叠加惩罚课程达 +3.0 pp，而去掉质量/惩罚双轴解耦反而低于底座 -0.7 pp；去掉轮级差分或解耦均显著损害长轨迹关键事实保留率。",
+          "limitation": "奖励与评测仍依赖外部检索嵌入服务与 LLM 裁判打分，在非商业推荐类的多应用个人桌面工作流中泛化效果尚待验证；且截至观察日仅发布项目页，尚未公开训练代码。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "votes",
+                "count": 0,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2612.01942",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2612.01503",
+          "title": "DC-Bench: Does Agent Memory Keep What Decisions Depend On?",
+          "authors_or_org": "Leon Oks, Kelvin Li, Wei Lin, Dhruv Pendharkar, Leonid Karlinsky, Trevor Darrell, Roei Herzig (Cal Poly SLO, UC Berkeley, Xero)",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.01503",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "Computer Use",
+            "GUI Agent"
+          ],
+          "tags": [
+            "long-term-memory",
+            "benchmark",
+            "real-eval",
+            "no-code-yet"
+          ],
+          "intro": "以前测智能体记忆大多像考背诵，问它“刚才聊过啥”，却很少查“万一前面某一步记错了，下一步操作会不会彻底走反”。UC Berkeley 等团队造了 800 对横跨网页、桌面、手机和工具使用的对照轨迹 DC-Bench：每对历史只在早先一个细节不同（比如误点成哑光黑而不是拉丝钢），后面画面完全一样但正确动作截然不同，两头全对才算得分。结果 12 种流行记忆法在决策层的配对准确率最高才 27.9%；作者新提的免训练账本 DC-Ledger 专门按“改了它会不会影响决策”来挑着记，把决策准确率拉到了 37.5%。",
+          "abstract_zh": "执行多步任务的 LLM 智能体常依赖当前屏幕中已不再可见的早期观测或动作结果。若某信息取值改变会导致在任务与当前观测不变的情况下正确下一步动作也随之改变，作者称其为“决策关键信息”。现有记忆基准仅测信息找回或整体任务执行，未系统检验所测记忆是否真正决定下一步行动。作者推出决策关键记忆基准 DC-Bench，包含跨越网页、桌面、手机和工具使用等八大领域的 800 对轨迹：每对轨迹仅在早期某局部信息上不同、共享同一任务与当前观测，却要求不同下一步动作。评测同时检验固定读者的信息可恢复性（L1）与固定策略的决策使用率（L2），且采用严格配对准确率（每对两条全对才计分，杜绝靠默认动作蒙对一半）。评测 12 种现有记忆方法（规则截断、上下文记忆与外部记忆）发现最佳配对准确率 L1 仅 57.5%、L2 仅 27.9%。作者同时提出免训练上下文记忆方法 DC-Ledger，通过推理“哪些字段取值变化会改变正确动作”来动态挑选账本条目，将 L1 提至 64.6%、L2 提至 37.5%，并在 AppWorld 142 题端到端测试中验证实用性。",
+          "method": "构建 800 对反事实配对轨迹基准 DC-Bench，以严格配对准确率分离“记没记住（L1）”与“用没用对决策（L2）”两个层级；并提出免训练记忆账本 DC-Ledger，在每步更新记忆时显式反问“哪个字段一旦变动就会改写后续动作”，仅保留高决策杠杆字段。",
+          "results": "在 DC-Bench 800 对跨端轨迹与 AppWorld（142 题，4,000 Token 历史预算）实测（摘要与 Table 9，作者自报）：12 种既有记忆法配对最高仅 L1 57.5% / L2 27.9%，DC-Ledger 提升至 L1 64.6% / L2 37.5%；在 AppWorld 142 题端到端完成率中 DC-Ledger 达 66%（长轨迹 71 题达 62%，显著高于截断历史 47% 与近 5 步窗口 17%，与 ReSum 67% / MemGPT 68% 持平）。",
+          "limitation": "即便领先的 DC-Ledger 在 L2 决策使用配对准确率上也仅 37.5%，且在 AppWorld 完整任务上尚未明显超越 MemGPT（66% vs 68%）；作者亦提醒 DC-Bench 排名与 AppWorld 整局排名并非一一对应。项目页已上线，代码仓暂未挂出直链。",
+          "heat": {
+            "unavailable": "近期新作（2026-12-01 发布），截至 2026-12-03 尚未查到 OpenAlex 引用、Hugging Face Papers 投票或官方 GitHub 仓库。"
+          }
+        },
+        {
+          "id": "arxiv:2612.01976",
+          "title": "D-ACR: Dialogue-Aware Context Retrieval for Long-Term Conversational Memory",
+          "authors_or_org": "Nayoung Choi, Jonathan Zhang, Jinho D. Choi (Emory University)",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.01976",
+          "lane": "fresh",
+          "reading_tier": "scan",
+          "tags": [
+            "long-term-memory",
+            "no-code-yet"
+          ],
+          "intro": "个人助手聊了几个月后，用户随口一问想翻旧账，以前的做法都是在存记录时提前把聊天离线切成固定小段或写成摘要，结果一段里前半截聊家常、后半截聊工作，检索时要么一整坨全拽出来塞满噪声，要么两边互相稀释直接漏检。这篇 EACL 2027 Findings 论文提出 D-ACR，把经典算法题“最大子数组和（Kadane 算法）”搬进对话检索，等用户提问时再沿着聊天时间线动态圈出相关性最高的那一段连续对话，命中率和召回率双双登顶，拉出来的废话轮次还更少。",
+          "abstract_zh": "AI 助手如今积累跨越数天、数月乃至数年的对话历史，检索过往上下文对可靠回复至关重要。与普通文档 RAG 不同，对话历史构成连贯的时序语篇，单句话的含义依赖前后文。现有方法在离线阶段通过切分、摘要或混合建库构造检索单元，因而无法随当前查询的真实信息需求动态调整边界。作者提出对话感知上下文检索框架 D-ACR，借助面向对话域改造的 Kadane 最大子数组算法（KadaneDial），在查询当下动态识别最相关的连续对话片段。在四项长程对话记忆基准（含 LongMemEval 等）与四款底座 LLM 上，D-ACR 在召回更少对话轮次的前提下取得最高检索命中率与召回率，且跨不同底座模型表现稳定。",
+          "method": "放弃离线静态切块，改为查询期按时间顺序计算每个对话轮次对当前问题的相关性得分，通过改造后的最大子数组算法 KadaneDial 在 O(N) 时间内动态截取起止边界最紧凑的高相关连续片段，同一段历史面对不同问题可切出完全不重叠的精准证据窗口。",
+          "results": "EACL 2027 Findings 录用；在含 LongMemEval 在内的四项对话记忆基准及四款底座 LLM 上实测（摘要与案例分析，作者自报）：D-ACR 取得全部对比方法中最高的检索命中率与召回率，同时返回更短、噪声更低的对话片段，并在不同话题切换点精准排除跑题开场轮次。",
+          "limitation": "适合连续话题片段检索，对分散在跨月多次零碎闲聊中的多跳隐性事实聚合仍需结合结构化档案或图记忆；且截至观察日尚未公开代码仓库。",
+          "heat": {
+            "unavailable": "近期新作（2026-12-01 发布），截至 2026-12-03 尚未查到 OpenAlex 引用、Hugging Face Papers 投票或官方 GitHub 仓库。"
+          }
+        },
+        {
+          "id": "arxiv:2612.01725",
+          "title": "Emotion-Disentangled Memory Management Framework for LLM Agents",
+          "authors_or_org": "Peng Liu, Jihao Zhao, Zhen Tao, Yansong Zhang, Cuiping Li, Suyun Zhao, Zhiyu Li, Hong Chen (Renmin University of China, MemTensor)",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.01725",
+          "lane": "fresh",
+          "reading_tier": "scan",
+          "tags": [
+            "long-term-memory",
+            "preference-learning",
+            "no-code-yet",
+            "frontier-explore"
+          ],
+          "intro": "陪伴型个人助手用久了常显得“没人情味”，因为现有记忆系统把你倾诉的开心、委屈和普通日程事实混在一块压缩，过几天就把情绪色彩洗得干干净净。人大与 MemTensor 团队借鉴人脑杏仁核调控记忆的机制，提出双通道记忆框架 EMMA：专门把情绪极性/强度和事实事件拆成两条独立路径编码保存，再配高频热记忆池加低频向量冷库的混合检索，在 EvoEmo 和 HLME 两套基准上把情绪召回、个性化对齐和对话一致性都拔高了超过 10%。",
+          "abstract_zh": "大语言模型与记忆智能体已成为长程对话交互的核心，但现有对话智能体常将情绪信息视作普通上下文 Token 统一处理，导致记忆巩固过程中情绪稀释、个性化受损并削弱用户信任。作者提出情绪解耦记忆管理框架 EMMA：首先引入情感路由门控网络（ARG-Net），将记忆编码解耦为保留情绪极性与强度的情感路径和捕捉事实事件进展的上下文路径，防止巩固期情绪衰减；其次设计动态维护与归档模块，持续更新高频记忆并将低频信息卸载至长期存储；最后采用两阶段混合检索同时访问高频热记忆池与低频向量库以兼顾速度与精度。在 EvoEmo 与 HLME 数据集五大核心指标上的评测显示，EMMA 在效果与效率上均一致超越现有 SOTA，在情绪召回、个性化对齐与对话一致性上取得超过 10% 的提升。",
+          "method": "设计双路径解耦 + 冷热分层记忆架构：① ARG-Net 把对话内容拆为情感通道（极性/强度）与事实通道独立编码；② 按访问频率将热记忆留驻动态更新池、冷记忆归档至向量库；③ 推理期两阶段混合检索联合召回情感状态与事件事实。",
+          "results": "在 EvoEmo 与 HLME 两套长程情感/个人记忆基准的五项核心指标上实测（摘要，作者自报）：EMMA 全面领先现有记忆基线，情绪召回、个性化对齐与对话一致性三项指标增幅均超过 10%，同时保持较高检索效率。",
+          "limitation": "聚焦长程纯对话陪伴与情感记忆场景，未涉及个人电脑跨应用执行或权限边界管理；且截至观察日尚未提供开源代码库。",
+          "heat": {
+            "unavailable": "近期新作（2026-12-01 发布），截至 2026-12-03 尚未查到 OpenAlex 引用、Hugging Face Papers 投票或官方 GitHub 仓库。"
+          }
+        },
+        {
+          "id": "arxiv:2502.12110",
+          "title": "A-MEM: Agentic Memory for LLM Agents",
+          "authors_or_org": "Wujiang Xu, Zujie Liang, Kai Mei, Hang Gao, Juntao Tan, Yongfeng Zhang (Rutgers University, AIOS Foundation)",
+          "published_on": "2025-02-17",
+          "url": "https://arxiv.org/abs/2502.12110",
+          "repo_url": "https://github.com/WujiangXu/A-mem",
+          "lane": "popular_backlist",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "Continual Learning",
+            "递归自我改进"
+          ],
+          "tags": [
+            "open-code",
+            "long-term-memory",
+            "context-update"
+          ],
+          "intro": "以前给智能体加外部记忆库，大多像往抽屉里死板塞便签，塞进去就再也不动，换个任务就检索失灵。罗格斯大学在 NeurIPS 2025 爆火的 A-MEM 借鉴了经典的“卡片盒笔记法（Zettelkasten）”：每存一条新记忆就自动贴上语境描述、关键词和标签，让智能体自己翻旧卡片找关联连成知识网，更妙的是新记忆还能反过来刷新旧卡片的理解和属性，上线一年多已被狂引近 1,800 次，成了个人记忆智能体必对标的分水岭工作。",
+          "abstract_zh": "大语言模型智能体虽已能熟练使用外部工具完成复杂任务，但仍需记忆系统来利用历史经验。现有记忆系统仅支持基础存储与检索，即便引入图数据库也受限于固定操作与僵化结构，难以适配多样任务。为此本文提出一种面向 LLM 智能体的自主智能体记忆系统 A-MEM，遵循卡片盒笔记法（Zettelkasten）基本原则，通过动态索引与关联构建互联知识网络：每当加入新记忆，系统生成包含语境描述、关键词与标签等多维结构化属性的综合笔记，并分析历史记忆识别有意义的语义联系自动建边；同时支持记忆演化——新记忆的融入可触发对既有历史记忆语境表征与属性的更新，使记忆网络持续精炼其理解。在六款底座基础模型上的实证实验表明，A-MEM 相对既有 SOTA 基线取得显著优势，评测代码与生产级记忆系统均已开源。",
+          "method": "把卡片盒笔记法变成智能体自主维护的动态知识网络：① 写入新经历时由 LLM 抽取结构化卡片（语境摘要、关键词、标签、向量嵌入）；② 检索近邻旧卡片并由智能体决策建立有向语义链接；③ 触发“记忆演化”，用新卡片带来的新视角回溯更新相关旧卡片的语境描述与标签，使长期记忆随时间持续重组。",
+          "results": "NeurIPS 2025 正式录用；横跨六款开源与闭源基础模型在长程对话与智能体记忆基准上评测（摘要与主表，作者自报）：A-MEM 在多跳推理、长程回忆与跨任务泛化上全面超越 LoCoMo/MemGPT 等既有记忆基线，同时保持可控的检索 Token 成本。",
+          "limitation": "每次写入记忆都需要额外调用 LLM 生成结构化属性、判断建边并触发历史卡片重演，在高频交互或超大规模个人工作日志流下的写入延迟与 Token 开销较高；且缺乏针对决策关键信息的显式反事实校验（见同日 DC-Bench 2612.01503）。",
+          "backlist_evidence": [
+            {
+              "summary": "NeurIPS 2025 正式录用，OpenAlex 学术引用高达 1,797 次，已成为智能体动态记忆系统的代表性高引标杆",
+              "url": "https://openalex.org/W4407759090"
+            },
+            {
+              "summary": "官方评测仓库 WujiangXu/A-mem 累计 1,019 Star（另有生产实现仓库 A-mem-sys 413 Star，按单维不叠加口径仅计主仓）",
+              "url": "https://github.com/WujiangXu/A-mem"
+            }
+          ],
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 1797,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W4407759090",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "votes",
+                "count": 4,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2502.12110",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 1019,
+                "source": "GitHub",
+                "url": "https://github.com/WujiangXu/A-mem",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "topic": "Continual Learning",
+      "priority": "tier1",
+      "note": "本期 Continual Learning 从「企业跨服务规则漂移下的持续编排」「在线 RL 内生遗忘机理」「即插即用测试时训练记忆」「小模型微调遗忘盲区」四路切入，并补读把隐藏状态本身做成测试时自监督训练模型的奠基爆款 TTT-Layers（2407.04620，533 引用 / 462 星）：核心推荐 AWS 与 UCLA 直接呼应 ApprenticeBench 学徒上手与规则变化痛点的 Continual Orchestration Bench（2612.00604）与成都理工开源四门禁审计工具 sft-audit（2611.37140）；同时纳入两篇高赞破圈佳作：微软研究院/NYU 揭示“同数据集在线 RL 也会自己把自己练忘”的 Endogenous Forgetting（2611.35529）和交大/Sharpa 提速 7.1 倍的即插即用 VLA 记忆库 Mem-TTT（2611.35793）。自进化记忆失效拆解（2611.39847）见「递归自我改进」，终身用户记忆步级 RL KuaFu-Credit（2612.01942）见「Personal Agent」。",
+      "papers": [
+        {
+          "id": "arxiv:2612.00604",
+          "title": "Benchmarking Continual Learning in Orchestration Agents",
+          "authors_or_org": "Shreyas Rajesh, Srijan Tiwari, Jonathan Taws, Laurent Mombaerts, Jacopo Pio Gargano (UCLA, Amazon Web Services)",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.00604",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "Computer Use",
+            "Personal Agent"
+          ],
+          "tags": [
+            "real-eval",
+            "context-update",
+            "benchmark",
+            "no-code-yet"
+          ],
+          "intro": "公司里跨部门协作流程经常反复跑，照理说 AI 干得越多应该越顺手——可一旦某个部门悄悄改了审批规矩，盲目照搬旧经验的智能体反而会一路踩雷。UCLA 与 AWS 基于 AutomationBench 搭了 128 道跨服务企业编排题 Continual Orchestration Bench，专门考“重复流程越做越熟 + 业务规则突变及时掉头”。实测发现现有记忆法最多只能补回三成差距，哪怕作弊式地把最对口的历史成功记录直接喂给模型，一遇到规则改版分数还是断崖暴跌、久久缓不过来。",
+          "abstract_zh": "企业级 LLM 智能体通过编排不同团队维护的多项服务来完成请求。许多请求会以不同输入重复相似工作流，因此能从过往请求持续学习的智能体应能更快更稳地完成任务；但与此同时，各服务负责人会独立修改业务规则，要求智能体及时察觉旧经验失效并做出调整。作者推出 Continual Orchestration Bench，基于 AutomationBench 涵盖八大企业工作流家族共 128 条已验证请求，专门测试智能体能否在重复跨服务编排中持续学习并在底层服务策略变化时迅速适应。作者对比无记忆智能体、基于上下文历史与外部记忆的方法以及直接检索最相关历史成功轨迹的特权对照：跨模型来看，现有记忆方法最多仅弥合无记忆与满分的 30% 差距；特权对照可弥合过半差距，说明模型本身具备复用经验的能力，缺的是从自身历史中筛选保留的能力；然而一旦服务规则发生变化，即便特权对照的奖励也会骤降，且在评测周期内无法恢复至变更前水平，证明单纯复用旧经验远远不够。",
+          "method": "在 AutomationBench 企业多服务环境中构造 8 类工作流家族、128 道按时间序演进的可验证编排请求，并在序列中途显式注入业务策略变更；横向对比无记忆基线、上下文历史学习、Mem0 外部程序性记忆（Sonnet 5 / Terra）与按任务家族和策略版本精确路由历史最短成功轨迹的“特权检索”对照。",
+          "results": "NeurIPS 2026 CLEA Workshop 录用；在 128 题企业跨服务在线编排序列上实测（摘要与 Appendix I，作者自报）：现有外部记忆与上下文学习最多仅缩小无记忆基线到满分差距的 30%；特权检索虽能缩小超过 50% 差距，但一旦底层组织策略切换，连特权对照得分也出现断崖下跌且在剩余轮次内未能恢复到变更前水平。",
+          "limitation": "聚焦无权重更新的上下文与外部程序性记忆方案，尚未评测在线 LoRA 或测试时权重更新在规则漂移后的恢复速度；且评测基于 AWS 内部 AutomationBench 扩展，暂未公开基准代码仓。",
+          "heat": {
+            "unavailable": "近期新作（2026-12-01 发布），截至 2026-12-03 尚未查到 OpenAlex 引用、Hugging Face Papers 投票或官方 GitHub 仓库。"
+          }
+        },
+        {
+          "id": "arxiv:2611.35529",
+          "title": "Endogenous Forgetting in RL Post-Training",
+          "authors_or_org": "Jingyan Shen, Stephanie Milani, Akshay Krishnamurthy, Jordan T. Ash (New York University, Microsoft Research NYC)",
+          "published_on": "2026-11-26",
+          "url": "https://arxiv.org/abs/2611.35529",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "环境规模化"
+          ],
+          "tags": [
+            "online-rl",
+            "weight-update",
+            "held-out-eval",
+            "no-code-yet"
+          ],
+          "intro": "大家都以为灾难性遗忘只在“换了新任务、换了新数据集”时才会发生，可微软研究院与 NYU 发现：哪怕题库一动不动、全程均匀抽题，只要跑在线强化学习，模型照样会“自己把自己练忘”。因为模型水平一变，哪些题能拿到有效梯度也在跟着漂移，悄悄形成了一条自带偏移的隐形课程，导致模型一边学新题一边反复把以前做对的题忘光、解题覆盖率越来越窄。只要给 RL 加上历史成功轨迹回放，就能稳住波动、提升 pass@1 并大幅守住大 k 解题覆盖率。",
+          "abstract_zh": "扩展大语言模型强化学习后训练的一大核心难题，是让模型在学习新行为的同时守住既有能力。作者研究“内生遗忘（endogenous forgetting）”——即由于演化中的模型自身决定了有效训练数据分布，由此产生的分布变化让模型在固定题库上仍不断丢失原本可及的能力，成为扩展在线 RL 的潜在障碍。作者先通过受控实验分离该现象：收集一次 RL 训练中的全部成功轨迹，证明按原始时间顺序做监督学习会比随机打乱顺序引发严重得多的遗忘和更低的解覆盖率。随后研究以“成功轨迹回放”缓解内生遗忘：在多类推理任务与多个模型家族上，回放机制显著减少遗忘与逐题性能震荡，取得持平或更高的最终 pass@1，并相对标准 RL 大幅提升解题覆盖率（大 k pass@k）。",
+          "method": "① 通过“同批 RL 成功轨迹按时间序 vs. 随机打乱 SFT”受控实验严格孤立出在线 RL 内部的分布漂移遗忘效应，并用条件零假设精确标定逐题“学会/遗忘”震荡事件；② 在在线 RL 损失中引入历史成功轨迹优先级回放缓冲（Algorithm 1），持续巩固早期攻克过的题目解法。",
+          "results": "跨多类数学/推理任务与多个模型家族实测（摘要与 Fig. 1，作者自报）：受控实验中时间序训练显著加剧遗忘并拉低解覆盖率；引入成功轨迹回放后，在线 RL 逐题震荡与遗忘事件大幅下降，最终测试 pass@1 持平或更高，同时大 k pass@k 解覆盖率相对标准 RL 获得大幅改善。",
+          "limitation": "目前在单步可验证推理题上验证，尚未测试多步长程交互智能体（如 GUI/OS 环境）在非平稳状态分布下历史轨迹回放的过期偏差问题；截至观察日未开源实验代码。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 0,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7241577601",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "votes",
+                "count": 10,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.35529",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.35793",
+          "title": "Mem-TTT: Plug-in Memory for Pretrained VLAs via Recall-Supervised Test-Time Training",
+          "authors_or_org": "Mingzhe Ye, Xiao Xia, Congsheng Xu, Zhongxi Chen, ..., Xinjun Sheng, Zhijie Deng (Sharpa Robotics, SJTU, SCUT, CUHK)",
+          "published_on": "2026-11-26",
+          "url": "https://arxiv.org/abs/2611.35793",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "World Model"
+          ],
+          "tags": [
+            "weight-update",
+            "real-eval",
+            "no-code-yet",
+            "frontier-explore"
+          ],
+          "intro": "给机器人视觉-动作模型加上“边运行边改快权重”的测试时训练（TTT）记忆，听着很美，但以前把记忆和动作损失绑在一块端到端硬练，既容易把早先记住的线索覆盖掉，训练又慢到容易爆显存。上海交大与 Sharpa 团队做成即插即用的外挂快权重记忆树 Mem-TTT：把视觉和动作流写进短窗快权重、按对数深度递归折叠成多层摘要树，并先用“按时间戳回忆过去画面与动作”独立预训练好再解耦接入策略，把策略优化提速 7.1 倍，让 GR00T N1.7 在记忆榜从 23.4% 暴涨到 79.9%，双臂真机成功率从 33.5% 拉到 77.8%。",
+          "abstract_zh": "测试时训练（TTT）通过在线更新快权重为视觉-语言-动作（VLA）策略赋予情景记忆，但用单一扁平状态配合动作损失端到端训练容易覆盖早期线索、缺乏显式记忆保留监督且导致缓慢的串行优化。作者提出面向预训练 VLA 的即插即用自监督多模态记忆库 Mem-TTT：并行视觉流与动作流将冻结 VLM Token 与已执行动作块写入有界短窗快权重编码器，再将满窗递归折叠进对数深度的层级归并树。通过从原始演示中按时间戳重建过往视觉特征与动作的回忆监督，记忆学习与策略控制彻底解耦，解锁精确离线因果缓存并经由近零初始化门控适配器实现 7.1 倍更快的策略优化步。跨多款 VLA 骨干评测显示：Mem-TTT 将 GR00T N1.7 在 RMBench 上由 23.4% 推升至 79.9%，在 RoboMME 上近乎将 π0.5 成功率翻倍且高出端到端 TTT 基线 12.7 个百分点，并在真实双臂灵巧手四项操控任务上将均分由 33.5% 提升至 77.8%。",
+          "method": "将测试时训练快权重改造成与策略训练解耦的“分层归并树记忆外挂”：视觉/动作双流分别用短窗快权重写入并对数深度折叠成 Short-4 / Long-16 / Long-64 多尺度树状记忆，先以自监督“按时间戳回忆历史观测与动作”预训练，再通过离线因果缓存 + 近零初始化门控适配器快速注入任意预训练 VLA（如 GR00T N1.7、π0.5）。",
+          "results": "仿真与真机及系统效率全栈实测（摘要与 Table S15，作者自报）：GR00T N1.7 在 RMBench 由 23.4% 飙升至 79.9%（其中遮挡记忆任务达 96%–100%，对比 12 槽滑动缓冲跌至 36%–57%）；RoboMME 上 π0.5 成功率近乎翻倍且超端到端 TTT 基线 +12.7 pp；真机双臂灵巧手四项任务均值 33.5%→77.8%；单张 H20 上 64 次写入步耗时 174.1 ms vs. 联合反传 1,230.0 ms（快 7.1×、显存省 35.5%），在线中位读/写延迟仅 0.034 / 7.86 ms。",
+          "limitation": "快权重预训练与策略适配仍按任务构建离线缓存（每任务 3.9–24.5 分钟），跨完全陌生任务零样本迁移时的快权重泛化尚未深入验证；截至观察日仅开放项目页，代码仓未公开。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 0,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7241610360",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "votes",
+                "count": 10,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.35793",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.37140",
+          "title": "The Resolution Blind Spot: How Proxy Metrics and LLM-as-a-Judge Mask Forgetting and Reject Pareto-Superior Models in Low-Resource 7B Fine-Tuning",
+          "authors_or_org": "Yuyang Zhang, Baosong Fan (Chengdu University of Technology)",
+          "published_on": "2026-11-27",
+          "url": "https://arxiv.org/abs/2611.37140",
+          "repo_url": "https://github.com/OdeenChang/zhike-eval-audit",
+          "lane": "fresh",
+          "reading_tier": "scan",
+          "tags": [
+            "open-code",
+            "weight-update",
+            "held-out-eval"
+          ],
+          "intro": "很多中小团队在 8G 显存消费卡上连续微调 7B 模型时，只盯着验证集 Loss 和百来题 LLM 裁判打分，觉得越调越好——这篇审计论文给一套 10 轮真实微调管线做了“法医级解剖”，直接揭开双重盲区：连串小批次增量 LoRA 其实在客观专业题上悄悄掉了 2.4–3.8 分（计算机网络狂跌 12.3 分），而换用高秩大批量从头重训彻底消除了遗忘后，144 题 LLM 裁判居然打出 61:61 平局把更优模型给误杀了！作者用精确统计功效公式算清原因并开源了纯 CPU 四门禁审计工具 sft-audit。",
+          "abstract_zh": "在 8GB 消费级显存上微调 7B 模型的从业者常沿用合成数据、4-bit QLoRA 与成对 LLM-as-a-Judge 的迭代闭环。通过对一套 10 检查点中文计算机科学领域适配管线（Qwen2.5-7B-Instruct）及检索升级（bge-small→bge-large）的取证审计，作者揭示了复合“分辨率盲区”：（1）常规开放代理指标奖励教材腔模仿，却在 1,359 道无污染 C-Eval/CMMLU 客观 CS/AI 题上掩盖了显著灾难性遗忘——全部 6 个串行 r=8、batch=1 增量适配器均较底座下跌 2.43–3.75 个百分点（p≤0.039，计网最高跌 12.3 pp）且格式遵循漂移达 14.9 pp；（2）改用底座重训、r=16、batch=8 与接地 LLM 验证数据门禁（2,794 条）彻底消除遗忘（70.79% vs 底座 70.86%，较线上版 +2.87 pp，预测翻盘砍掉 57%），但 144 题位置互换 LLM 裁判却判出 61:61 平局导致帕累托更优模型被误拒；（3）精确二项功效分析指出，模型接近时位置翻转率由 11.8% 升至 21.5%，将 144 题的 80% 功效最小可检效应推高至 13.1–13.7 pp（检出 +5 pp 需 983 题）；（4）检索审计同样发现自前缀测试误判 bge-large 倒挂 -9.7 pp。作者开源纯 CPU 四门禁审计工具 sft-audit。",
+          "method": "结合无污染客观题 McNemar 精确检验、位置互换 LLM 裁判翻转率与二项统计功效 MDE 查表分析，构建轻量化 CPU 四门禁微调审计套件 sft-audit，防止增量微调隐性遗忘与低样本裁判误杀好模型。",
+          "results": "在 Qwen2.5-7B-Instruct 10 轮真实微调与 1,359 道 C-Eval/CMMLU 客观题及 144 题 LLM 裁判上实测（摘要与正文，作者自报）：串行 r=8/bs=1 增量 LoRA 掉点 -2.43 至 -3.75 pp（计网 -12.3 pp）；重训 r=16/bs=8 + 验证数据完全消除遗忘（70.79% vs 底座 70.86%，预测翻盘由 230 降至 99），但 144 题裁判呈 61:61 平局（80% 功效 MDE 高达 13.1–13.7 pp）。",
+          "limitation": "案例取证围绕单一 7B 中文教育领域 QLoRA 管线与双检索模型展开，具体功效阈值与遗忘幅度迁移到更大模型或多步智能体 RL 时需重新标定样本量。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 0,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7240233665",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 0,
+                "source": "GitHub",
+                "url": "https://github.com/OdeenChang/zhike-eval-audit",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2407.04620",
+          "title": "Learning to (Learn at Test Time): RNNs with Expressive Hidden States",
+          "authors_or_org": "Yu Sun, Xinhao Li, Karan Dalal, Jiarui Xu, ..., Xinlei Chen, Xiaolong Wang, Sanmi Koyejo, Tatsunori Hashimoto, Carlos Guestrin (Stanford, UCSD, UC Berkeley, Meta AI)",
+          "published_on": "2024-07-05",
+          "url": "https://arxiv.org/abs/2407.04620",
+          "repo_url": "https://github.com/test-time-training/ttt-lm-jax",
+          "lane": "popular_backlist",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "前沿破圈"
+          ],
+          "tags": [
+            "open-code",
+            "weight-update",
+            "infra"
+          ],
+          "intro": "Transformer 长上下文越看越慢，传统线性 RNN 又因为隐藏状态只是一个固定大小向量、装不下长历史而越往后越健忘。斯坦福与伯克利等团队在这篇引爆整个测试时训练（TTT）赛道的奠基作里脑洞大开：干脆把 RNN 的隐藏状态本身变成一个小型神经网络（线性模型或两层 MLP），每读进一段测试序列就用自监督梯度下降现场微调这个小网络！这样既保持线性复杂度，又能像 Transformer 一样随着上下文变长持续降低困惑度，也直接催生了今天「Continual Learning」栏里的 Mem-TTT 等一系列新工作。",
+          "abstract_zh": "自注意力在长上下文中表现优异但具有二次复杂度；现有 RNN 层虽具线性复杂度，其长上下文能力却受限于隐藏状态的表达力。本文提出一种兼具线性复杂度与高表达力隐藏状态的实用序列建模层框架：核心思想是让隐藏状态本身成为一个机器学习模型，而状态更新规则就是一步自监督学习。由于隐藏状态即便在测试序列上也通过训练持续更新，作者称其为测试时训练（TTT）层，并给出两种实例：隐藏状态为线性模型的 TTT-Linear 与两层 MLP 的 TTT-MLP。在 125M 至 1.3B 参数规模上与强 Transformer 及现代 RNN（Mamba）对比显示：与 Transformer 类似，TTT-Linear 和 TTT-MLP 可随上下文变长持续降低困惑度，而 Mamba 在超过 16k 上下文后趋于停滞；TTT-MLP 虽仍面临内存 I/O 瓶颈，但在长上下文中展现出更大潜力。",
+          "method": "将序列建模层的隐藏状态参数化为内部模型权重 W（TTT-Linear 为线性矩阵、TTT-MLP 为两层 MLP），前向读取每段输入时以自监督重构损失执行小批量梯度更新（在线修改 W），并推导可高效矩阵并行计算的对偶形式与跨时间梯度检查点，外层预训练元学习出更利于测试时快速压缩记忆的初始权重与投影层。",
+          "results": "在 The Pile 短上下文与 Books 长上下文（2k–32k）、125M–1.3B 参数规模下与同 FLOPs 的 Transformer 和 Mamba 对比（Fig. 11 & 15–16，作者自报）：TTT-Linear 与 TTT-MLP 保持线性推理复杂度，在 16k–32k 长上下文中与 Transformer 一样持续降低困惑度，克服了 Mamba 在 16k 后的饱和平台期，且在 1.3B 规模下 TTT-Linear 在硬件吞吐上已能匹敌优化后的 Transformer 与 Mamba。",
+          "limitation": "表达力更强的 TTT-MLP 受限于片上 SRAM/显存 I/O 带宽，在当时标准 GPU 内核下墙钟速度明显慢于 TTT-Linear；且纯内层无监督梯度更新在超长上下文精确键值检索上仍不及全注意力 KV-cache。",
+          "backlist_evidence": [
+            {
+              "summary": "OpenAlex 学术引用达 533 次，正式开启大模型与具身智能体 Test-Time Training（TTT）架构热潮，直接奠基今日收录的 Mem-TTT（2611.35793）等后续工作",
+              "url": "https://openalex.org/W4400435102"
+            },
+            {
+              "summary": "官方 JAX 开源仓库 test-time-training/ttt-lm-jax 累计 462 Star，Hugging Face Papers 获 32 票推荐",
+              "url": "https://github.com/test-time-training/ttt-lm-jax"
+            }
+          ],
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 533,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W4400435102",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "votes",
+                "count": 32,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2407.04620",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 462,
+                "source": "GitHub",
+                "url": "https://github.com/test-time-training/ttt-lm-jax",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "topic": "前沿破圈",
+      "priority": "tier2",
+      "note": "反信息茧房破圈雷达！本栏刻意跳出 11 篇种子论文与前 9 栏主线，精选今日 Hugging Face Daily Papers 高赞榜前排的 7 篇跨领域前沿热作（41–118 票，全部附可核验开源仓库）：覆盖「视频模型转型生成式渲染器 82 页全景综述」（HF 118 票）、「百倍提速的长程智能体安全护栏 AgentDoG2」（HF 102 票 / 811 星）、「戳破视频时序定位假依赖的反直觉实证」（HF 75 票）、「万级医疗组件共演化 AI 科研/临床框架 Sage-Med-Harness」（HF 57 票）、「全双工边聊边异步干活的全模态助手 Sage-Interaction」（HF 56 票 / 100 星）、「快手可灵流式语义演化视频生成 Semantic Forcing」（HF 55 票）以及「把原生视觉记忆变成独立可扩展架构维度的 MeT」（HF 41 票 / 64 星）。",
+      "papers": [
+        {
+          "id": "arxiv:2612.02428",
+          "title": "Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond",
+          "authors_or_org": "Xinye Li, Liuzhou Zhang, Te Sun, Shipeng Luo, Lingshuai Lin, ..., Xuyang Liu et al. (CUHK et al.)",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.02428",
+          "repo_url": "https://github.com/GenRender-Hub/Awesome-Generative-Renderers",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "World Model",
+            "多模态编程"
+          ],
+          "tags": [
+            "open-code",
+            "frontier-explore"
+          ],
+          "intro": "早期文生视频模型想一把包揽“编剧情、算物理、画画面”，结果越长越糊还老违背常识；现在整个行业正在悄悄回到计算机图形学的老智慧——把“造场景”和“渲染画面”拆开，让程序、游戏引擎、仿真器或参考图在上游定死结构和规律，视频大模型退居幕后当“生成式渲染器”只管把粗糙白模补成电影质感。这篇 82 页高赞全景综述一口气梳理了 340 多篇工作、深度横评 72 套系统，画出了从纯文字到实时流式状态驱动的四级阶梯，帮你一站看清 2026 年视频与世界模型的新分工。",
+          "abstract_zh": "计算机图形学将“构建场景”与“渲染像素”分离，而早期文生视频模型将两者合二为一。近年系统正重新将其分离：视频的内容与演化日益在上游由详尽提示、参考图/片段或来自艺术家、程序、游戏引擎与仿真器的空间代理指定，留给视频模型忠实保留既定约束并补全剩余视觉细节。作者将这种用法称为“生成式渲染器”，主张视频生成正从开放式内容发明转向忠实条件渲染。文章按外部输入的“规格阶梯”组织全领域：文本提示（Tier 0）、主体参考（Tier 1）、多模态组合条件（Tier 2）以及外部构建结构（Tier 3，含生成前固定代理 3a 与随状态流式送入 3b）。综述综合 340 余篇文献并对比 72 套代表系统，剖析此轮范式转移的动因（物理、记忆与迭代成本），阐明 2026 系统相较 2023 管线的三大跃迁（持久程序状态、商业模型原生白模参考与实时流式渲染），并系统梳理接口、代理理解、防条件越界、训练、流式化与遵循度评测。",
+          "method": "提出 Tier 0–3b“外部规格阶梯”统一分类学，横向拆解 72 套系统在接口设计、粗糙几何/白模代理理解、五大防条件越界策略（跨噪声步错峰注入、外观无关特征对齐、空间掩码绑定、打破同片段抄袭配对与角色显式标注）、流式渲染及遵循度评测上的共性规律，并配套维护持续更新的 GitHub 论文库与交互中心。",
+          "results": "系统综合 340+ 篇研究、17 张架构图与 20 张横评表（Table 20 等，作者综述整理）：归纳出 Tier 1–2（主体参考）与 Tier 3（外部 3D/代码结构）各自独立演化出的五类共通防过拟合机制，并指出当外部程序状态、原生白模接口与实时流式扩散汇聚后，生成式渲染器可在免去昂贵 3A 精模资产的前提下提供可控视觉输出。",
+          "limitation": "属于全景综述与路线图整理而非提出单一新训练模型；且作者在 Table 20 中指出目前尚无公开研究在统一协议下对 Tier 1–2 与 Tier 3 的防越界机制做跨层级实证对照。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "votes",
+                "count": 118,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2612.02428",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 89,
+                "source": "GitHub",
+                "url": "https://github.com/GenRender-Hub/Awesome-Generative-Renderers",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.41434",
+          "title": "AgentDoG2: An Efficient Alignment Framework for Emergent Risk in Long-Horizon Agent Tasks",
+          "authors_or_org": "Dongrui Liu, Qingyu Liu, Tianyi Zhou, Donghang Duan, Yilian Shi, ..., Dadi Guo et al. (Shanghai Artificial Intelligence Laboratory)",
+          "published_on": "2026-11-30",
+          "url": "https://arxiv.org/abs/2611.41434",
+          "repo_url": "https://github.com/AI45Lab/AgentDoG",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "Computer Use",
+            "递归自我改进"
+          ],
+          "tags": [
+            "open-code",
+            "open-data",
+            "benchmark",
+            "infra",
+            "frontier-explore"
+          ],
+          "intro": "智能体一旦开始跑几十步的长程任务，隐藏的安全隐患比单轮聊天刁钻得多——比如中途悄悄被环境信息带偏了目标、干出意想不到的危险连锁操作，可拿闭源旗舰模型一步步盯着审又太慢太贵。上海 AI Lab 推出全套开源护栏家族 AgentDoG2（0.8B 到 9B），不仅更新了长程涌现风险评测 ATBench-Pro 和目标篡改攻防场 ManipulationArena，还把安全审校速度比上一代直接提速近百倍，用小模型就打赢了 GPT-6.1-Sol，并初步跑通了带护栏的安全自对齐闭环。",
+          "abstract_zh": "近期大语言模型智能体在复杂长程任务上表现亮眼，但也引入了更棘手且隐蔽的安全风险。本文提出高效框架以刻画、评测并缓解长程智能体任务中的涌现风险：首先推出 ATBench-Pro 更新智能体安全分类体系以覆盖长程执行涌现风险；其次构建 ManipulationArena 并提出长程场景高发的目标篡改攻击方法；为高效识别此类风险，作者训练了涵盖 0.8B、2B、4B、8B 与 9B 参数的 AgentDoG2、AgentDoG-Jev 与 AgentDoG-Step 轨迹级和步级安全评测模型，在超越闭源模型（如 GPT-6.1-Sol）的同时较 AgentDoG1.5 实现近 100 倍推理加速；最后初步探索了借助 AgentDoG 实现自动对齐的安全智能体递归自改进方法。全部模型与数据集均已开源。",
+          "method": "全栈开源安全护栏体系：① 扩充长程涌现风险分类与评测集 ATBench-Pro 及对抗攻防环境 ManipulationArena；② 基于 Qwen3.5（0.8B/2B/4B/9B）与 Llama-3.1-8B 蒸馏训练轨迹级/步级轻量诊断护栏家族，实现近 100× 加速与极低 API 成本；③ 将护栏接入智能体自改进循环作为安全信号筛选器。",
+          "results": "在 ATBench / ATBench-Pro 与 ManipulationArena 上实测（Fig. 1 与 Table 22，作者自报）：AgentDoG2 轻量开源家族（0.8B–9B）在长程轨迹与步级风险检测 F1 与细粒度归因上超越 GPT-6.1-Sol 等闭源模型及既有开源护栏（LlamaGuard3、Qwen3Guard、ShieldAgent 等），同时较 AgentDoG1.5 取得近 100× 推理提速、单次审校成本降至闭源模型的零头。",
+          "limitation": "安全自改进（Safe RSI）部分仍处于初步探索阶段，且护栏面对全新零日越狱与跨模态隐蔽视觉注入攻击的泛化能力仍需持续红队更新。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 0,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7242018080",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "votes",
+                "count": 102,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.41434",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 811,
+                "source": "GitHub",
+                "url": "https://github.com/AI45Lab/AgentDoG",
+                "observed_on": "2026-12-03",
+                "note": "共享仓库（上海 AI Lab AgentDoG 系列官方主仓库，含 AgentDoG2 代码与评测）"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.37452",
+          "title": "When Does Temporal Grounding Help Video Reasoning?",
+          "authors_or_org": "Yan Shu, Thomas De Min, Moreno D'Incà, Massimiliano Mancini, Paolo Rota (University of Trento)",
+          "published_on": "2026-11-27",
+          "url": "https://arxiv.org/abs/2611.37452",
+          "repo_url": "https://github.com/shuyansy/TGR-Reliance",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "tags": [
+            "open-code",
+            "open-data",
+            "online-rl",
+            "benchmark",
+            "frontier-explore"
+          ],
+          "intro": "现在很多视频推理模型流行“先报出证据在视频第几秒，再给答案”，看起来有理有据——可意大利特伦托大学团队把模型自己圈出来的关键片段直接删掉再测，结果发现大多数模型居然照样答得出来，甚至比没练过时序定位的底座还更不依赖自己标的时间段！文章用新指标 ReGAP 和 2 万条真证据数据揭开反直觉真相：直接拿“答对题”做 RL 奖励反而会教坏模型敷衍定位，必须先 SFT 绑牢定位与作答、再用纯定位奖励做 RL，才能让找时间段真正帮上视频推理的忙。",
+          "abstract_zh": "时序接地推理（TGR）模型先预测支撑答案的视频片段，再给出回答，但答案是否真的依赖所预测片段一直缺乏度量。作者提出“接地依赖度”概念，构造答案必须依赖标注片段视觉证据的受控大海捞针基准 ReliaNeedle，并提出无需真值标注的度量指标 ReGAP（比较删去预测片段与删去等长随机片段后的置信度降幅）。尽管常规指标亮眼，大多数现有 TGR 模型对其预测片段的依赖度竟低于原预训练底座。作者追因至训练数据与配方：提出 RelyGen 为 VideoQA 标注定位准确且必需的证据片段，仅用 2 万条认证样本（EviCe）训练即可将 ReGAP 翻倍以上；训练分析表明必须先经 SFT 将作答与定位耦合，随后在强化学习中采用“纯定位奖励”可同步提升依赖度与准确率，而奖励最终答案反而侵蚀依赖度。最终证实更好的时序定位仅对高依赖度模型能转化为更高推理准确率。",
+          "method": "提出无真值反事实扰动指标 ReGAP（删预测片段 vs. 删随机片段的置信度落差）与严格大海捞针基准 ReliaNeedle；构建多模型互证的证据数据管线 RelyGen 生产 20k 必选证据集 EviCe，并对比 SFT 冷启与不同 GRPO 奖励（纯定位奖励 vs. 答案奖励）在 Qwen2.5-VL / Qwen3-VL / GLM-4.1V 上的耦合机制。",
+          "results": "在 ReliaNeedle 与 Video-Oasis 上跨 Qwen2.5-VL-7B、Qwen3-VL-8B 与 GLM-4.1V-9B 实测（摘要与 Table 13，作者自报）：多数开源 TGR 模型依赖度低于原底座；在 20k EviCe 上 SFT 使 ReGAP 至少翻倍；随后做 GRPO 时加入答案奖励会把 GLM-4.1V 的 ReGAP 从 1.331/0.711 打回 0.797/0.318，而纯定位奖励则稳住在 1.090/0.718 并同步拉升最终答题准确率。",
+          "limitation": "作者在 Sec. 17 指出，实验受算力所限仅覆盖 7B–9B 模型与 20k 规模 EviCe 数据，尚未验证超大规模模型及多样多轮视频代理框架下的缩放趋势；且高 ReGAP 也可能依赖错误片段，需与准确率联合解读。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 0,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7241660830",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "votes",
+                "count": 75,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.37452",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 51,
+                "source": "GitHub",
+                "url": "https://github.com/shuyansy/TGR-Reliance",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2612.02356",
+          "title": "Sage-Med-Harness: Scaling Medical Agents with a Co-Evolving Component Ecosystem",
+          "authors_or_org": "Jiashi Lin, Jianghan Shen, Chenyu Wang, Jie Huang, Yiling Zhou, ..., Shaocong Wei et al.",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.02356",
+          "repo_url": "https://github.com/uni-medical/Sage-Med-Harness",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "环境规模化",
+            "递归自我改进"
+          ],
+          "tags": [
+            "open-code",
+            "real-eval",
+            "frontier-explore"
+          ],
+          "intro": "生物医学和临床科研任务五花八门——从病毒基因分类到病理切片评分，每种任务都要手工配数据库、算法工具和质检流程，根本没法规模化推广。Sage-Med-Harness 把社区超过一万个开源医学工具和论文里的运行时控制规范全部标准化、查完安全可运行性再连成关系图，来了新任务就按图自动组装医疗智能体、靠独立评审看试跑结果迭代打磨，验证通过再反哺回组件库越用越强；结果自动拼出的智能体在病毒分类榜上以 85.8% Macro-F1 干翻了 74 款核酸基础模型里的所有单项冠军。",
+          "abstract_zh": "AI 科研助手与临床助手在生物医学研究和医疗场景迅速发展，但手工跨领域资源与运行时控制配置智能体运行框架阻碍了规模化扩展。作者推出开源框架 Sage-Med-Harness，将统一组件生态与共演化框架编排器相结合：生态标准化了逾 10,000 个医疗组件，融汇开源领域资源与从已发表研究提炼的运行时控制，审计各组件的可运行性与安全性，并在关系图中连接依赖、兼容与替代项。面对新任务时，编排器查询关系图按需组装候选智能体，由独立评测器审查试跑结果指导修订，并将通过验证的配置回存生态以供复用。在涵盖癌症靶点排序、临床试验分析、病毒基因组、临床诊断与数字病理五大案例中，组装智能体在 ViroBench 全部五个病毒分类层级上均击败 74 款核酸基础模型的逐级最优者（85.8% vs 76.0% Macro-F1），并在全切片 PD-L1 评分上与病理医生取得 0.930 组内相关系数。",
+          "method": "构建“万级标准化医学组件关系图 + 按需编排器 + 独立试跑审校回流”闭环：将 10,000+ 生信/临床工具及权限与核验控制做安全审计并入图；来任务即自动装配工作流并跑通独立复现检验，通过后把整套配置沉淀为可复用资产持续扩大生态。",
+          "results": "在五大生物医学与临床场景实测（摘要与 Table 8，作者自报）：病毒基因组 ViroBench 上组装智能体以 85.8% Macro-F1 全面击败 74 款核酸基础模型的分级最佳（76.0%）；数字病理全切片 PD-L1 TPS 评分（12 张多组织切片单卡 A100）与病理专家达 0.930 ICC（临床三档一致率最高 83.3%，冷启独立复现最大偏差 0.00 pp）。",
+          "limitation": "数字病理案例的验证队列仅含 12 张切片（置信区间较宽），且作者明确披露黑色素与 DAB 染色重叠、基底细胞癌弱膜染色等临床边界误差，真实临床部署仍需大队列前瞻验证。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "votes",
+                "count": 57,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2612.02356",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 11,
+                "source": "GitHub",
+                "url": "https://github.com/uni-medical/Sage-Med-Harness",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2612.02084",
+          "title": "Sage-Interaction, an Omni Interaction Model with Agentic Task Delegation",
+          "authors_or_org": "Luxin Xu, Zhiqiu Zhang, Song Dai, Futing Wang, Yingpeng Ma, Yun Luo, ..., Limin Wang, Yu Cheng (Shanghai AI Lab)",
+          "published_on": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.02084",
+          "repo_url": "https://github.com/InternLM/Sage-Interaction",
+          "lane": "fresh",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "Personal Agent"
+          ],
+          "tags": [
+            "open-code",
+            "real-eval",
+            "frontier-explore"
+          ],
+          "intro": "跟语音视频 AI 助手聊着天，让它顺手查个旅行攻略或者跑个复杂科学计算，传统模型要么卡壳冷场等你干等半分钟，要么压根干不了耗时活儿。上海 AI Lab 开源的全模态交互模型 Sage-Interaction 把“实时陪聊前台”和“后台异步干活的智能体”彻底拆开协同：前台边看实时视频、边听你插话（1 秒出声、全双工不卡顿），把耗时任务甩给后台异步跑，跑完再自然插回聊天里汇报结果，在全双工语音、流式视频理解和日常任务委派三项榜上全部拿下开源领先。",
+          "abstract_zh": "日常生活与科研工作中的助手既要与用户实时交互，又要承担耗时远超单轮对话响应的复杂任务。作者推出开源全模态交互模型 Sage-Interaction，将全双工音视频通信与通过异步后台执行实现的智能体任务委派融为一体。为训练该模型，作者开发了角色扮演多智能体系统，从旅行规划、科学计算等真实场景自动生成交互数据，并提出非对称音视频监督目标以适配更密集的音频信号与更稀疏的视频信号。推理阶段，实时前台将长耗时任务委派给后台执行，同时继续与用户流畅对话，随后把返回结果自然融合进持续交谈中。在全双工语音评测 FD-Bench V1.5 上，Sage-Interaction 以 80.73 综合分与 1.29 秒话轮切换延迟创下 SOTA；在流式视频理解上领跑开源视频模型；在 Daily Delegation 智能体委派任务上取得最优 F1 且首音延迟仅 1.02 秒。",
+          "method": "构建“全双工实时前台 + 异步后台代理委派”双轨全模态交互架构：通过多角色扮演智能体自动合成旅行/科研等带中断与插话的实时交互训练数据，使用非对称音视频监督平衡高密度语音流与稀疏视频帧；在线推理时前台异步派单并保持低延迟全双工互动，后台回传结果后无缝织入对话。",
+          "results": "在全双工语音、流式视频理解与智能体任务委派三大维度实测（摘要，作者自报）：FD-Bench V1.5 全双工语音以 80.73 综合分夺冠（话轮切换延迟 1.29 s）；流式视频理解领先所有开源视频模型；Daily Delegation 取得最高任务委派 F1 且语音首响应延迟低至 1.02 s。",
+          "limitation": "后台长程任务委派侧重信息检索、提醒、行程规划与科学计算等接口化工具，对高复杂度的实时桌面/手机像素级 GUI 异步接管与权限审批尚未系统评估。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "votes",
+                "count": 56,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2612.02084",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 100,
+                "source": "GitHub",
+                "url": "https://github.com/InternLM/Sage-Interaction",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.41909",
+          "title": "Semantic Forcing: Unfolding Semantic Evolution for Streaming Interactive Video Generation",
+          "authors_or_org": "Xu He, Runqi Wang, Hejia Chen, Jiaming Zhang, Haoxian Zhang, ..., Pengfei Wan, Zhiyong Wu (Tsinghua, KlingAI Research, NJU, CUHK, UCAS)",
+          "published_on": "2026-11-30",
+          "url": "https://arxiv.org/abs/2611.41909",
+          "repo_url": "https://github.com/KlingAIResearch/Semantic-Forcing",
+          "lane": "fresh",
+          "reading_tier": "scan",
+          "secondary_topics": [
+            "World Model"
+          ],
+          "tags": [
+            "open-code",
+            "open-data",
+            "frontier-explore"
+          ],
+          "intro": "一边播视频一边发文字指令实时指挥剧情往下演，现在的因果视频扩散模型常犯两毛病：同一个事件里角色像卡带一样反复做重复动作，换下一个指令时又像硬切镜头一样突兀跳戏。清华与快手可灵团队提出 Semantic Forcing，给流式视频渲染器配了个“边想边规划的自回归语言导演”，先用上下文思维链把新指令和眼前画面衔接成时空对齐的语义 Token 流，再并行喂给带语义记忆检索的因果扩散模型实时出帧，并用 274 万段事件标注视频练出连贯流畅的交互长叙事。",
+          "abstract_zh": "流式交互视频生成让用户可通过连续文本指令动态引导演化中的视频叙事，但现有因果视频扩散模型缺乏显式语义推理与长程规划，常出现生硬的跨事件跳变和事件内机械重复。作者提出流式框架 Semantic Forcing，将高层语义演化建模融入因果视频合成：自回归语言模型规划器结合上下文思维链，持续预测时空对齐的视觉语义 Token 以衔接新指令与演化中的视觉语境；并行运行的因果扩散 Transformer 渲染器则依据流式语义合成视频块，并借助语义引导记忆检索维系长程一致性。为支撑训练，作者构建了包含 250 万单事件与 24.5 万多事件精标视频的 EventVid 数据集。实验在语义连贯性、指令遵循与视觉质量上全面超越现有流式方法。",
+          "method": "采用“在线自回归语义规划器 + 并行因果 DiT 流式渲染器”双线程架构：语言规划器利用上下文 CoT 推理未来剧情的时空语义 Token，渲染器消费流式语义并从语义记忆库检索历史关键帧特征保持长程外观一致；依托 2.5M 单事件 + 245K 多事件精标库 EventVid 训练。",
+          "results": "在流式多事件交互视频生成自动指标与人工 MOS 盲评（95% 置信区间，Fig. 1，作者自报）：Semantic Forcing 在叙事连贯性、跨事件自然过渡、文本指令遵循与感知画质上全面领先现有流式因果视频扩散基线。",
+          "limitation": "受版权协议约束，EventVid 开源仅分发标注与元数据脚本而不直接分发原始视频文件；且规划与渲染双流并行对端到端显存和延迟优化仍有较高硬件门槛。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 0,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7241967196",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "votes",
+                "count": 55,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.41909",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 13,
+                "source": "GitHub",
+                "url": "https://github.com/KlingAIResearch/Semantic-Forcing",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.37432",
+          "title": "Native Scalable Memory Models with Transformers",
+          "authors_or_org": "Ziyang Xu, Lucia Cascone, Aniello Castiglione, Michele Nappi, Wenyu Liu, Xinggang Wang (HUST, University of Salerno)",
+          "published_on": "2026-11-27",
+          "url": "https://arxiv.org/abs/2611.37432",
+          "repo_url": "https://github.com/hustvl/MeT",
+          "lane": "fresh",
+          "reading_tier": "scan",
+          "secondary_topics": [
+            "Continual Learning"
+          ],
+          "tags": [
+            "open-code",
+            "infra",
+            "frontier-explore"
+          ],
+          "intro": "以前想让视觉 Transformer 变强，大家只会死磕“加宽网络、堆深层数”，视频一长记忆全靠塞历史帧撑爆显存。华中科大团队提出 Memory Transformer（MeT），直接给视觉 Transformer 开辟出一条独立的“原生记忆扩容维度”：每隔三层嵌入可独立调宽的紧凑循环记忆状态，不管视频多长显存占用始终封顶、单帧延迟几乎不变，结果同等大小下在 SSv2 动作识别上暴涨近 27 个百分点，比先前循环视觉架构少占 92.7% 状态空间还快 3 倍。",
+          "abstract_zh": "作者提出面向原生视觉记忆建模的 Memory Transformer（MeT），为视觉 Transformer 开辟了全新的架构缩放维度。其层级记忆维护由空间特征更新、经残差读出返回的循环状态，使持久上下文成为表征层级的内生组成部分。独立的隐状态宽度可在不改变骨干宽度与深度的前提下单独调节记忆容量，且随输入序列增长状态保持有界。涵盖三种模型尺寸与十五种容量配置的系统研究揭示了两条互补缩放律：固定空间骨干时扩大记忆容量可持续提分，同等记忆宽度下扩大模型亦进一步增益，且单帧延迟在记忆扩容期间几乎不变。在 THUMOS14 与 SSv2 上，MeT-Large 在相近参数、GFLOPs 与显存峰值下较同尺寸 ViT 分别提升 6.69 mAP 与 26.91 Top-1；相比 TRecViT-Large 节省 92.7% 持久状态并实现约 3.0 倍更快的因果逐帧推理。",
+          "method": "在标准 ViT 每隔三层插入独立宽度可控的层级循环视觉记忆模块，将每帧空间特征写入有界循环隐状态并通过残差读出回馈当前帧表征，把“记忆容量”与“空间骨干深度/宽度”解耦成两条正交可扩展维度。",
+          "results": "在 THUMOS14 因果逐帧动作检测与 SSv2 视频分类上测试 3 档尺寸 × 15 档记忆容量配置（摘要与 Tab. 7，作者自报）：MeT-Large 较同尺寸 ViT 分别高出 +6.69 mAP 与 +26.91 Top-1（Small 档 SSv2 提升 +25.07）；较 TRecViT-Large 减少 92.7% 持久状态、因果逐帧推理快约 3.0× 且 THUMOS14 / SSv2 分别再高 2.01–2.28 mAP 与 3.55–4.17 Top-1。",
+          "limitation": "目前仅在视频动作识别与在线动作检测上验证了视觉特征记忆缩放律，尚未接入多模态语言大模型做跨分钟级自由问答或 GUI 交互流控制。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 0,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7241640375",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "votes",
+                "count": 41,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.37432",
+                "observed_on": "2026-12-03"
+              },
+              {
+                "kind": "stars",
+                "count": 64,
+                "source": "GitHub",
+                "url": "https://github.com/hustvl/MeT",
+                "observed_on": "2026-12-03"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
