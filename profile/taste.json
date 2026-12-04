@@ -118,11 +118,20 @@
       "why_it_matters": "Google DeepMind 开源生成式社会仿真库，提出跑团式 Game Master（世界裁判/导演）架构把居民自由意图仲裁为合法物理/数字世界状态更新，防多 Agent 穿帮。"
     },
     {
+      "name": "AgentSociety",
+      "id": "arxiv:2502.08691",
+      "url": "https://arxiv.org/abs/2502.08691",
+      "core_pillar": true,
+      "topics": ["环境规模化", "World Model", "游戏与社会角色", "Personal Agent"],
+      "why_it_matters": "核心支柱级种子论文（清华 FIB Lab）：大规模生成式社会仿真标杆，将需求/情绪/认知驱动的 10,000+ LLM 居民、逼真城市/经济/社交综合环境与高并发仿真引擎融为一体（500 万次互动），是构建 DSW 活世界居民认知架构、社会动力学演进与可控干预实验的直接核心蓝本。"
+    },
+    {
       "name": "AgentSociety 2",
       "id": "arxiv:2607.11895",
       "url": "https://arxiv.org/abs/2607.11895",
+      "core_pillar": true,
       "topics": ["环境规模化", "World Model", "游戏与社会角色"],
-      "why_it_matters": "清华可执行社会科学一体化环境（延续万级社会仿真 AgentSociety），在同一运行时耦合硅基居民演进与 AI 研究员干预/测量闭环，直接呼应 DSW 演进反哺评测。"
+      "why_it_matters": "AgentSociety 续作：面向可执行社会科学的一体化研究环境，在同一运行时耦合硅基居民演进与 AI 研究员干预/测量闭环，直接呼应 DSW 演进反哺评测。"
     },
     {
       "name": "CoSER",
@@ -180,7 +189,9 @@
         "persona simulation", "given-circumstance", "internal thought", "ooc", "game master",
         "world director", "narrative director", "social simulation", "social intelligence",
         "hidden goal", "social cognition", "theory of mind", "mental state", "concordia",
-        "agentsociety", "oasis", "project sid", "coser", "sotopia", "socioverse",
+        "agentsociety", "generative social science", "large-scale social simulation", "need-driven",
+        "emotion-driven", "silicon participant", "social intervention", "urban simulation",
+        "oasis", "project sid", "coser", "sotopia", "socioverse",
         "shared backend", "event bus", "asynchronous", "2fa",
         "mypcbench", "os-omni", "wildawm", "theagentcompany", "devicesworld", "jarvisgui",
         "multi-day", "group assistance", "collaborative environment"

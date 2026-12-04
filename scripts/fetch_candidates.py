@@ -412,7 +412,7 @@ def score_taste_alignment(
     for seed in taste.get("seed_papers", []):
         sname = str(seed.get("name") or "").lower()
         if sname and len(sname) >= 4 and sname in lowered:
-            score += 2
+            score += 3 if seed.get("core_pillar") else 2
 
     return hit_spots, score
 
