@@ -1,8 +1,8 @@
 {
-  "version": "1.1",
-  "updated_on": "2026-12-03",
+  "version": "1.2",
+  "updated_on": "2026-12-04",
   "research_north_star": {
-    "summary": "构建轻量、全网页/低环境税、可百毫秒复位与分叉的虚拟手机与虚拟数字社会（Digital Society World：Mobile + PC + Web + 多居民社区 + 确定性/Agent双模式 NPC）→ 既作为 CUA/Personal Agent 的多居民实战场，又作为 Executable Digital/Social World Model 的 Ground-Truth 引擎与反事实分叉数据工厂 → 双向驱动 GUI/Computer-Use Agent、Digital & Social World Model、Personal Agent、Continual Learning（持续适应）与 Game 演进。",
+    "summary": "构建轻量、全网页/低环境税、可百毫秒复位与分叉的虚拟手机与虚拟数字社会（Digital Society World：Mobile + PC + Web + 多居民社区 + 确定性/自主演进双模时钟 + 分级居民大脑）→ 既通过自然演进与高保真角色扮演产出真实多端生活交互与反哺确定性 Bench，又作为 Executable Digital/Social World Model 的 Ground-Truth 引擎 → 双向驱动 GUI/Computer-Use Agent、Digital & Social World Model、Personal Agent、Continual Learning 与 Game/Role-Playing 演进。",
     "future_directions": [
       "虚拟手机环境与多设备（PC + Mobile + Web）同源虚拟世界",
       "社区与多角色 NPC 驱动的交互数据与任务自动生成",
@@ -65,7 +65,7 @@
       "name": "Coda-DaVinci",
       "id": "arxiv:2611.26595",
       "url": "https://arxiv.org/abs/2611.26595",
-      "topics": ["多模态编程", "World Model", "游戏智能体"],
+      "topics": ["多模态编程", "World Model", "游戏与社会角色"],
       "why_it_matters": "用 Agent 编写的可执行 3D 场景程序（Blender/Python 代理）作为结构与物理约束来引导视频/动态世界生成，将可编程世界与高保真视觉统一。"
     },
     {
@@ -111,6 +111,41 @@
       "why_it_matters": "在 1.85M 真实 GUI 转移上训练免解码器隐空间世界模型 LGWM，把世界模型用作 17ms 实时动作转移验证器（WM-as-Verifier），直接识别反常界面跳转与视觉劫持。"
     },
     {
+      "name": "Concordia",
+      "id": "arxiv:2312.03664",
+      "url": "https://arxiv.org/abs/2312.03664",
+      "topics": ["World Model", "环境规模化", "游戏与社会角色"],
+      "why_it_matters": "Google DeepMind 开源生成式社会仿真库，提出跑团式 Game Master（世界裁判/导演）架构把居民自由意图仲裁为合法物理/数字世界状态更新，防多 Agent 穿帮。"
+    },
+    {
+      "name": "AgentSociety 2",
+      "id": "arxiv:2607.11895",
+      "url": "https://arxiv.org/abs/2607.11895",
+      "topics": ["环境规模化", "World Model", "游戏与社会角色"],
+      "why_it_matters": "清华可执行社会科学一体化环境（延续万级社会仿真 AgentSociety），在同一运行时耦合硅基居民演进与 AI 研究员干预/测量闭环，直接呼应 DSW 演进反哺评测。"
+    },
+    {
+      "name": "CoSER",
+      "id": "arxiv:2502.09082",
+      "url": "https://arxiv.org/abs/2502.09082",
+      "topics": ["游戏与社会角色", "Personal Agent"],
+      "why_it_matters": "ICML 2025 角色扮演标杆：以 771 本名著 17,966 角色的真实对话+经历+内心独白，用规定情境表演专治长程 NPC 礼貌复读机与 OOC 人设崩塌。"
+    },
+    {
+      "name": "SOTOPIA",
+      "id": "arxiv:2310.11667",
+      "url": "https://arxiv.org/abs/2310.11667",
+      "topics": ["游戏与社会角色", "Personal Agent", "环境规模化"],
+      "why_it_matters": "ICLR 2024 Spotlight：带隐藏目标、信息不对称与关系图的开放多轮社交博弈沙盒及 7 维 SOTOPIA-Eval，为虚拟世界自主演进提供可量化社交评测尺。"
+    },
+    {
+      "name": "SocioVerse",
+      "id": "arxiv:2504.10157",
+      "url": "https://arxiv.org/abs/2504.10157",
+      "topics": ["World Model", "环境规模化", "游戏与社会角色"],
+      "why_it_matters": "复旦千万真实用户画像对齐的社会仿真世界模型，通过环境/人群/互动/行为四层对齐解决虚拟居民群体失真问题。"
+    },
+    {
       "name": "AutoInteract",
       "id": "pending:autointeract",
       "status": "awaiting_exact_reference",
@@ -135,14 +170,18 @@
     },
     {
       "id": "living-digital-society-npc-data",
-      "name": "多居民活世界、虚拟社区与 NPC 数据合成",
-      "topics": ["环境规模化", "Personal Agent", "游戏智能体", "World Model"],
+      "name": "多居民活世界、角色扮演演进与 NPC 数据合成",
+      "topics": ["环境规模化", "Personal Agent", "游戏与社会角色", "World Model"],
       "priority_boost": 3,
-      "description": "打破“荒岛单机”的多角色数字社会、跨设备（Mobile+PC+Web）同源账号与共享后端、虚拟时钟与异步事件中断（2FA/消息/改需求）、NPC 居民池与社区互动自动生成训练数据。",
+      "description": "打破“荒岛单机”的多角色数字社会与自然演进：跨设备（Mobile+PC+Web）同源账号与共享后端、离散事件时钟与异步事件中断、Game Master / 世界导演、防 OOC 与内心独白的角色扮演大脑、隐藏目标社交博弈（SOTOPIA）、社会心智模型（Theory of Mind）及演进反哺确定性 Bench（Evolution-to-Bench）。",
       "signal_keywords": [
         "multi-user", "multi-device", "cross-device", "cross-platform", "virtual society",
-        "digital society", "simulated community", "npc", "persona", "resident",
-        "social simulation", "shared backend", "event bus", "asynchronous", "2fa",
+        "digital society", "simulated community", "npc", "persona", "resident", "role-playing",
+        "persona simulation", "given-circumstance", "internal thought", "ooc", "game master",
+        "world director", "narrative director", "social simulation", "social intelligence",
+        "hidden goal", "social cognition", "theory of mind", "mental state", "concordia",
+        "agentsociety", "oasis", "project sid", "coser", "sotopia", "socioverse",
+        "shared backend", "event bus", "asynchronous", "2fa",
         "mypcbench", "os-omni", "wildawm", "theagentcompany", "devicesworld", "jarvisgui",
         "multi-day", "group assistance", "collaborative environment"
       ]
@@ -163,7 +202,7 @@
     {
       "id": "programmable-digital-game-world",
       "name": "数字 / 社会 / 可编程世界模型（含 Mobile+WM 双线评测）",
-      "topics": ["World Model", "GUI Agent", "环境规模化", "多模态编程", "游戏智能体"],
+      "topics": ["World Model", "GUI Agent", "环境规模化", "多模态编程", "游戏与社会角色"],
       "priority_boost": 3,
       "description": "面向 DSW 延展的广义 World Model 主线：同时测 Mobile/GUI Bench 与 WM Bench 的双线工作、可执行代码世界模型（HTML/CSS/Python/3D 场景程序）、隐空间/语义世界模型（Latent/JEPA/TSM）、WM 做 Lookahead 规划或转移验证器（WM-as-Verifier）、反事实分叉转移、多居民社会外生动力学与漂移重校准。",
       "signal_keywords": [

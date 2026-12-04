@@ -29,7 +29,9 @@
     "MyPCBench",
     "ApprenticeBench",
     "GAIA",
-    "TAU-bench"
+    "TAU-bench",
+    "SOTOPIA",
+    "CoSER"
   ],
   "local_library_anchors": [
     "AndroidWorld",
@@ -55,7 +57,13 @@
     "MobileWorldBench",
     "ViMo",
     "UI-Simulator",
-    "LGWM"
+    "LGWM",
+    "Concordia",
+    "AgentSociety",
+    "OASIS",
+    "SOTOPIA",
+    "CoSER",
+    "SocioVerse"
   ],
   "arxiv_categories": [
     "cs.AI",

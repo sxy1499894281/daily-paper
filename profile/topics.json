@@ -211,11 +211,11 @@
     },
     {
       "id": "game-agent",
-      "name": "游戏智能体",
+      "name": "游戏与社会角色",
       "priority": "tier2",
-      "target_papers": [2, 5],
+      "target_papers": [4, 7],
       "max_papers": 10,
-      "focus": "游戏与虚拟世界中的学习、推理、NPC/多角色社会互动、自动化游戏环境改造与大规模游玩轨迹数据生成、玩测与可验证基准。",
+      "focus": "游戏智能体与有环境锚定的角色扮演/社会仿真（World-Grounded Role-Playing & Generative Social Simulation）：重点关注防 OOC 与防礼貌复读（内在独白/规定情境/性格记忆演化）、带隐藏目标与信息不对称的多轮社交博弈、虚拟世界导演/裁判（Game Master）与多居民自然演进、自动化游戏环境改造与大规模游玩轨迹数据生成。",
       "anchors": [
         "Game2Player",
         "GameDojo",
@@ -223,16 +223,27 @@
         "Voyager",
         "SIMA",
         "Cradle",
-        "BALROG"
+        "BALROG",
+        "Concordia",
+        "AgentSociety",
+        "AgentSociety 2",
+        "OASIS",
+        "Project Sid",
+        "CoSER",
+        "SOTOPIA",
+        "SocioVerse"
       ],
       "arxiv_queries": [
-        "(\"game agent\" OR \"game-playing agent\" OR \"video game\") AND (LLM OR VLM OR RL)",
+        "(\"game agent\" OR \"game-playing agent\" OR \"video game\" OR \"playtesting\") AND (LLM OR VLM OR RL)",
         "(\"playable world\" OR \"game world\" OR \"game environment\" OR \"NPC\") AND (agent OR simulation OR \"data\")",
-        "(\"playtesting\" OR \"game testing\" OR \"game benchmark\") AND agent",
-        "(\"Minecraft\" OR \"StarCraft\" OR \"NetHack\" OR \"Pokemon\" OR \"virtual world\") AND (VLM OR LLM) AND agent"
+        "(\"Minecraft\" OR \"StarCraft\" OR \"NetHack\" OR \"Pokemon\" OR \"virtual world\") AND (VLM OR LLM) AND agent",
+        "(\"role-playing\" OR \"persona simulation\" OR \"character agent\") AND (agent OR \"virtual world\" OR \"multi-agent\" OR \"internal thought\" OR consistency OR benchmark)",
+        "(\"social simulation\" OR \"generative agents\" OR \"agent society\" OR \"social intelligence\") AND (LLM OR \"multi-agent\" OR environment OR evolution)",
+        "(\"game master\" OR \"world director\" OR \"narrative simulation\" OR \"theory of mind\") AND (LLM OR agent) AND (world OR social OR game)"
       ],
       "hard_exclusions": [
-        "仅研究博弈论纯数学均衡而无游戏环境/智能体实验的论文"
+        "仅研究博弈论纯数学均衡而无游戏环境/智能体实验的论文",
+        "纯情感陪伴闲聊、单轮二次元语癖微调、纯小说续写或静态 MBTI 问卷测试，且缺乏多轮交互环境、隐藏目标博弈、世界状态约束或长期行为演化机制的泛角色扮演论文"
       ],
       "soft_tags": [
         "open-env",
@@ -240,7 +251,8 @@
         "real-eval",
         "benchmark",
         "playtesting",
-        "open-code"
+        "open-code",
+        "state-modeling"
       ]
     },
     {
@@ -267,7 +279,9 @@
         "WEBLICA",
         "WebDreamer",
         "WorldPrediction",
-        "WorldModelBench"
+        "WorldModelBench",
+        "Concordia",
+        "SocioVerse"
       ],
       "arxiv_queries": [
         "\"world model\" AND (GUI OR web OR mobile OR OS OR agent OR digital OR computer)",
@@ -275,7 +289,8 @@
         "(\"state transition\" OR \"environment simulator\" OR \"next-state prediction\" OR \"neural computer\") AND (GUI OR web OR computer OR phone OR mobile)",
         "(\"world model\" OR \"world modeling\") AND (\"AndroidWorld\" OR \"OSWorld\" OR \"WebArena\" OR \"MobileWorldBench\" OR \"Code2World\" OR lookahead OR verifier)",
         "(\"latent world model\" OR \"semantic world model\" OR \"visual world model\" OR \"JEPA\") AND (agent OR planning OR action OR memory OR dynamics)",
-        "(\"world model\" OR \"world simulator\") AND (counterfactual OR \"multi-agent\" OR social OR persistent OR \"long-horizon\" OR \"world prediction\")"
+        "(\"world model\" OR \"world simulator\") AND (counterfactual OR \"multi-agent\" OR social OR persistent OR \"long-horizon\" OR \"world prediction\")",
+        "(\"social world model\" OR \"theory of mind\" OR \"mental state\") AND (\"world model\" OR \"social simulation\") AND (LLM OR agent)"
       ],
       "hard_exclusions": [
         "完全脱离交互与动作条件控制的纯视频生成模型（除非明确用于交互式环境模拟、代码引导视频、外观持久化世界模型或动作条件状态转移）"

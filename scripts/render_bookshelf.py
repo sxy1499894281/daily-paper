@@ -1093,6 +1093,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       "环境规模化": { en: "Environment Scaling", zh: "环境规模化" },
       "递归自我改进": { en: "Self-Improvement", zh: "递归自我改进" },
       "游戏智能体": { en: "Game Agents", zh: "游戏智能体" },
+      "游戏与社会角色": { en: "Game & Social RP", zh: "游戏与社会角色" },
       "World Model": { en: "World Model", zh: "世界模型" },
       "Personal Agent": { en: "Personal Agents", zh: "个人智能体" },
       "Continual Learning": { en: "Continual Learning", zh: "持续学习" },

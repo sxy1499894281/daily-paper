@@ -64,7 +64,7 @@ python3 scripts/fetch_candidates.py --date YYYY-MM-DD --days 14 --max-per-query 
 ### Step 3：补充检索与一手核验
 
 对脚本未覆盖到的来源进行补充检索（并行覆盖四条轨道）：
-- **近期新作（`fresh`，优先 7 天，可放宽至 14 天）**：补查 OpenReview、技术报告、实验室博客，特别是脚本召回偏少的栏目（如多模态编程五个子方向、游戏智能体、Personal Agent）。
+- **近期新作（`fresh`，优先 7 天，可放宽至 14 天）**：补查 OpenReview、技术报告、实验室博客，特别是脚本召回偏少的栏目（如多模态编程五个子方向、游戏与社会角色、Personal Agent）。
 - **高热老作（`popular_backlist`，>14 天未收录）**：每期跨主题选 1–3 篇仍具高参考价值的工作，附可点击的 `backlist_evidence`。
 - **顶会获奖（`award`）与专题补读（`supplement`）**：独立于老作名额；Oral / Spotlight / Highlights 不等于获奖。
 
