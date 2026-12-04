@@ -580,7 +580,7 @@
     {
       "topic": "环境规模化",
       "priority": "tier1",
-      "note": "本期环境规模化全线命中你的「轻量虚拟设备与自动化环境工厂」「防作弊验证器与数据飞轮」及「多居民/NPC 仿真」黄金交叉带：阿里团队 CUAnything（2612.02927）直接用语义契约把 600 道 AutomationBench 和 246 道 OfficeQA 程序化工作流批量编译成可复用 GUI 工作台并沿用原判分器，一举测出 DeepSeek V4.1 Flash 的 API（56.17%）与 GUI（9.17%）巨大断层；ProgramGen（2612.03336）自动将真实代码仓转为正/逆向长程工程环境；UNC 提出学术级 4 卡终端 RL 配方 TMin（2612.04874）并实证仅靠验证器 RL 会加剧作弊、需叠加防作弊裁判或评分细则；Ai2 开源 DR Tulu 2（2612.02821，68★）用本地仿真搜索把 rollout 提速 233 倍且无 Sim-to-Real 落差；并配以 Real2SimLab（2611.34849，46★）、小模型客服 NPC 仿真评测（2611.41302）及生物医学防泄密离线沙盒 MEDSWE-BENCH（2612.01540）三篇扩展视角。",
+      "note": "本期环境规模化全线命中你的「轻量虚拟设备与自动化环境工厂」「防作弊验证器与数据飞轮」及「多居民/NPC 仿真」黄金交叉带：阿里团队 CUAnything（2612.02927）直接用语义契约把 600 道 AutomationBench 和 246 道 OfficeQA 程序化工作流批量编译成可复用 GUI 工作台并沿用原判分器，一举测出 DeepSeek V4.1 Flash 的 API（56.17%）与 GUI（9.17%）巨大断层；ProgramGen（2612.03336）自动将真实代码仓转为正/逆向长程工程环境；UNC 提出学术级 4 卡终端 RL 配方 TMin（2612.04874）并实证仅靠验证器 RL 会加剧作弊、需叠加防作弊裁判或评分细则；Ai2 开源 DR Tulu 2（2612.02821，68★）用本地仿真搜索把 rollout 提速 233 倍且无 Sim-to-Real 落差；并配以 Real2SimLab（2611.34849，46★）、小模型客服 NPC 仿真评测（2611.41302）及生物医学防泄密离线沙盒 MEDSWE-BENCH（2612.01540）三篇扩展视角。 【今日新增「虚拟世界自然演进 × 活社会底座」专题补读 3 篇】：清华万级社会仿真器 AgentSociety（2502.08691，1,433★）、双角色可执行社科闭环 AgentSociety 2（2607.11895）与百万级社交信息流仿真器 OASIS（2411.11581，5,497★）。",
       "papers": [
         {
           "id": "arxiv:2612.02927",
@@ -824,6 +824,137 @@
               }
             ]
           }
+        },
+        {
+          "id": "arxiv:2502.08691",
+          "title": "AgentSociety: Large-Scale Simulation of LLM-Driven Generative Agents Advances Understanding of Human Behaviors and Society",
+          "authors_or_org": "Jinghua Piao, Yuwei Yan, Jun Zhang, Nian Li, Junbo Yan, Xiaochong Lan et al. (Tsinghua FIB Lab)",
+          "published_on": "2025-02-12",
+          "url": "https://arxiv.org/abs/2502.08691",
+          "repo_url": "https://github.com/tsinghua-fib-lab/AgentSociety",
+          "lane": "supplement",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "World Model",
+            "Personal Agent"
+          ],
+          "tags": [
+            "open-code",
+            "open-env",
+            "scalable-synthesis",
+            "infra"
+          ],
+          "intro": "专题补读（活世界大底座）：如何让上万个大模型居民在逼真的城市与社交环境里长期“活着”而不卡死？清华这篇开源的 AgentSociety 把居民的需求情绪、线下移动消费与线上社交放进同一套高并发仿真引擎，跑出 1 万居民、500 万次真实互动，并在全民基本收入、飓风冲击等 5 个社会实验里对齐了现实规律。",
+          "abstract_zh": "自底向上的生成式社会仿真正用可扩展、可复现的计算实验替代昂贵的传统社会实验。作者提出大规模社会仿真器 AgentSociety，将大模型驱动的社会智能体、逼真的社会环境与高并发仿真引擎融为一体。团队在平台上为超过 1 万名智能体生成了社会生活，模拟了智能体之间以及人与环境之间的 500 万次交互；并围绕极化现象、煽动信息传播、全民基本收入政策、飓风等外部冲击及城市可持续发展五大议题，验证了平台对问卷、访谈与政策干预等经典研究方法的支持，仿真结果与真实世界实验规律吻合。",
+          "method": "构建“心智需求/情绪驱动的居民智能体 + 城市空间/经济/社交综合环境 + 大规模并发仿真引擎”三层架构，支持 10k+ 居民跨时间推进、问卷访谈探测与外生冲击注入，并完整开源。",
+          "results": "规模化实测（作者自报）：稳定模拟 10,000+ 居民与 5,000,000 次人际/人境交互，在 5 项社会科学经典议题上复现真实规律；OpenAlex 引用已达 414 次，官方共享仓库 tsinghua-fib-lab/AgentSociety 获 1,433 星（截至 2026-12-04）。",
+          "limitation": "聚焦城市级社会科学实验与宏观/中观交互，不含真实像素级手机/桌面 GUI 交互与跨端软件操作轨迹采集。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 414,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W4407570917",
+                "observed_on": "2026-12-04"
+              },
+              {
+                "kind": "stars",
+                "count": 1433,
+                "source": "GitHub",
+                "url": "https://github.com/tsinghua-fib-lab/AgentSociety",
+                "observed_on": "2026-12-04",
+                "note": "与 AgentSociety 2 共享官方仓库"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2607.11895",
+          "title": "AgentSociety 2: An Integrated Research Environment for Executable Social Science",
+          "authors_or_org": "Jinghua Piao, Jun Zhang, Haoyu Huang, Keming Zhang, Jing Yi Wang, Xinran Zhao et al. (Tsinghua FIB Lab)",
+          "published_on": "2026-06-11",
+          "url": "https://arxiv.org/abs/2607.11895",
+          "repo_url": "https://github.com/tsinghua-fib-lab/AgentSociety",
+          "lane": "supplement",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "World Model",
+            "递归自我改进"
+          ],
+          "tags": [
+            "open-code",
+            "open-env",
+            "scalable-synthesis",
+            "infra"
+          ],
+          "intro": "专题补读（演进反哺实验闭环）：前作把虚拟社会搭起来了，但“做实验的人”和“社会里的居民”还是割裂的。AgentSociety 2 把两类 AI 放进同一个运行时：一边是硅基居民在环境里生活演化，另一边是 AI 研究员自动设计干预、下发规则、收割测量结果，正好呼应你们“自主演进反哺可控评测”的思路。",
+          "abstract_zh": "自动化科研智能体正逐步兴起，但社会科学研究的对象不是静态数据集，而是包含具体情境参与者、交互语境、干预措施与后果的整体社会过程。现有系统要么只辅助孤立研究步骤，要么只跑智能体仿真，二者相互脱节。作者推出面向可执行社会科学的一体化研究环境 AgentSociety 2，在同一运行时耦合两类大模型智能体：负责文献调研、假设提出、实验设计、仿真调度、结果分析与论文起草的“AI 社会科学家”，以及在可配置社会环境中产生真实行为响应的“硅基参与者”。双角色设计把研究假设转化为可审计的智能体行为、环境规则、干预与测量指标，并在涵盖微观实验室、中观社媒动力学与宏观城市尺度的七项案例研究中复现了主要定性规律并发现了有价值的偏离。",
+          "method": "在同一运行时打通“AI 社会科学家（管规则/干预/观测与实验编排）”与“硅基居民（管环境内生活演化）”双层智能体，将自然语言假设编译为可审计的环境规则与干预脚本，并优化大规模人境交互吞吐。",
+          "results": "在微观实验室、中观社媒动力学与宏观城市三大尺度的 7 项研究中验证端到端可执行闭环（作者自报），成功复现既往经典定性结论并识别显著偏差；官方仓库 tsinghua-fib-lab/AgentSociety（与前作共享）获 1,433 星（截至 2026-12-04）。",
+          "limitation": "以社科实验编排为主，面向软件/GUI Agent 的任务收割与确定性代码级断言验证仍需结合 DSW 的 `<100ms` Fork 与全知 Diff 机制。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 2,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7168353637",
+                "observed_on": "2026-12-04"
+              },
+              {
+                "kind": "stars",
+                "count": 1433,
+                "source": "GitHub",
+                "url": "https://github.com/tsinghua-fib-lab/AgentSociety",
+                "observed_on": "2026-12-04",
+                "note": "与 AgentSociety 共享官方仓库"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2411.11581",
+          "title": "OASIS: Open Agent Social Interaction Simulations with One Million Agents",
+          "authors_or_org": "Ziyi Yang, Zaibin Zhang, Zirui Zheng, Yuxian Jiang, Ziyue Gan, Zhiyu Wang et al. (CAMEL-AI)",
+          "published_on": "2024-11-18",
+          "url": "https://arxiv.org/abs/2411.11581",
+          "repo_url": "https://github.com/camel-ai/oasis",
+          "lane": "supplement",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "游戏智能体",
+            "World Model"
+          ],
+          "tags": [
+            "open-code",
+            "open-env",
+            "infra",
+            "scalable-synthesis"
+          ],
+          "intro": "专题补读（虚拟社区与信息流引擎）：如果你想在 DSW 里把虚拟朋友圈、微博或社区论坛做活，不能只靠居民互相发私信，还得有动态推荐流和热榜。OASIS 开源了一套能跑到百万级智能体的社交平台仿真器，自带兴趣/热度推荐算法与完整点赞转发评论动作空间，能直接照搬到你们的虚拟社区层。",
+          "abstract_zh": "现有基于大模型的社交媒体仿真器大多为单一场景定制、难以复用，且只能模拟极少量用户，与真实平台百万级规模相距甚远。作者推出通用可扩展的社交媒体仿真器 OASIS，贴近 X 和 Reddit 等真实平台设计，内置动态更新的社交网络与帖子状态、多样化动作空间（关注、评论、转发等）以及基于兴趣和热度分数的推荐系统，最高支持百万级智能体并发仿真。实验在 X 与 Reddit 场景下成功复现了信息传播、群体极化与羊群效应等典型现象，并观察到群体规模扩大能催生更强的群体动力学以及更多样、更有价值的智能体观点。",
+          "method": "构建解耦的环境服务器 + 兴趣/热度双路推荐引擎 + 时间调度器，支持高达 100 万 LLM 居民在类似 X/Reddit 的动态图谱里执行关注、发帖、评论、点赞、转发等完整社区动作。",
+          "results": "在 X 与 Reddit 仿真中成功复现信息扩散、群体极化与从众效应，并系统量化了不同规模下的涌现差异（作者自报）；开源仓库 camel-ai/oasis 获 5,497 星、OpenAlex 引用 282 次（截至 2026-12-04）。",
+          "limitation": "环境抽象聚焦纯社交媒体信息流，未涉及本地办公软件、跨设备同步、真实账本与隐私文件权限等个人数字生活维度。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 282,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W4404571155",
+                "observed_on": "2026-12-04"
+              },
+              {
+                "kind": "stars",
+                "count": 5497,
+                "source": "GitHub",
+                "url": "https://github.com/camel-ai/oasis",
+                "observed_on": "2026-12-04"
+              }
+            ]
+          }
         }
       ]
     },
@@ -965,7 +1096,7 @@
     {
       "topic": "游戏智能体",
       "priority": "tier2",
-      "note": "本期游戏智能体覆盖「代码驱动可玩世界实时渲染」「现代长程电子游戏基准」「动作历史覆盖视觉的机理修复」「3D 可见性记忆无尽跑酷世界」与「无人工先验纯像素策略游戏演化」五篇新作：Vidu S3（2612.05429）让智能体实时写/改游戏代码并由流式视频模型按指定风格 1080p 渲染（12 月 7 日开源权重）；GameStation（2612.05164）把 9 款现代电子游戏做成 130 题百步至千步评测场；2612.05412 定位出导致 Minecraft 角色“目标没了还在挥刀”的晚层注意力头并用反事实 LoRA 根治；腾讯 UnboundRun（2612.02942）实现 40 FPS 实时重访一致性；EPGA（2611.36945）在《杀戮尖塔》和《文明 5》纯像素自探索。",
+      "note": "本期游戏智能体覆盖「代码驱动可玩世界实时渲染」「现代长程电子游戏基准」「动作历史覆盖视觉的机理修复」「3D 可见性记忆无尽跑酷世界」与「无人工先验纯像素策略游戏演化」五篇新作：Vidu S3（2612.05429）让智能体实时写/改游戏代码并由流式视频模型按指定风格 1080p 渲染（12 月 7 日开源权重）；GameStation（2612.05164）把 9 款现代电子游戏做成 130 题百步至千步评测场；2612.05412 定位出导致 Minecraft 角色“目标没了还在挥刀”的晚层注意力头并用反事实 LoRA 根治；腾讯 UnboundRun（2612.02942）实现 40 FPS 实时重访一致性；EPGA（2611.36945）在《杀戮尖塔》和《文明 5》纯像素自探索。 【今日新增「虚拟世界自然演进 × 角色扮演」专题补读 2 篇】：ICML 2025 规定情境防 OOC 角色扮演标杆 CoSER（2502.09082，237★）与千人并行认知架构 Project Sid（2411.00114）。",
       "papers": [
         {
           "id": "arxiv:2612.05429",
@@ -1118,13 +1249,88 @@
               }
             ]
           }
+        },
+        {
+          "id": "arxiv:2502.09082",
+          "title": "CoSER: A Comprehensive Literary Dataset and Framework for Training and Evaluating LLM Role-Playing and Persona Simulation",
+          "authors_or_org": "Xintao Wang, Heng Wang, Yifei Zhang, Xinfeng Yuan, Rui Xu, Jen-tse Huang et al. (ICML 2025)",
+          "published_on": "2025-02-13",
+          "url": "https://arxiv.org/abs/2502.09082",
+          "repo_url": "https://github.com/Neph0s/CoSER",
+          "lane": "supplement",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "Personal Agent",
+            "World Model"
+          ],
+          "tags": [
+            "open-code",
+            "open-data",
+            "benchmark"
+          ],
+          "intro": "专题补读（专治 NPC 礼貌复读与 OOC）：大模型演虚拟居民，最常见毛病是聊两句就露出客服腔、忘了角色性格和私心。ICML 2025 这篇 CoSER 从 771 本名著提炼出近 1.8 万个角色的真实对话、经历和“内心独白”，借表演学“规定情境法”训出 8B/70B 角色扮演模型，在多套人物一致性评测上追平甚至超过 GPT-4o。",
+          "abstract_zh": "角色扮演语言智能体（RPLA）是大模型的重要应用方向，但因为缺少真实立体的角色数据与细粒度评测手段，高保真模拟既定角色仍很困难。作者推出 CoSER，包含高质量数据集、开源模型与评测协议：数据集覆盖 771 部知名著作中的 17,966 个角色，除真实细腻的多轮对话外，还涵盖场景设定、角色经历与内心独白。借鉴表演学方法论，作者提出「规定情境表演（given-circumstance acting）」用于训练与评测，让模型在书本场景中依次扮演多个角色。基于 LLaMA-3.1 训练出的开源模型 CoSER 8B 与 CoSER 70B 展现出优异性能，其中 CoSER 70B 在自建评测与三项既有基准上追平或超越 GPT-4o，在 InCharacter 与 LifeChoice 上分别达到 75.80% 与 93.47% 准确率。",
+          "method": "从 771 部文学作品抽取 17,966 位角色的“场景背景 + 人生经历 + 内心独白 + 真实对话”四元组，提出“规定情境表演”多角色顺序演绎训练与评测范式，避免浅层口癖模仿与人设漂移，开源 CoSER-8B/70B 与评测脚本。",
+          "results": "在自建规定情境评测与 3 个公开角色基准上（ICML 2025，作者自报）：CoSER-70B 追平或超越 GPT-4o，InCharacter 达 75.80%、LifeChoice 达 93.47%；OpenAlex 引用 59 次，官方仓库 Neph0s/CoSER 获 237 星（截至 2026-12-04）。",
+          "limitation": "训练语料来源于文学戏剧场景，偏重对话与心理活动表现，尚未与真实手机/电脑工具调用及长期结构化数据库状态联动。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 59,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W4407571828",
+                "observed_on": "2026-12-04"
+              },
+              {
+                "kind": "stars",
+                "count": 237,
+                "source": "GitHub",
+                "url": "https://github.com/Neph0s/CoSER",
+                "observed_on": "2026-12-04"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2411.00114",
+          "title": "Project Sid: Many-agent simulations toward AI civilization",
+          "authors_or_org": "Altera.AL (Andrew Ahn, Nic Becker, Stephanie Carroll, Nico Christie, Manuel Cortes et al.)",
+          "published_on": "2024-10-31",
+          "url": "https://arxiv.org/abs/2411.00114",
+          "lane": "supplement",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "环境规模化",
+            "World Model"
+          ],
+          "tags": [
+            "real-eval",
+            "no-code-yet"
+          ],
+          "intro": "专题补读（多居民实时并发大脑架构）：让几十到上千个 AI 居民同时在虚拟世界里生活，一边干活一边聊天、还要保持长期记忆不串台，单线程串行 Prompt 根本跑不动。Altera 这篇在 Minecraft 里提出了并行认知架构 PIANO，让 10–1,000+ 个自主智能体自发长出了职业分工、税收立法、文化传播甚至社区规范。",
+          "abstract_zh": "现有 AI 智能体大多在孤立或极小群体中评测，缺乏能体现完整文明进程的大规模自主社会仿真。作者展示了 10 至 1,000+ 个自主智能体在智能体社会中的长期行为与演进：首先提出并行神经编排架构 PIANO（Parallel Information Aggregation via Neural Orchestration），让智能体能在多条输出流上与人类及其他智能体实时交互且保持行为一致；随后在 Minecraft 中用受人类历史启发的文明基准评测发现，智能体能够自发分化出专业职业角色、遵守并修改集体规则，并出现文化与宗教传播等涌现现象。",
+          "method": "提出并行认知瓶颈架构 PIANO：将感知、社会意识、记忆、目标规划、说话与动作拆为并发模块，通过统一认知瓶颈同步汇聚决策，实现百千级居民实时并行生活而不出现延迟雪崩或言行分裂。",
+          "results": "在 Minecraft 10–1,000+ 智能体长期社会仿真中（作者自报）：观测到自发职业分化、货币交换、投票改法与模因传播等复杂涌现现象；OpenAlex 引用 111 次（截至 2026-12-04），对 DSW 居民多通道并发行动（边看日程、边回消息、边操作软件）极具架构启发。",
+          "limitation": "核心代码与 PIANO 完整实现未开源，且部分文明涌现指标偏定性观测，缺少面向日常数字办公/生活软件的严格确定性断言。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 111,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W4404344685",
+                "observed_on": "2026-12-04"
+              }
+            ]
+          }
         }
       ]
     },
     {
       "topic": "World Model",
       "priority": "tier1",
-      "note": "本期 World Model 重点加量收录 10 篇（9 篇新作 + 1 篇重磅高热老作），全方位覆盖你的 DSW 广义世界模型版图：① 代码/软件产品级世界模型与 Agent+WM 双线评测——PreVision（2612.04946，ProWM-Bench 同步拉升 SWE-MM +10.4pp）；② LLM Agent 规划世界模型与转移安全审计——CONMAN（2612.03051，WebShop/ALFWorld 对比操纵）；③ 隐空间 JEPA 世界模型 × 结果验证器/反事实分叉/动力学漂移/闭环规划四连击——JudgeJEPA（2612.04116）、MeTAPlan（2612.03543）、ContextWorld（2612.01530）、LAPA（2612.04158）；④ 高维语义空间长程世界模型——HiDi（2612.04834）；⑤ 交互式世界模型长程评测与实时服务系统——美团 LongCat WBench-Long（2612.05396，269★）与 Reflex（2612.05223）；⑥ 高热经典补读——Meta FAIR 里程碑 V-JEPA 2（2506.09985，1,531 引用 / 4,950★）。代码积木世界 DriveBlox（2612.04169）详见「多模态编程」，代码驱动游戏 Vidu S3（2612.05429）与 UnboundRun（2612.02942）见「游戏智能体」。",
+      "note": "本期 World Model 重点加量收录 10 篇（9 篇新作 + 1 篇重磅高热老作），全方位覆盖你的 DSW 广义世界模型版图：① 代码/软件产品级世界模型与 Agent+WM 双线评测——PreVision（2612.04946，ProWM-Bench 同步拉升 SWE-MM +10.4pp）；② LLM Agent 规划世界模型与转移安全审计——CONMAN（2612.03051，WebShop/ALFWorld 对比操纵）；③ 隐空间 JEPA 世界模型 × 结果验证器/反事实分叉/动力学漂移/闭环规划四连击——JudgeJEPA（2612.04116）、MeTAPlan（2612.03543）、ContextWorld（2612.01530）、LAPA（2612.04158）；④ 高维语义空间长程世界模型——HiDi（2612.04834）；⑤ 交互式世界模型长程评测与实时服务系统——美团 LongCat WBench-Long（2612.05396，269★）与 Reflex（2612.05223）；⑥ 高热经典补读——Meta FAIR 里程碑 V-JEPA 2（2506.09985，1,531 引用 / 4,950★）。代码积木世界 DriveBlox（2612.04169）详见「多模态编程」，代码驱动游戏 Vidu S3（2612.05429）与 UnboundRun（2612.02942）见「游戏智能体」。 【今日新增「虚拟世界自然演进 × 社会世界模型」专题补读 2 篇】：DeepMind 跑团式世界裁判 Concordia（2312.03664，1,953★）与千万真实用户对齐的社会世界模型 SocioVerse（2504.10157，224★）。",
       "papers": [
         {
           "id": "arxiv:2612.04946",
@@ -1466,13 +1672,98 @@
               }
             ]
           }
+        },
+        {
+          "id": "arxiv:2312.03664",
+          "title": "Generative agent-based modeling with actions grounded in physical, social, or digital space using Concordia",
+          "authors_or_org": "Alexander Sasha Vezhnevets, John P. Agapiou, Avia Aharon, Ron Ziv, Jayd Matyas, Edgar A. Duéñez-Guzmán et al. (Google DeepMind)",
+          "published_on": "2023-12-06",
+          "url": "https://arxiv.org/abs/2312.03664",
+          "repo_url": "https://github.com/google-deepmind/concordia",
+          "lane": "supplement",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "环境规模化",
+            "游戏智能体",
+            "Personal Agent"
+          ],
+          "tags": [
+            "open-code",
+            "open-env",
+            "state-modeling"
+          ],
+          "intro": "专题补读（虚拟世界自然演进）：想让一群大模型居民在虚拟世界里自由互动，最怕有人瞎编剧情或把规则聊穿帮。DeepMind 借鉴桌游“跑团主持人（Game Master）”思路造了 Concordia：居民只管用自然语言说想干嘛，由专门的世界裁判负责核查物理与常识合理性、调数字应用接口并更新世界状态。",
+          "abstract_zh": "基于智能体的建模（ABM）已广泛应用于社会与自然科学，如今正借助大语言模型的新能力迈向生成式建模（GABM）。GABM 不只是让传统智能体会互相聊天，而是由大模型运用常识合理行动、调用语义知识、触发 API 操作日历/邮件/搜索等数字软件，并在仿真内外交流。作者推出开源库 Concordia，用于便捷搭建以语言为媒介、锚定在物理、社会或数字空间中的仿真环境。Concordia 智能体通过灵活组件在“大模型调用”与“联想记忆检索”之间协同产出行为；受桌面角色扮演游戏启发，框架引入专职“游戏主持人（Game Master，GM）”模拟环境本身：居民用自然语言表达行动意图，GM 负责把意图落成具体结果——在物理空间里检查动作合理性并描述后果，在数字空间里代为调用外部 AI 助手或日历、邮件等真实应用接口，既可用于科学研究，也可用于模拟用户评测真实数字服务或生成合成数据。",
+          "method": "提出“组件化居民大脑（LLM + 联想记忆）+ 专职 Game Master（世界裁判/导演）”双层生成式仿真框架：居民输出自然语言意图，GM 负责物理/规则一致性校验、状态推进及数字服务 API 调用，天然防止多智能体对话跑偏穿帮。",
+          "results": "作为 Google DeepMind 开源的生成式社会仿真基础设施（GitHub 1,953 星、OpenAlex 232 次引用，截至 2026-12-04），已被广泛用于线上/线下联动社会动力学实验与数字服务用户模拟；本期纳入专题补读以供 DSW `sim` 模式的世界导演与防穿帮仲裁机制参考。",
+          "limitation": "核心动作媒介偏重自然语言描述再由 GM 转译，直接迁移到强结构化复式账本与高频像素级 GUI 交互时，需要把 GM 的文字仲裁与确定性数据库硬约束结合起来。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 232,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W4389471395",
+                "observed_on": "2026-12-04"
+              },
+              {
+                "kind": "stars",
+                "count": 1953,
+                "source": "GitHub",
+                "url": "https://github.com/google-deepmind/concordia",
+                "observed_on": "2026-12-04"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2504.10157",
+          "title": "SocioVerse: A World Model for Social Simulation Powered by LLM Agents and A Pool of 10 Million Real-World Users",
+          "authors_or_org": "Xinnong Zhang, Jiayu Lin, Xinyi Mou, Shiyue Yang, Xiawei Liu, Libo Sun et al. (Fudan DISC)",
+          "published_on": "2025-04-14",
+          "url": "https://arxiv.org/abs/2504.10157",
+          "repo_url": "https://github.com/FudanDISC/SocioVerse",
+          "lane": "supplement",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "环境规模化",
+            "Personal Agent"
+          ],
+          "tags": [
+            "open-code",
+            "state-modeling",
+            "scalable-synthesis"
+          ],
+          "intro": "专题补读（社会世界模型）：拿大模型硬捏几个虚拟居民模拟社会，很容易失真、和真实人群脱节。复旦团队把社会仿真直接建成一套“社会世界模型”SocioVerse：接入 1,000 万真实用户画像池，并用环境、人群、互动和行为四道对齐组件把仿真拉齐现实，在政治、新闻和经济三大场景里复现了真实的群体动态。",
+          "abstract_zh": "社会仿真正通过虚拟个体与环境的互动重塑社会科学研究，大语言模型使其在刻画个体差异和预测群体行为上更具潜力，但现有方法在环境、目标人群、交互机制与行为模式四个维度仍存在明显对齐短板。为此，作者提出由大模型智能体驱动的社会仿真世界模型 SocioVerse，内置四套对齐组件并依托包含 1,000 万真实个体的用户池。在政治、新闻传播与经济三个迥异领域的大规模仿真实验中，SocioVerse 通过标准化流程和极少人工微调，在保证多样性、可信度与人群代表性的同时准确反映了大规模群体动力学。",
+          "method": "将社会仿真形式化为“社会世界模型”，依托 1,000 万真实用户画像底池抽样生成具代表性的居民分布，再通过环境对齐、目标人群对齐、交互机制对齐与行为模式对齐四层校准，降低大模型固有偏见导致的群体失真。",
+          "results": "跨政治、新闻与经济三大领域的大规模仿真验证（作者自报）：以最少人工调参即可高代表性地复现宏观群体动力学趋势；开源仓库 FudanDISC/SocioVerse 获 224 星、OpenAlex 120 次引用（截至 2026-12-04），适合作为 DSW 居民画像采样与“社会世界模型”论文定位参考。",
+          "limitation": "侧重宏观/中观群体分布与舆情经济推演，缺少面向个人多设备软件（手机+PC+Web）的细粒度 GUI 操作与私有文件系统级状态验证。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 120,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W4414942225",
+                "observed_on": "2026-12-04"
+              },
+              {
+                "kind": "stars",
+                "count": 224,
+                "source": "GitHub",
+                "url": "https://github.com/FudanDISC/SocioVerse",
+                "observed_on": "2026-12-04"
+              }
+            ]
+          }
         }
       ]
     },
     {
       "topic": "Personal Agent",
       "priority": "tier2",
-      "note": "本期 Personal Agent 围绕「长期演化记忆结构」「隐式个人属性推断边界」「口头偏好与真实行为背离的实证检验」「隐私保护联邦个性化」以及「操作系统式分层记忆经典补读」展开：Schema-Mem（2612.03541）以认知图式构建冲突自检的长期记忆图；2612.01609 基于 1,330 名真人与 8,011 段实聊揭露“问用户要偏好未必比强默认更准”的反直觉事实；ImpliCue（2612.04019）与联邦个性化综述（2612.03187）补齐隐私与边界视角；并补读 OS 式虚拟上下文管理奠基作 MemGPT（2310.08560，2,959 引用 / 25,641★）。今日首推个人活跃电脑基准 ShellOrScreen（2612.04217）详见「Computer Use」，流式权重个性化 WASP（2611.30134）与测试时演进记忆 Mem-∞（2612.05129）详见「Continual Learning」。",
+      "note": "本期 Personal Agent 围绕「长期演化记忆结构」「隐式个人属性推断边界」「口头偏好与真实行为背离的实证检验」「隐私保护联邦个性化」以及「操作系统式分层记忆经典补读」展开：Schema-Mem（2612.03541）以认知图式构建冲突自检的长期记忆图；2612.01609 基于 1,330 名真人与 8,011 段实聊揭露“问用户要偏好未必比强默认更准”的反直觉事实；ImpliCue（2612.04019）与联邦个性化综述（2612.03187）补齐隐私与边界视角；并补读 OS 式虚拟上下文管理奠基作 MemGPT（2310.08560，2,959 引用 / 25,641★）。今日首推个人活跃电脑基准 ShellOrScreen（2612.04217）详见「Computer Use」，流式权重个性化 WASP（2611.30134）与测试时演进记忆 Mem-∞（2612.05129）详见「Continual Learning」。 【今日新增「虚拟世界自然演进 × 社交智能与防漂移」专题补读 2 篇】：ICLR 2024 Spotlight 隐藏目标社交博弈评测 SOTOPIA（2310.11667，349★）与社会认知三模块防漂移框架（2508.08726）。",
       "papers": [
         {
           "id": "arxiv:2612.03541",
@@ -1627,6 +1918,82 @@
                 "url": "https://github.com/letta-ai/letta",
                 "observed_on": "2026-12-04",
                 "note": "官方原 MemGPT 演进仓库 letta-ai/letta"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2310.11667",
+          "title": "SOTOPIA: Interactive Evaluation for Social Intelligence in Language Agents",
+          "authors_or_org": "Xuhui Zhou, Hao Zhu, Leena Mathur, Ruohong Zhang, Haofei Yu, Zhengyang Qi et al. (CMU, ICLR 2024 Spotlight)",
+          "published_on": "2023-10-18",
+          "url": "https://arxiv.org/abs/2310.11667",
+          "repo_url": "https://github.com/sotopia-lab/sotopia",
+          "lane": "supplement",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "游戏智能体",
+            "环境规模化"
+          ],
+          "tags": [
+            "open-code",
+            "open-env",
+            "benchmark",
+            "real-eval"
+          ],
+          "intro": "专题补读（给“自主演进格”配社交评测尺）：如果两个虚拟居民之间各有隐藏小目标和利益冲突，怎么评他们聊得像不像真人、会不会谈判周旋？CMU 开源的 SOTOPIA 专门模拟带秘密目标和关系背景的角色互动，并用 7 维 SOTOPIA-Eval 打分，揭露即使强模型在困难社交局里目标达成率仍远不如人类。",
+          "abstract_zh": "人类是社会性动物，在日常交往中不断追求复杂社交目标，而 AI 的社交智能仍难以系统衡量。作者提出开放式社交交互模拟与评测环境 SOTOPIA：智能体在丰富人设、关系与隐藏目标下扮演角色，通过协调、合作、交换与竞争达成复杂社交目标，并配套多维度评测框架 SOTOPIA-Eval（涵盖目标达成、关系维护、守秘、财务/常识合规等）。通过对比大模型与人类在任务空间中的表现，团队筛出对所有模型都具挑战性的 SOTOPIA-hard 子集，发现即便 GPT-4 在该子集上的目标完成率仍明显落后于人类，且在社交常识推理与策略沟通上存在短板。",
+          "method": "构建“角色背景 + 关系图 + 私有隐藏目标 + 开放多轮博弈”的开源角色互动沙盒 SOTOPIA，并用 7 维结构化评分体系 SOTOPIA-Eval（Believability、Relationship、Knowledge、Secret、Social Rules、Financial/Material、Goal）全面评估社交智能。",
+          "results": "ICLR 2024 Spotlight 标杆工作（OpenAlex 引用 572 次、GitHub sotopia-lab/sotopia 获 349 星，截至 2026-12-04）：在 SOTOPIA-hard 上系统暴露顶尖模型在隐藏信息博弈与社交常识上显著弱于人类，非常适合直接改造为 DSW 矩阵「自主演进格」的社交质量评测指标。",
+          "limitation": "交互完全局限在纯自然语言对话回合，没有真实软件界面、账本或跨设备异步事件状态改变，需要与 DSW 的程序化数据库验真互补。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 572,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W4387800437",
+                "observed_on": "2026-12-04"
+              },
+              {
+                "kind": "stars",
+                "count": 349,
+                "source": "GitHub",
+                "url": "https://github.com/sotopia-lab/sotopia",
+                "observed_on": "2026-12-04"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2508.08726",
+          "title": "Simulating Generative Social Agents via Theory-Informed Workflow Design",
+          "authors_or_org": "Yuwei Yan, Jinghua Piao, Xiaochong Lan, Chenyang Shao, Pan Hui, Yong Li (Tsinghua FIB Lab)",
+          "published_on": "2025-08-12",
+          "url": "https://arxiv.org/abs/2508.08726",
+          "lane": "supplement",
+          "reading_tier": "deep",
+          "secondary_topics": [
+            "Continual Learning",
+            "World Model"
+          ],
+          "tags": [
+            "state-modeling",
+            "no-code-yet"
+          ],
+          "intro": "专题补读（防 NPC 长程行为漂移）：平时写虚拟居民的 Prompt 都是拍脑袋凑一套规则，换个场景行为就飘得没边。清华这篇按社会认知理论把居民大脑拆成“动机、行动规划、持续学习”三个标准模块，实测比传统生成式智能体贴近真实人类行为分布的偏差最多降低 75%，删掉任意一个模块误差都会翻 1.5 到 3.2 倍。",
+          "abstract_zh": "尽管大语言模型具备出色的推理与角色扮演能力，现有社会仿真智能体大多为特定场景临时拼凑，缺乏统一设计框架，导致跨场景泛化差、长程行为不稳定。作者基于社会认知理论提出理论驱动的系统化工作流框架，引入“动机（Motivation）、行动规划（Action Planning）与学习（Learning）”三大核心模块，使智能体能够推理自身目标、规划连贯行动并随时间动态调整行为。大量实验表明，该理论驱动智能体在复杂条件下复现真实人类行为模式的能力显著领先经典生成式基线，跨多项保真度指标将与真实行为数据的偏差最高降低 75%；消融实验显示移除三大模块中的任一个都会使误差放大 1.5 至 3.2 倍。",
+          "method": "以社会认知理论（Social Cognition Theory）为蓝图，将通用社会居民的认知循环标准化为「显式动机评估 → 行动规划 → 交互后经验学习」三模块流水线，取代碎片化、场景绑定的 ad-hoc Prompt 工程。",
+          "results": "多场景行为保真度实测（作者自报）：相比经典生成式基线，与真实人类行为数据的偏差最高降低 75%；消融证明去掉 Motivation / Planning / Learning 任一模块都会让误差飙升 1.5×–3.2×；OpenAlex 引用 7 次（截至 2026-12-04），可直接指导 DSW Tier 1 居民大脑的模块拆分。",
+          "limitation": "评测偏重社会行为分布统计拟合，截至观察日未查到公开代码仓库，接入高频异步办公软件与 GUI 动作空间时的 Token 成本和延迟还需工程裁剪。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 7,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W4416864520",
+                "observed_on": "2026-12-04"
               }
             ]
           }
