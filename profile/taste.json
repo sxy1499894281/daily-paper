@@ -1,6 +1,6 @@
 {
-  "version": "1.2",
-  "updated_on": "2026-12-04",
+  "version": "1.3",
+  "updated_on": "2026-12-07",
   "research_north_star": {
     "summary": "构建轻量、全网页/低环境税、可百毫秒复位与分叉的虚拟手机与虚拟数字社会（Digital Society World：Mobile + PC + Web + 多居民社区 + 确定性/自主演进双模时钟 + 分级居民大脑）→ 既通过自然演进与高保真角色扮演产出真实多端生活交互与反哺确定性 Bench，又作为 Executable Digital/Social World Model 的 Ground-Truth 引擎 → 双向驱动 GUI/Computer-Use Agent、Digital & Social World Model、Personal Agent、Continual Learning 与 Game/Role-Playing 演进。",
     "future_directions": [
@@ -155,6 +155,34 @@
       "why_it_matters": "复旦千万真实用户画像对齐的社会仿真世界模型，通过环境/人群/互动/行为四层对齐解决虚拟居民群体失真问题。"
     },
     {
+      "name": "LongMemEval",
+      "id": "arxiv:2410.10813",
+      "url": "https://arxiv.org/abs/2410.10813",
+      "topics": ["Personal Agent", "Continual Learning"],
+      "why_it_matters": "Personal Agent 长期交互记忆最通用的基准之一（覆盖信息提取、多会话推理、时间推理、知识更新与拒答；其 V2 进一步扩展到 Web Agent 经验记忆）。"
+    },
+    {
+      "name": "MemoryAgentBench",
+      "id": "arxiv:2507.05257",
+      "url": "https://arxiv.org/abs/2507.05257",
+      "topics": ["Personal Agent", "Continual Learning"],
+      "why_it_matters": "按认知科学系统评测智能体增量多轮记忆的四大核心能力（准确检索、测试时学习、长程理解、选择性遗忘与冲突消解），是记忆型 Personal Agent 设计与对标的重要参考。"
+    },
+    {
+      "name": "PrivacyLens",
+      "id": "arxiv:2409.00138",
+      "url": "https://arxiv.org/abs/2409.00138",
+      "topics": ["Personal Agent", "Computer Use"],
+      "why_it_matters": "基于上下文完整性（Contextual Integrity）评测个人智能体在真实动作执行中的隐私规范意识，与 DSW 多居民世界中的跨人隐私防泄密与 USE 审计高度同构。"
+    },
+    {
+      "name": "PrefEval",
+      "id": "arxiv:2502.09597",
+      "url": "https://arxiv.org/abs/2502.09597",
+      "topics": ["Personal Agent"],
+      "why_it_matters": "超长上下文（最高 100k tokens、20 主题）下的显式与隐式用户偏好遵循评测基准，是检验个人助手“记得住也用得上”的标准参照。"
+    },
+    {
       "name": "AutoInteract",
       "id": "pending:autointeract",
       "status": "awaiting_exact_reference",
@@ -199,15 +227,19 @@
     },
     {
       "id": "personal-continual-learning",
-      "name": "个人长期助手 × 持续学习（Continual Learning）",
-      "topics": ["Continual Learning", "Personal Agent", "递归自我改进", "Computer Use"],
+      "name": "个人长期助手 Bench × 持续学习（Personal Agent & Continual Learning）",
+      "topics": ["Personal Agent", "Continual Learning", "递归自我改进", "Computer Use"],
       "priority_boost": 3,
-      "description": "学徒式持续上手（onboarding）、跨天连续上下文、动态演化个人记忆与偏好、无灾难性遗忘的技能库积累，以及 EnvHarness 风格的环境-策略双层课程演化。",
+      "description": "重点追踪各类 Personal Agent Benchmarks（个人数字生活执行、长期记忆与冲突更新、隐式偏好、主动协助、上下文隐私与多人共享权限）以及学徒式持续上手（onboarding）、跨天连续上下文、无灾难性遗忘的技能库积累。",
       "signal_keywords": [
-        "continual learning", "lifelong learning", "online adaptation", "apprentice",
-        "onboarding", "envharness", "curriculum", "co-evolution", "co-evolving",
-        "evolving preference", "long-term memory", "proactive assistant", "personal computer",
-        "skill library", "skill evolution", "catastrophic forgetting", "multi-day continuity"
+        "personal agent benchmark", "longmemeval", "locomo", "personamem", "prefeval",
+        "memoryagentbench", "toolsandbox", "privacylens", "jarvis-bench", "personatrail",
+        "pi-bench", "apeb", "contextual integrity", "implicit preference", "memory conflict",
+        "personal workspace", "daily traces", "continual learning", "lifelong learning",
+        "online adaptation", "apprentice", "onboarding", "envharness", "curriculum",
+        "co-evolution", "co-evolving", "evolving preference", "long-term memory",
+        "proactive assistant", "personal computer", "skill library", "skill evolution",
+        "catastrophic forgetting", "multi-day continuity"
       ]
     },
     {

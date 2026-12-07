@@ -314,31 +314,46 @@
     {
       "id": "personal-agent",
       "name": "Personal Agent",
-      "priority": "tier2",
-      "target_papers": [3, 6],
-      "max_papers": 10,
-      "focus": "带个人数字生活历史（PC + Mobile + 社区/群聊）的长期助手：长期记忆、演化偏好、学徒式持续适应、跨天连续工作流、主动协助与权限/副作用边界。区分个人长期助理与简单单轮问答。",
+      "priority": "tier1",
+      "target_papers": [5, 8],
+      "max_papers": 12,
+      "focus": "Tier 1 核心主线（Benchmark 优先重点推荐）：带个人数字生活历史（PC + Mobile + 社区/群聊）的长期个人助手，**尤其优先置顶精读各类 Personal Agent Benchmarks 与评测协议**——覆盖个人数字生活执行（AppWorld / MyPCBench / ToolSandbox / JARVIS-Bench / PersonaTrail）、长期记忆与动态冲突更新（LongMemEval / LoCoMo / MemoryAgentBench）、隐式偏好推断（PersonaMem / PrefEval / APeB）、主动协助与澄清（π-Bench）、学徒式持续上手（ApprenticeBench）及上下文隐私/多人权限边界（PrivacyLens / POLAR-Bench）。",
       "anchors": [
         "MyPCBench",
+        "AppWorld",
         "ApprenticeBench",
+        "LongMemEval",
+        "LoCoMo",
+        "PersonaMem",
+        "PrefEval",
+        "MemoryAgentBench",
+        "ToolSandbox",
+        "PrivacyLens",
+        "JARVIS-Bench",
+        "PersonaTrail",
+        "pi-Bench",
         "WildAWM",
         "TheAgentCompany"
       ],
       "arxiv_queries": [
+        "(\"personal agent\" OR \"personal assistant\" OR \"personalized agent\" OR \"proactive assistant\") AND (benchmark OR evaluation OR dataset OR environment)",
+        "(\"LongMemEval\" OR \"LoCoMo\" OR \"PersonaMem\" OR \"PrefEval\" OR \"MemoryAgentBench\" OR \"PrivacyLens\" OR \"AppWorld\" OR \"MyPCBench\" OR \"ToolSandbox\") AND (agent OR memory OR benchmark)",
         "(\"personal agent\" OR \"personal assistant\" OR \"proactive assistant\" OR \"personal computer\") AND (LLM OR memory OR preference OR desktop)",
         "(\"long-term memory\" OR \"user preference\" OR \"lifelong personalization\" OR \"evolving preference\") AND agent",
-        "(\"multi-day\" OR \"personal workspace\" OR \"group assistant\" OR \"permission boundary\") AND agent"
+        "(\"multi-day\" OR \"personal workspace\" OR \"group assistant\" OR \"permission boundary\" OR \"contextual integrity\") AND agent"
       ],
       "hard_exclusions": [
         "纯推荐系统点击率（CTR）预测且无智能体交互/记忆/执行机制的传统广告论文"
       ],
       "soft_tags": [
+        "benchmark",
         "long-term-memory",
         "preference-learning",
         "proactive",
         "privacy-permission",
-        "benchmark",
-        "open-code"
+        "real-eval",
+        "open-code",
+        "open-env"
       ]
     },
     {

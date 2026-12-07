@@ -180,7 +180,7 @@
     },
     {
       "topic": "Personal Agent",
-      "priority": "tier2",
+      "priority": "tier1",
       "note": "合成示例：不含该方向真实条目。",
       "papers": []
     },
