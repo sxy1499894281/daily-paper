@@ -256,9 +256,52 @@ HTML_TEMPLATE = r"""<!doctype html>
     .topbar-right {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
       color: var(--ink-muted);
       font-size: 0.8rem;
+    }
+    .view-tabs {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-warm);
+      border: 1px solid var(--rule-strong);
+      border-radius: 5px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .view-tab-btn {
+      background: transparent;
+      border: none;
+      border-radius: 3.5px;
+      padding: 3px 10px;
+      font: inherit;
+      font-size: 0.79rem;
+      color: var(--ink-2);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .view-tab-btn:hover { color: var(--ink); }
+    .view-tab-btn.active {
+      background: var(--surface);
+      color: var(--sage);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+    .view-tab-btn .v-cnt {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0 5px;
+      border-radius: 9px;
+      background: var(--terra-soft);
+      color: var(--terra);
+      line-height: 1.45;
+    }
+    .view-tab-btn.active .v-cnt {
+      background: var(--sage-soft);
+      color: var(--sage);
     }
     .ghost-btn {
       background: none;
@@ -741,7 +784,94 @@ HTML_TEMPLATE = r"""<!doctype html>
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+    }
+    .row-head-actions {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .star-quick-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 24px;
+      padding: 0;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .star-quick-btn:hover {
+      background: var(--surface-warm);
+      border-color: var(--rule-strong);
+      color: var(--terra);
+    }
+    .star-quick-btn.starred {
+      color: var(--terra);
+      background: var(--terra-soft);
+      border-color: rgba(143, 71, 48, 0.22);
+    }
+    .fav-meta-bar {
+      margin-top: 8px;
+      padding: 7px 10px;
+      background: var(--surface-warm);
+      border-radius: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.77rem;
+      color: var(--ink-2);
+    }
+    .fav-topic-select {
+      font-family: var(--sans);
+      font-size: 0.76rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: 3px;
+      padding: 2px 6px;
+      cursor: pointer;
+    }
+    .fav-note-input {
+      flex: 1;
+      min-width: 150px;
+      font-family: var(--sans);
+      font-size: 0.77rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      padding: 3px 8px;
+      outline: none;
+    }
+    .fav-note-input:focus { border-color: var(--sage); }
+    .fav-empty-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 24px;
+      background: var(--surface);
+      border: 1px dashed var(--rule-strong);
+      border-radius: 6px;
+      color: var(--ink-2);
+    }
+    .fav-empty-box h3 {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+    .fav-empty-box p {
+      margin: 0 0 18px;
+      font-size: 0.87rem;
+      color: var(--ink-muted);
     }
     .paper-title-btn {
       flex: 1;
@@ -1002,9 +1132,12 @@ HTML_TEMPLATE = r"""<!doctype html>
 <body>
   <div class="topbar">
     <div class="topbar-inner">
-      <a class="topbar-brand" href="#">论文书架</a>
+      <a class="topbar-brand" href="#" id="brandHomeBtn">论文书架</a>
       <div class="topbar-right">
-        <span>每日研究简报</span>
+        <div class="view-tabs" role="tablist" aria-label="书架视图切换">
+          <button class="view-tab-btn active" id="tabDailyBtn" type="button" data-view="daily">每日书架</button>
+          <button class="view-tab-btn" id="tabFavBtn" type="button" data-view="favorites">★ 我的收藏 <span class="v-cnt" id="navFavCount">0</span></button>
+        </div>
         <button class="ghost-btn" id="themeBtn" type="button">深色</button>
       </div>
     </div>
@@ -1013,19 +1146,19 @@ HTML_TEMPLATE = r"""<!doctype html>
   <div class="container">
     <header class="hero">
       <div>
-        <div class="hero-eyebrow" id="heroEyebrow">八个研究方向</div>
-        <h1 class="hero-title">研究论文书架</h1>
-        <p class="hero-sub">先从书架选方向，再看近期新作、高热老作或获奖与专题补读。</p>
+        <div class="hero-eyebrow" id="heroEyebrow">十个研究方向</div>
+        <h1 class="hero-title" id="heroTitle">研究论文书架</h1>
+        <p class="hero-sub" id="heroSub">先从书架选方向，再看近期新作、高热老作或获奖与专题补读。</p>
       </div>
       <div class="seal-stamp" aria-hidden="true">
-        <div class="seal-stamp-inner">
+        <div class="seal-stamp-inner" id="sealInner">
           <span>論</span><span>文</span>
           <span>書</span><span>架</span>
         </div>
       </div>
     </header>
 
-    <div class="archive-row">
+    <div class="archive-row" id="dailyArchiveRow">
       <div class="archive-left">
         <span>归档日期</span>
         <select class="paper-select" id="dateSelect" aria-label="选择归档日期"></select>
@@ -1038,9 +1171,21 @@ HTML_TEMPLATE = r"""<!doctype html>
       </div>
     </div>
 
-    <section class="shelf-section">
+    <div class="archive-row" id="favToolbarRow" style="display:none;">
+      <div class="archive-left">
+        <span class="archive-count" id="favSummaryText">共收藏 0 篇</span>
+        <button class="paper-btn" id="backDailyBtn" type="button">← 返回每日书架</button>
+      </div>
+      <div class="archive-right">
+        <button class="paper-btn" id="downloadFavJsonBtn" type="button" title="导出收藏与笔记为 JSON 备份">导出备份 JSON</button>
+        <button class="paper-btn" id="importFavJsonBtn" type="button" title="从 JSON 备份恢复收藏">导入恢复</button>
+        <input type="file" id="importFavFileInput" accept="application/json,.json" style="display:none;" />
+      </div>
+    </div>
+
+    <section class="shelf-section" id="shelfSection">
       <div class="shelf-caption">
-        <span>主题书架</span>
+        <span id="shelfCaptionTitle">主题书架</span>
         <span id="shelfHint" style="font-size:0.75rem;">点击书脊直达栏目</span>
       </div>
       <div class="bookshelf-wrap">
@@ -1083,8 +1228,10 @@ HTML_TEMPLATE = r"""<!doctype html>
   <div class="toast" id="toast"></div>
 
   <script id="issues-data" type="application/json">__ISSUES_JSON__</script>
+  <script id="seed-bookmarks-data" type="application/json">__BOOKMARKS_JSON__</script>
   <script>
     const ISSUES = JSON.parse(document.getElementById("issues-data").textContent);
+    const SEED_BOOKMARKS = JSON.parse(document.getElementById("seed-bookmarks-data").textContent || "[]");
 
     const TOPIC_META = {
       "Computer Use": { en: "Computer Use", zh: "电脑操作" },
@@ -1100,17 +1247,86 @@ HTML_TEMPLATE = r"""<!doctype html>
       "前沿破圈": { en: "Frontier Radar", zh: "前沿破圈" },
     };
 
+    const CANONICAL_TOPICS = [
+      "Computer Use",
+      "多模态编程",
+      "GUI Agent",
+      "环境规模化",
+      "递归自我改进",
+      "游戏与社会角色",
+      "World Model",
+      "Personal Agent",
+      "Continual Learning",
+      "前沿破圈",
+    ];
+
+    function canonicalTopic(topic) {
+      if (topic === "游戏智能体") return "游戏与社会角色";
+      return topic || "其他方向";
+    }
+
+    // Build global index across all archived issues so starred papers always resolve cleanly
+    const PAPER_INDEX = {};
+    for (const iss of ISSUES) {
+      for (const sec of (iss.sections || [])) {
+        for (const p of (sec.papers || [])) {
+          if (!PAPER_INDEX[p.id]) {
+            PAPER_INDEX[p.id] = {
+              paper: p,
+              topic: sec.topic,
+              canonicalTopic: canonicalTopic(sec.topic),
+              issueDate: iss.date,
+            };
+          }
+        }
+      }
+    }
+
     const STORAGE_KEY_STARS = "daily_paper_starred_v1";
+    const STORAGE_KEY_REMOVED = "daily_paper_starred_removed_v1";
     const STORAGE_KEY_THEME = "daily_paper_theme_v1";
 
+    let activeView = (location.hash === "#favorites") ? "favorites" : "daily";
     let currentIdx = 0;
     let activeFilter = "all";
+    let activeFavTopic = "all";
     let activeBookIdx = 0;
     let sortByHeat = false;
     let showIntroPreview = true;
     let searchQuery = "";
     let starredMap = {};
+    let removedSeedMap = {};
     try { starredMap = JSON.parse(localStorage.getItem(STORAGE_KEY_STARS) || "{}"); } catch {}
+    try { removedSeedMap = JSON.parse(localStorage.getItem(STORAGE_KEY_REMOVED) || "{}"); } catch {}
+
+    // Merge optional repo-synced bookmarks without overriding user's local edits/unstars
+    if (Array.isArray(SEED_BOOKMARKS)) {
+      for (const b of SEED_BOOKMARKS) {
+        if (!b || !b.paper_id) continue;
+        if (!starredMap[b.paper_id] && !removedSeedMap[b.paper_id]) {
+          starredMap[b.paper_id] = {
+            date: b.date || "",
+            paper_id: b.paper_id,
+            title: b.title || "",
+            topic: canonicalTopic(b.topic || PAPER_INDEX[b.paper_id]?.canonicalTopic || ""),
+            custom_topic: canonicalTopic(b.custom_topic || b.topic || PAPER_INDEX[b.paper_id]?.canonicalTopic || ""),
+            starred_at: b.starred_at || b.date || "",
+            verdict: b.verdict || "liked",
+            note: b.note || "",
+          };
+        }
+      }
+    }
+
+    // Backfill topic metadata for any legacy stars stored before categorized favorites
+    for (const [pid, rec] of Object.entries(starredMap)) {
+      const idxItem = PAPER_INDEX[pid];
+      if (!rec.topic && idxItem) rec.topic = idxItem.canonicalTopic;
+      if (!rec.custom_topic) rec.custom_topic = canonicalTopic(rec.topic || idxItem?.canonicalTopic || "其他方向");
+      else rec.custom_topic = canonicalTopic(rec.custom_topic);
+      if (!rec.date && idxItem) rec.date = idxItem.issueDate;
+      if (!rec.title && idxItem) rec.title = idxItem.paper.title;
+    }
 
     const dateSelect = document.getElementById("dateSelect");
     const prevIssueBtn = document.getElementById("prevIssueBtn");
@@ -1120,6 +1336,9 @@ HTML_TEMPLATE = r"""<!doctype html>
     const searchInput = document.getElementById("searchInput");
     const themeBtn = document.getElementById("themeBtn");
     const toastEl = document.getElementById("toast");
+    const tabDailyBtn = document.getElementById("tabDailyBtn");
+    const tabFavBtn = document.getElementById("tabFavBtn");
+    const navFavCount = document.getElementById("navFavCount");
 
     const FLAME_ICON = `<svg class="flame-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.5 3.5-2.5 5.3-2.5 8.2a2.5 2.5 0 0 0 5 0c0-1.2-.5-2.2-1.2-3 2.7 1.3 4.7 4 4.7 7.1A6 6 0 0 1 6 15.3c0-3.5 2.4-6.3 6-12.3Z"/></svg>`;
 
@@ -1136,6 +1355,11 @@ HTML_TEMPLATE = r"""<!doctype html>
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
     function analyzeHeat(heat) {
@@ -1212,6 +1436,15 @@ HTML_TEMPLATE = r"""<!doctype html>
       return secTopic === "前沿破圈" || (Array.isArray(paper.tags) && paper.tags.includes("frontier-explore"));
     }
 
+    function matchesSearch(paper, extraText) {
+      if (!searchQuery) return true;
+      const hay = [
+        paper.title, paper.intro, paper.abstract_zh, paper.method, paper.results,
+        paper.authors_or_org, ...(paper.tags || []), ...(paper.directions || []), extraText || ""
+      ].join(" ").toLowerCase();
+      return hay.includes(searchQuery);
+    }
+
     function matchesFilter(paper, secTopic) {
       if (activeFilter === "fresh" && paper.lane !== "fresh") return false;
       if (activeFilter === "backlist" && paper.lane !== "popular_backlist") return false;
@@ -1219,25 +1452,295 @@ HTML_TEMPLATE = r"""<!doctype html>
       if (activeFilter === "deep" && (paper.reading_tier || "deep") !== "deep") return false;
       if (activeFilter === "explore" && !isFrontierPaper(paper, secTopic)) return false;
       if (activeFilter === "starred" && !starredMap[paper.id]) return false;
-      if (searchQuery) {
-        const hay = [
-          paper.title, paper.intro, paper.abstract_zh, paper.method, paper.results,
-          paper.authors_or_org, ...(paper.tags || []), ...(paper.directions || [])
-        ].join(" ").toLowerCase();
-        if (!hay.includes(searchQuery)) return false;
-      }
-      return true;
+      return matchesSearch(paper, starredMap[paper.id]?.note || "");
     }
 
     function saveStars() {
       try { localStorage.setItem(STORAGE_KEY_STARS, JSON.stringify(starredMap)); } catch {}
+      try { localStorage.setItem(STORAGE_KEY_REMOVED, JSON.stringify(removedSeedMap)); } catch {}
+    }
+
+    function updateStarCountsUI() {
+      const totalStars = Object.keys(starredMap).length;
+      navFavCount.textContent = String(totalStars);
+      if (activeView === "daily") {
+        const issue = ISSUES[currentIdx];
+        if (issue) {
+          let curCnt = 0;
+          for (const sec of issue.sections) {
+            for (const p of sec.papers) if (starredMap[p.id]) curCnt++;
+          }
+          const pill = document.querySelector('button[data-filter="starred"] .cnt');
+          if (pill) pill.textContent = String(curCnt);
+        }
+      }
+    }
+
+    function setView(view) {
+      activeView = view === "favorites" ? "favorites" : "daily";
+      tabDailyBtn.classList.toggle("active", activeView === "daily");
+      tabFavBtn.classList.toggle("active", activeView === "favorites");
+      if (activeView === "favorites") {
+        if (location.hash !== "#favorites") history.replaceState(null, "", "#favorites");
+      } else if (location.hash === "#favorites") {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderPaperRowHtml(p, opts) {
+      const { secTopic, issueDate, isFavView, favRec } = opts;
+      const h = analyzeHeat(p.heat);
+      const scoreText = h.score === null ? "—" : h.score.toLocaleString();
+      const flameCls = h.score === null ? "no-heat" : (h.score >= 50 ? "has-heat is-hot" : "has-heat");
+      const tier = p.reading_tier || "deep";
+      const isStarred = !!starredMap[p.id];
+      const dirLine = (p.directions && p.directions.length)
+        ? `<div class="dir-line">【方向：${esc(p.directions.join(" / "))}】</div>`
+        : "";
+      const tagsHtml = (p.tags || []).map(t => {
+        const w = (t === "offline-only" || t === "no-code-yet")
+          ? " warn"
+          : (t === "frontier-explore" ? " explore" : "");
+        return `<span class="r-tag${w}">${esc(t)}</span>`;
+      }).join("");
+      const backlistHtml = (p.backlist_evidence && p.backlist_evidence.length)
+        ? `<div class="read-block"><div class="read-block-title">高热老作入选依据</div><p>${p.backlist_evidence.map(e => `${esc(e.summary)}（<a href="${esc(e.url)}" target="_blank" rel="noopener">核验 ↗</a>）`).join("；")}</p></div>`
+        : "";
+
+      let favMetaBar = "";
+      if (isFavView && favRec) {
+        const curTopic = canonicalTopic(favRec.custom_topic || secTopic);
+        const topicOpts = [...CANONICAL_TOPICS];
+        if (!topicOpts.includes(curTopic)) topicOpts.push(curTopic);
+        favMetaBar = `
+          <div class="fav-meta-bar">
+            <span>归类</span>
+            <select class="fav-topic-select" data-fav-topic-id="${esc(p.id)}" aria-label="调整收藏方向">
+              ${topicOpts.map(t => `<option value="${esc(t)}" ${t === curTopic ? "selected" : ""}>${esc(TOPIC_META[t]?.zh || t)}</option>`).join("")}
+            </select>
+            <input class="fav-note-input" type="text" data-fav-note-id="${esc(p.id)}" value="${esc(favRec.note || "")}" placeholder="记一句灵感或备注..." />
+          </div>`;
+      }
+
+      const metaIssueTag = isFavView && issueDate
+        ? `<span class="tier-dot-txt">· 收自 ${esc(issueDate)}</span>`
+        : "";
+
+      return `
+        <article class="paper-row" id="paper-${esc(p.id)}">
+          <div class="row-meta-top">
+            <div class="meta-left">
+              <span>${esc(p.published_on || "")}</span>
+              <span class="tier-dot-txt ${tier}">· ${tier === "deep" ? "精读" : "速览"}</span>
+              ${metaIssueTag}
+            </div>
+          </div>
+          <div class="row-head">
+            <button class="paper-title-btn" type="button" data-toggle-read="${esc(p.id)}">${esc(p.title)}</button>
+            <div class="row-head-actions">
+              <button class="star-quick-btn ${isStarred ? "starred" : ""}" type="button" data-star-id="${esc(p.id)}" data-star-title="${esc(p.title)}" data-star-topic="${esc(secTopic)}" data-star-date="${esc(issueDate || "")}" title="${isStarred ? "已收藏（点击取消）" : "收藏到我的书架"}" aria-label="${isStarred ? "取消收藏" : "收藏论文"}">${isStarred ? "★" : "☆"}</button>
+              <button class="heat-flame-btn ${flameCls}" type="button" data-toggle-heat="${esc(p.id)}" title="点击查看三维细分热度">
+                ${FLAME_ICON}<span>${scoreText}</span>
+              </button>
+            </div>
+          </div>
+          <p class="row-intro-preview">${esc(p.intro || "")}</p>
+          ${favMetaBar}
+
+          <div class="heat-panel" id="heat-${esc(p.id)}">
+            ${renderHeatTableHtml(p)}
+          </div>
+
+          <div class="reading-panel" id="read-${esc(p.id)}">
+            ${dirLine}
+            <div class="intro-callout">
+              <div class="intro-callout-label">导读</div>
+              <p>${esc(p.intro || "")}</p>
+            </div>
+            ${p.abstract_zh ? `<div class="read-block"><div class="read-block-title">摘要译述</div><p>${esc(p.abstract_zh)}</p></div>` : ""}
+            ${p.method ? `<div class="read-block"><div class="read-block-title">方法论</div><p>${esc(p.method)}</p></div>` : ""}
+            ${p.results ? `<div class="read-block"><div class="read-block-title">实验结果</div><p>${esc(p.results)}</p></div>` : ""}
+            ${p.limitation ? `<div class="read-block"><div class="read-block-title">关键局限</div><p>${esc(p.limitation)}</p></div>` : ""}
+            ${backlistHtml}
+            <div class="read-footer">
+              <div class="read-tags">${tagsHtml}</div>
+              <div class="read-links">
+                <button class="star-inline ${isStarred ? "starred" : ""}" type="button" data-star-id="${esc(p.id)}" data-star-title="${esc(p.title)}" data-star-topic="${esc(secTopic)}" data-star-date="${esc(issueDate || "")}">${isStarred ? "★ 已收藏" : "☆ 收藏"}</button>
+                ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">直接读原文 ↗</a>` : ""}
+                <a href="${esc(scholarUrl(p))}" target="_blank" rel="noopener">Google Scholar ↗</a>
+                ${p.repo_url ? `<a href="${esc(p.repo_url)}" target="_blank" rel="noopener">代码仓库 ↗</a>` : ""}
+              </div>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function renderFavorites() {
+      document.getElementById("dailyArchiveRow").style.display = "none";
+      document.getElementById("favToolbarRow").style.display = "";
+      document.getElementById("leadContainer").innerHTML = "";
+
+      const entries = Object.entries(starredMap).map(([pid, rec]) => {
+        const idx = PAPER_INDEX[pid];
+        const topic = canonicalTopic(rec.custom_topic || rec.topic || idx?.canonicalTopic || "其他方向");
+        const paper = idx ? idx.paper : {
+          id: pid,
+          title: rec.title || pid,
+          published_on: rec.date || "",
+          url: rec.url || (pid.startsWith("arxiv:") ? `https://arxiv.org/abs/${pid.slice(6)}` : ""),
+          lane: "fresh",
+          reading_tier: "deep",
+          intro: rec.intro || "该条收藏来自本地备份记录，未在当前已归档期号中找到全文快照。",
+          abstract_zh: "",
+          method: "",
+          results: "",
+          limitation: "",
+          heat: { unavailable: "本地备份条目" },
+        };
+        return {
+          pid,
+          rec,
+          topic,
+          paper,
+          issueDate: idx?.issueDate || rec.date || "",
+          starredAt: rec.starred_at || rec.date || "",
+        };
+      });
+
+      // Group all starred entries by canonical topic
+      const grouped = new Map();
+      for (const t of CANONICAL_TOPICS) grouped.set(t, []);
+      for (const item of entries) {
+        if (!grouped.has(item.topic)) grouped.set(item.topic, []);
+        grouped.get(item.topic).push(item);
+      }
+      const nonEmptyGroups = [...grouped.entries()].filter(([, arr]) => arr.length > 0);
+
+      document.getElementById("heroEyebrow").textContent = "个人精选 · 跨期永久汇总";
+      document.getElementById("heroTitle").textContent = "我的收藏书架";
+      document.getElementById("heroSub").textContent = "跨全部历史期号自动汇总并按研究方向分架陈列；支持随时调整归类、记阅读备注与导出备份。";
+      document.getElementById("sealInner").innerHTML = "<span>珍</span><span>藏</span><span>書</span><span>架</span>";
+      document.getElementById("favSummaryText").textContent = `共收藏 ${entries.length} 篇 · 覆盖 ${nonEmptyGroups.length} 个方向`;
+      document.getElementById("shelfCaptionTitle").textContent = "收藏方向书架";
+      document.getElementById("shelfHint").textContent = nonEmptyGroups.length ? "点击书脊筛选或直达该方向" : "在每日书架点 ☆ 即可收藏";
+
+      if (activeFavTopic !== "all" && !nonEmptyGroups.some(([t]) => t === activeFavTopic)) {
+        activeFavTopic = "all";
+      }
+
+      const shelfSection = document.getElementById("shelfSection");
+      const booksRowEl = document.getElementById("booksRow");
+      if (nonEmptyGroups.length > 0) {
+        shelfSection.style.display = "";
+        booksRowEl.style.setProperty("--book-cols", String(Math.min(Math.max(nonEmptyGroups.length, 4), 10)));
+        booksRowEl.innerHTML = nonEmptyGroups.map(([topic, arr]) => {
+          const meta = TOPIC_META[topic] || { en: topic, zh: topic };
+          const colorIdx = CANONICAL_TOPICS.indexOf(topic);
+          const cIdx = colorIdx >= 0 ? colorIdx : 0;
+          const isAct = activeFavTopic === topic;
+          return `
+            <a class="book-cover c-${cIdx % 10} ${isAct ? "is-active" : ""}" href="#fav-topic-${cIdx}" data-fav-book-topic="${esc(topic)}">
+              <div class="book-en">${esc(meta.en)}</div>
+              <div class="book-zh">${esc(meta.zh)}</div>
+              <div class="book-foot">
+                <span>${arr.length} 篇收藏</span>
+                <span class="book-tier-dot" title="已收藏方向"></span>
+              </div>
+            </a>`;
+        }).join("");
+      } else {
+        shelfSection.style.display = "none";
+      }
+
+      // Direction filter pills
+      const pillDefs = [
+        { key: "all", label: "全部方向", cnt: entries.length },
+        ...nonEmptyGroups.map(([topic, arr]) => ({
+          key: topic,
+          label: TOPIC_META[topic]?.zh || topic,
+          cnt: arr.length,
+        })),
+      ];
+      document.getElementById("filterPills").innerHTML = pillDefs.map(p => `
+        <button class="f-pill ${activeFavTopic === p.key ? "active" : ""}" data-fav-filter="${esc(p.key)}" type="button">
+          ${esc(p.label)}<span class="cnt">${p.cnt}</span>
+        </button>`).join("");
+
+      const gridEl = document.getElementById("topicsGrid");
+      if (entries.length === 0) {
+        gridEl.innerHTML = `
+          <div class="fav-empty-box">
+            <h3>收藏书架还是空的</h3>
+            <p>在「每日书架」浏览时，点击任意论文标题右侧的 <strong>☆</strong> 即可一键收入这里，并自动按研究方向归架。</p>
+            <button class="paper-btn" id="emptyGoDailyBtn" type="button">去每日书架逛逛</button>
+          </div>`;
+        document.getElementById("footerStats").textContent = `我的收藏书架：0 篇 · 书架共归档 ${ISSUES.length} 期`;
+        return;
+      }
+
+      const displayGroups = activeFavTopic === "all"
+        ? nonEmptyGroups
+        : nonEmptyGroups.filter(([t]) => t === activeFavTopic);
+
+      let visibleTotal = 0;
+      const gridHtml = displayGroups.map(([topic, arr]) => {
+        const meta = TOPIC_META[topic] || { en: topic, zh: topic };
+        const colorIdx = CANONICAL_TOPICS.indexOf(topic);
+        let filtered = arr.filter(item => matchesSearch(item.paper, `${item.rec.note || ""} ${topic}`));
+        if (sortByHeat) {
+          filtered = [...filtered].sort((a, b) => (analyzeHeat(b.paper.heat).score ?? -1) - (analyzeHeat(a.paper.heat).score ?? -1));
+        } else {
+          filtered = [...filtered].sort((a, b) => String(b.starredAt || b.issueDate).localeCompare(String(a.starredAt || a.issueDate)));
+        }
+        visibleTotal += filtered.length;
+
+        return `
+          <section class="topic-col" id="fav-topic-${colorIdx >= 0 ? colorIdx : 0}">
+            <div class="topic-eyebrow">${esc(meta.en)}</div>
+            <div class="topic-title-row">
+              <h2 class="topic-h2">${esc(meta.zh)}</h2>
+              <span class="topic-cnt">${filtered.length} 篇</span>
+            </div>
+            ${filtered.length
+              ? filtered.map(item => renderPaperRowHtml(item.paper, {
+                  secTopic: topic,
+                  issueDate: item.issueDate,
+                  isFavView: true,
+                  favRec: item.rec,
+                })).join("")
+              : `<div class="empty-msg">当前搜索条件下该方向暂无收藏。</div>`}
+          </section>`;
+      }).join("");
+
+      gridEl.innerHTML = gridHtml || `<div class="empty-msg">未找到匹配的收藏论文。</div>`;
+      document.getElementById("footerStats").textContent =
+        `收藏书架当前显示 ${visibleTotal} / ${entries.length} 篇（覆盖 ${nonEmptyGroups.length} 个方向）· 数据保存在当前浏览器，支持上方导出备份`;
     }
 
     function render() {
+      document.body.classList.toggle("compact-mode", !showIntroPreview);
+      updateStarCountsUI();
+      tabDailyBtn.classList.toggle("active", activeView === "daily");
+      tabFavBtn.classList.toggle("active", activeView === "favorites");
+
+      if (activeView === "favorites") {
+        renderFavorites();
+        return;
+      }
+
+      document.getElementById("dailyArchiveRow").style.display = "";
+      document.getElementById("favToolbarRow").style.display = "none";
+      document.getElementById("shelfSection").style.display = "";
+      document.getElementById("heroTitle").textContent = "研究论文书架";
+      document.getElementById("heroSub").textContent = "先从书架选方向，再看近期新作、高热老作或获奖与专题补读；点标题右侧 ☆ 随时收入「我的收藏」。";
+      document.getElementById("sealInner").innerHTML = "<span>論</span><span>文</span><span>書</span><span>架</span>";
+      document.getElementById("shelfCaptionTitle").textContent = "主题书架";
+      document.getElementById("shelfHint").textContent = "点击书脊直达栏目";
+
       const issue = ISSUES[currentIdx];
       if (!issue) return;
-
-      document.body.classList.toggle("compact-mode", !showIntroPreview);
 
       const allPapers = [];
       for (const sec of issue.sections) {
@@ -1249,7 +1752,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       prevIssueBtn.disabled = currentIdx >= ISSUES.length - 1;
       nextIssueBtn.disabled = currentIdx <= 0;
 
-      // Render pastel book covers on wooden shelf (adapts cleanly to 8 or 9+ topics)
+      // Render pastel book covers on wooden shelf
       const booksRowEl = document.getElementById("booksRow");
       booksRowEl.style.setProperty("--book-cols", String(issue.sections.length));
       booksRowEl.innerHTML = issue.sections.map((sec, idx) => {
@@ -1297,7 +1800,7 @@ HTML_TEMPLATE = r"""<!doctype html>
         ...(awdCnt > 0 ? [{ key: "award_supp", label: "获奖与专题补读", cnt: awdCnt }] : []),
         { key: "deep", label: "深度精读", cnt: deepCnt },
         ...(exploreCnt > 0 ? [{ key: "explore", label: "破圈前沿", cnt: exploreCnt }] : []),
-        { key: "starred", label: "★ 收藏", cnt: starCnt },
+        { key: "starred", label: "★ 本期已收藏", cnt: starCnt },
       ];
       document.getElementById("filterPills").innerHTML = pillDefs.map(p => `
         <button class="f-pill ${activeFilter === p.key ? "active" : ""}" data-filter="${p.key}" type="button">
@@ -1330,80 +1833,12 @@ HTML_TEMPLATE = r"""<!doctype html>
               <span>${g.label}</span>
               <span class="l-cnt">${g.items.length} 篇</span>
             </div>
-            ${g.items.map(p => {
-              const h = analyzeHeat(p.heat);
-              const scoreText = h.score === null ? "—" : h.score.toLocaleString();
-              const flameCls = h.score === null ? "no-heat" : (h.score >= 50 ? "has-heat is-hot" : "has-heat");
-              const tier = p.reading_tier || "deep";
-              const isStarred = !!starredMap[p.id];
-              const dirLine = (p.directions && p.directions.length)
-                ? `<div class="dir-line">【方向：${esc(p.directions.join(" / "))}】</div>`
-                : "";
-              const tagsHtml = (p.tags || []).map(t => {
-                const w = (t === "offline-only" || t === "no-code-yet")
-                  ? " warn"
-                  : (t === "frontier-explore" ? " explore" : "");
-                return `<span class="r-tag${w}">${esc(t)}</span>`;
-              }).join("");
-              const backlistHtml = (p.backlist_evidence && p.backlist_evidence.length)
-                ? `<div class="read-block"><div class="read-block-title">高热老作入选依据</div><p>${p.backlist_evidence.map(e => `${esc(e.summary)}（<a href="${esc(e.url)}" target="_blank" rel="noopener">核验 ↗</a>）`).join("；")}</p></div>`
-                : "";
-
-              return `
-                <article class="paper-row" id="paper-${esc(p.id)}">
-                  <div class="row-meta-top">
-                    <div class="meta-left">
-                      <span>${esc(p.published_on)}</span>
-                      <span class="tier-dot-txt ${tier}">· ${tier === "deep" ? "精读" : "速览"}</span>
-                    </div>
-                  </div>
-                  <div class="row-head">
-                    <button class="paper-title-btn" type="button" data-toggle-read="${esc(p.id)}">${esc(p.title)}</button>
-                    <button class="heat-flame-btn ${flameCls}" type="button" data-toggle-heat="${esc(p.id)}" title="点击查看三维细分热度">
-                      ${FLAME_ICON}<span>${scoreText}</span>
-                    </button>
-                  </div>
-                  <p class="row-intro-preview">${esc(p.intro)}</p>
-
-                  <div class="heat-panel" id="heat-${esc(p.id)}">
-                    ${renderHeatTableHtml(p)}
-                  </div>
-
-                  <div class="reading-panel" id="read-${esc(p.id)}">
-                    ${dirLine}
-                    <div class="intro-callout">
-                      <div class="intro-callout-label">导读</div>
-                      <p>${esc(p.intro)}</p>
-                    </div>
-                    <div class="read-block">
-                      <div class="read-block-title">摘要译述</div>
-                      <p>${esc(p.abstract_zh)}</p>
-                    </div>
-                    <div class="read-block">
-                      <div class="read-block-title">方法论</div>
-                      <p>${esc(p.method)}</p>
-                    </div>
-                    <div class="read-block">
-                      <div class="read-block-title">实验结果</div>
-                      <p>${esc(p.results)}</p>
-                    </div>
-                    <div class="read-block">
-                      <div class="read-block-title">关键局限</div>
-                      <p>${esc(p.limitation)}</p>
-                    </div>
-                    ${backlistHtml}
-                    <div class="read-footer">
-                      <div class="read-tags">${tagsHtml}</div>
-                      <div class="read-links">
-                        <button class="star-inline ${isStarred ? "starred" : ""}" type="button" data-star-id="${esc(p.id)}" data-star-title="${esc(p.title)}">${isStarred ? "★ 已收藏" : "☆ 收藏"}</button>
-                        <a href="${esc(p.url)}" target="_blank" rel="noopener">直接读原文 ↗</a>
-                        <a href="${esc(scholarUrl(p))}" target="_blank" rel="noopener">Google Scholar ↗</a>
-                        ${p.repo_url ? `<a href="${esc(p.repo_url)}" target="_blank" rel="noopener">代码仓库 ↗</a>` : ""}
-                      </div>
-                    </div>
-                  </div>
-                </article>`;
-            }).join("")}
+            ${g.items.map(p => renderPaperRowHtml(p, {
+              secTopic: sec.topic,
+              issueDate: issue.date,
+              isFavView: false,
+              favRec: null,
+            })).join("")}
           </div>`).join("") : `<div class="empty-msg">当前筛选条件下本栏暂无条目。</div>`;
 
         return `
@@ -1420,7 +1855,7 @@ HTML_TEMPLATE = r"""<!doctype html>
 
       document.getElementById("topicsGrid").innerHTML = gridHtml;
       document.getElementById("footerStats").textContent =
-        `当前显示 ${visibleTotal} / ${allPapers.length} 篇 · 书架共归档 ${ISSUES.length} 期`;
+        `当前显示 ${visibleTotal} / ${allPapers.length} 篇 · 已收藏 ${Object.keys(starredMap).length} 篇 · 书架共归档 ${ISSUES.length} 期`;
     }
 
     // Populate archive dropdown
@@ -1430,6 +1865,15 @@ HTML_TEMPLATE = r"""<!doctype html>
       opt.textContent = i === 0 ? `${iss.date}（最新）` : iss.date;
       dateSelect.appendChild(opt);
     });
+
+    // Top view switchers
+    document.getElementById("brandHomeBtn").addEventListener("click", (e) => {
+      e.preventDefault();
+      setView("daily");
+    });
+    tabDailyBtn.addEventListener("click", () => setView("daily"));
+    tabFavBtn.addEventListener("click", () => setView("favorites"));
+    document.getElementById("backDailyBtn").addEventListener("click", () => setView("daily"));
 
     document.getElementById("jumpDateBtn").addEventListener("click", () => {
       currentIdx = Number(dateSelect.value);
@@ -1454,8 +1898,16 @@ HTML_TEMPLATE = r"""<!doctype html>
       }
     });
 
-    // Book click active highlight
+    // Book click handler (supports both daily view jump and favorites view topic filter)
     document.getElementById("booksRow").addEventListener("click", (e) => {
+      const favA = e.target.closest("a[data-fav-book-topic]");
+      if (favA) {
+        e.preventDefault();
+        const t = favA.dataset.favBookTopic;
+        activeFavTopic = (activeFavTopic === t) ? "all" : t;
+        render();
+        return;
+      }
       const a = e.target.closest("a[data-book-idx]");
       if (!a) return;
       activeBookIdx = Number(a.dataset.bookIdx);
@@ -1477,8 +1929,14 @@ HTML_TEMPLATE = r"""<!doctype html>
       if (hBtn) hBtn.classList.add("open");
     });
 
-    // Filter pills
+    // Filter pills (daily view & favorites view)
     document.getElementById("filterPills").addEventListener("click", (e) => {
+      const favBtn = e.target.closest("button[data-fav-filter]");
+      if (favBtn) {
+        activeFavTopic = favBtn.dataset.favFilter;
+        render();
+        return;
+      }
       const btn = e.target.closest("button[data-filter]");
       if (!btn) return;
       activeFilter = btn.dataset.filter;
@@ -1503,8 +1961,14 @@ HTML_TEMPLATE = r"""<!doctype html>
       render();
     });
 
-    // Delegated clicks inside grid: flame heat toggle, paper title toggle, star toggle
-    document.getElementById("topicsGrid").addEventListener("click", (e) => {
+    // Delegated clicks inside grid: empty state jump, flame heat toggle, paper title toggle, star toggle
+    const topicsGridEl = document.getElementById("topicsGrid");
+    topicsGridEl.addEventListener("click", (e) => {
+      if (e.target.closest("#emptyGoDailyBtn")) {
+        setView("daily");
+        return;
+      }
+
       const heatBtn = e.target.closest("button[data-toggle-heat]");
       if (heatBtn) {
         const pid = heatBtn.dataset.toggleHeat;
@@ -1537,26 +2001,134 @@ HTML_TEMPLATE = r"""<!doctype html>
       const starBtn = e.target.closest("button[data-star-id]");
       if (starBtn) {
         const pid = starBtn.dataset.starId;
-        const title = starBtn.dataset.starTitle;
-        const issueDate = ISSUES[currentIdx]?.date || "";
-        if (starredMap[pid]) {
+        const title = starBtn.dataset.starTitle || PAPER_INDEX[pid]?.paper?.title || pid;
+        const rawTopic = starBtn.dataset.starTopic || PAPER_INDEX[pid]?.canonicalTopic || "其他方向";
+        const cTopic = canonicalTopic(rawTopic);
+        const issueDate = starBtn.dataset.starDate || PAPER_INDEX[pid]?.issueDate || ISSUES[currentIdx]?.date || "";
+        const nowStarred = !starredMap[pid];
+
+        if (!nowStarred) {
           delete starredMap[pid];
-          starBtn.classList.remove("starred");
-          starBtn.textContent = "☆ 收藏";
-          showToast("已取消收藏");
+          removedSeedMap[pid] = true;
+          showToast("已移出我的收藏书架");
         } else {
-          starredMap[pid] = { date: issueDate, paper_id: pid, title, verdict: "liked", note: "" };
-          starBtn.classList.add("starred");
-          starBtn.textContent = "★ 已收藏";
-          showToast("已收藏 · 可从页脚导出反馈");
+          delete removedSeedMap[pid];
+          const pObj = PAPER_INDEX[pid]?.paper;
+          starredMap[pid] = {
+            date: issueDate,
+            paper_id: pid,
+            title,
+            topic: cTopic,
+            custom_topic: cTopic,
+            url: pObj?.url || "",
+            intro: pObj?.intro || "",
+            starred_at: todayISO(),
+            verdict: "liked",
+            note: "",
+          };
+          const zhTopic = TOPIC_META[cTopic]?.zh || cTopic;
+          showToast(`已收藏至「${zhTopic}」· 点右上角「★ 我的收藏」随时查看`);
         }
         saveStars();
-        // refresh filter count gently
-        if (activeFilter === "starred") render();
-        else {
-          const pill = document.querySelector('button[data-filter="starred"] .cnt');
-          if (pill) pill.textContent = Object.keys(starredMap).length;
+
+        if (activeView === "favorites" || activeFilter === "starred") {
+          render();
+        } else {
+          // Sync both quick star button & expanded inline star button without collapsing open reading panel
+          document.querySelectorAll(`button[data-star-id="${CSS.escape(pid)}"]`).forEach(btn => {
+            btn.classList.toggle("starred", nowStarred);
+            if (btn.classList.contains("star-quick-btn")) {
+              btn.textContent = nowStarred ? "★" : "☆";
+              btn.title = nowStarred ? "已收藏（点击取消）" : "收藏到我的书架";
+            } else {
+              btn.textContent = nowStarred ? "★ 已收藏" : "☆ 收藏";
+            }
+          });
+          updateStarCountsUI();
         }
+      }
+    });
+
+    // Change custom topic folder or edit note inside Favorites view
+    topicsGridEl.addEventListener("change", (e) => {
+      const sel = e.target.closest("select[data-fav-topic-id]");
+      if (sel) {
+        const pid = sel.dataset.favTopicId;
+        if (starredMap[pid]) {
+          starredMap[pid].custom_topic = sel.value;
+          saveStars();
+          showToast(`已归类至「${TOPIC_META[sel.value]?.zh || sel.value}」`);
+          render();
+        }
+      }
+    });
+    topicsGridEl.addEventListener("input", (e) => {
+      const inp = e.target.closest("input[data-fav-note-id]");
+      if (inp) {
+        const pid = inp.dataset.favNoteId;
+        if (starredMap[pid]) {
+          starredMap[pid].note = inp.value;
+          saveStars();
+        }
+      }
+    });
+
+    // Backup & Restore JSON for Favorites
+    document.getElementById("downloadFavJsonBtn").addEventListener("click", () => {
+      const vals = Object.values(starredMap);
+      if (!vals.length) {
+        showToast("当前没有可导出的收藏");
+        return;
+      }
+      const blob = new Blob([JSON.stringify(vals, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `daily-paper-bookmarks-${todayISO()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast(`已导出 ${vals.length} 篇收藏备份`);
+    });
+
+    const importFileInput = document.getElementById("importFavFileInput");
+    document.getElementById("importFavJsonBtn").addEventListener("click", () => importFileInput.click());
+    importFileInput.addEventListener("change", async () => {
+      const file = importFileInput.files && importFileInput.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        const list = Array.isArray(parsed) ? parsed : Object.values(parsed || {});
+        let imported = 0;
+        for (const item of list) {
+          if (!item || !item.paper_id) continue;
+          const pid = item.paper_id;
+          const idx = PAPER_INDEX[pid];
+          const cTopic = canonicalTopic(item.custom_topic || item.topic || idx?.canonicalTopic || "其他方向");
+          starredMap[pid] = {
+            date: item.date || idx?.issueDate || "",
+            paper_id: pid,
+            title: item.title || idx?.paper?.title || pid,
+            topic: cTopic,
+            custom_topic: cTopic,
+            url: item.url || idx?.paper?.url || "",
+            intro: item.intro || idx?.paper?.intro || "",
+            starred_at: item.starred_at || item.date || todayISO(),
+            verdict: item.verdict || "liked",
+            note: item.note || "",
+          };
+          delete removedSeedMap[pid];
+          imported++;
+        }
+        saveStars();
+        render();
+        showToast(`已恢复 ${imported} 篇收藏`);
+      } catch {
+        showToast("导入失败：请确认是合法的 JSON 备份文件");
+      } finally {
+        importFileInput.value = "";
       }
     });
 
@@ -1566,7 +2138,14 @@ HTML_TEMPLATE = r"""<!doctype html>
         showToast("还没有收藏的论文");
         return;
       }
-      const jsonl = vals.map(v => JSON.stringify(v)).join("\n");
+      const jsonl = vals.map(v => JSON.stringify({
+        date: v.date || todayISO(),
+        paper_id: v.paper_id,
+        title: v.title,
+        topic: v.custom_topic || v.topic || "",
+        verdict: v.verdict || "liked",
+        note: v.note || "",
+      })).join("\n");
       try {
         await navigator.clipboard.writeText(jsonl);
         showToast(`已复制 ${vals.length} 条记录，可直接粘贴到 profile/feedback.jsonl`);
@@ -1628,9 +2207,20 @@ def main() -> int:
         return 1
 
     issues.sort(key=lambda x: str(x.get("date", "")), reverse=True)
+    # Optional repo-synced seed bookmarks (profile/bookmarks.json)
+    bookmarks_path = REPO_ROOT / "profile" / "bookmarks.json"
+    seed_bookmarks: list[dict[str, Any]] = []
+    if bookmarks_path.exists():
+        try:
+            loaded_bm = json.loads(bookmarks_path.read_text(encoding="utf-8"))
+            if isinstance(loaded_bm, list):
+                seed_bookmarks = loaded_bm
+        except Exception:
+            seed_bookmarks = []
     # Escape closing script tags safely for inline JSON embedding
     embedded_json = json.dumps(issues, ensure_ascii=False).replace("</", "<\\/")
-    html = HTML_TEMPLATE.replace("__ISSUES_JSON__", embedded_json)
+    embedded_bm = json.dumps(seed_bookmarks, ensure_ascii=False).replace("</", "<\\/")
+    html = HTML_TEMPLATE.replace("__ISSUES_JSON__", embedded_json).replace("__BOOKMARKS_JSON__", embedded_bm)
 
     out = args.output or (REPO_ROOT / "dist" / "index.html")
     out.parent.mkdir(parents=True, exist_ok=True)
