@@ -367,7 +367,7 @@ def match_topics_for_text(text: str, topics: list[dict[str, Any]], watchlist: di
 
     keyword_hints: dict[str, list[str]] = {
         "computer-use": ["computer use", "computer-use", "desktop agent", "os agent", "osworld", "appworld", "cross-app"],
-        "multimodal-coding": ["image to code", "video to code", "code to video", "code to image", "3d code", "manim", "svg", "blender", "cad", "tikz", "screenshot to code", "ui to code", "chart to code"],
+        "multimodal-coding": ["image to code", "video to code", "code to video", "code2video", "code to image", "3d code", "manim", "svg", "blender", "cad", "tikz", "screenshot to code", "ui to code", "chart to code", "animation2code", "vibevideobench", "reelcodebench", "vedit-bench", "artifactsbench", "codingvbench", "design2code", "chartmimic"],
         "gui-agent": ["gui agent", "gui grounding", "mobile agent", "web agent", "ui grounding", "screen grounding", "androidworld", "browsergym", "webarena", "visualwebarena"],
         "env-scaling": ["environment synthesis", "synthetic environment", "mock app", "verifier generation", "verifiable environment", "gym", "sandbox", "rollout", "resettable", "task generation"],
         "rsi": ["self-improving", "self-improvement", "recursive self-improvement", "self-evolving", "skill evolution", "automated agent design", "darwin godel", "self-play"],
@@ -413,6 +413,12 @@ def score_taste_alignment(
         sname = str(seed.get("name") or "").lower()
         if sname and len(sname) >= 4 and sname in lowered:
             score += 3 if seed.get("core_pillar") else 2
+
+    # Extra Benchmark Spotlight boost for papers introducing/evaluating frontier benchmarks (especially Claude + GPT)
+    is_bench_paper = ("benchmark" in lowered or "bench:" in lowered or "-bench" in lowered or "leaderboard" in lowered)
+    has_frontier_labs = ("claude" in lowered and "gpt" in lowered) or ("anthropic" in lowered and "openai" in lowered)
+    if is_bench_paper:
+        score += 3 if has_frontier_labs else 1
 
     return hit_spots, score
 

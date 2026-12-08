@@ -18,7 +18,7 @@
 | 顺序 | 主题 | 分级 | 检索重点 |
 | --- | --- | --- | --- |
 | 1 | Computer Use | Tier 1 核心主线 | 可执行的桌面、网页、移动或跨应用/跨设备任务；工具使用、持久化状态、长程规划、失误恢复和实际任务成功率。 |
-| 2 | 多模态编程 | Tier 2 雷达追踪 | Code→Video、Code→Image、Image→Code、Video→Code、3D Code，每项都查，特别关注像 Coda-DaVinci 那样用可执行代码约束动态视频或交互世界的方向。 |
+| 2 | 多模态编程 | Tier 2 雷达追踪（重点推荐 Code→Video 等 Bench） | Code→Video、Code→Image、Image→Code、Video→Code、3D Code，每项都查，特别关注像 Coda-DaVinci 那样用可执行代码约束动态视频或交互世界，以及拿 Claude/GPT 旗舰做横评的 Code→Video / 多模态编程 Benchmark（如 Code2Video-Compass、VibeVideoBench、Animation2Code、ReelCodeBench、VEDIT-Bench、ArtifactsBench）。 |
 | 3 | GUI Agent | Tier 1 核心主线 | UI 感知、grounding、状态验证、动作决策与自动交互探索；重点关注真实交互、在线 RL、reward/verifier、rollout 和 Sim-to-Real 迁移。 |
 | 4 | 环境规模化 | Tier 1 核心主线 | 虚拟手机/PC/Web 环境合成、多用户社区与 NPC 数据生成、模拟器或 mock apps、任务与验证器生成、负向探针、百毫秒可复位/分叉与在线训练吞吐。 |
 | 5 | 递归自我改进 | Tier 2 雷达追踪 | 迭代改善策略、技能、工具、代码或 Agent 系统；检验持出集迁移与多轮退化，区分更新上下文、技能、代码和模型权重；不是金融 RSI。 |
@@ -35,7 +35,7 @@
 ## 选稿四轨道与证据要求
 
 - **近期新作（`fresh`）**：优先最近 7 天，必要时放宽到 14 天（含边界日）。重大修订可按经核验的新版本日期计算，在 `revision_note` 中说明版本及变化。采用高召回原则：Tier 1 栏目建议 3–6 篇（繁忙日最多 12 篇），Tier 2 栏目建议 2–5 篇（最多 10 篇）；确实没有新稿时如实写 `note`，不编造不硬凑。
-- **高热老作（`popular_backlist`）**：与新作并行查，不等新作不够才补。每期跨主题优先选 1–3 篇超过 14 天、尚未收录且仍值得读的工作，附可点击的 `backlist_evidence`（引用、官方仓库关注、实质讨论或独立复现）；没有合格候选时说明原因。
+- **高热老作（`popular_backlist`）**：与新作并行查，不等新作不够才补。每期跨主题优先选 1–3 篇超过 14 天、尚未收录且仍值得读的工作（**优先补齐 Anthropic/Claude、OpenAI/GPT、Google/Gemini 等大厂系统卡常测或业内公认的标杆 Benchmark**，以及 Code→Video / 多模态编程 / Personal Agent / World Model 的经典 Benchmark），附可点击的 `backlist_evidence`（引用、官方仓库关注、实质讨论或独立复现）；没有合格候选时说明原因。
 - **获奖与专题补读（`award` / `supplement`）**：独立于老作名额。获奖以会议或论文集官方记录为准，写清会名、年份、奖项全名，区分主会、Workshop 与荣誉提名；Oral、Spotlight、Highlights、入围或录用不等于获奖。专题补读说明现在为什么值得看。
 - **排重与跨栏**：用 DOI、arXiv ID（去版本后缀）、规范化标题匹配会前版/正式版和 `issues/` 历期档案；跨栏只在一个最匹配的主栏详解一次，其余关联主题记入 `secondary_topics` 或在栏目 `note` 中交叉引用。
 - **一手核验**：查 arXiv、OpenReview、学会论文集和作者技术报告，确认标题、作者/机构、发表日期、版本及正文。可用社区讨论发现线索，但方法与实验结果必须回查原文；资料查不到就明确写明，绝不凭摘要猜表格。

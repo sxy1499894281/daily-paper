@@ -1436,6 +1436,13 @@ HTML_TEMPLATE = r"""<!doctype html>
       return secTopic === "前沿破圈" || (Array.isArray(paper.tags) && paper.tags.includes("frontier-explore"));
     }
 
+    function isBenchmarkPaper(paper) {
+      const tags = Array.isArray(paper.tags) ? paper.tags : [];
+      if (tags.includes("benchmark") || tags.includes("frontier-bench")) return true;
+      const t = String(paper.title || "").toLowerCase();
+      return /\bbench\b|bench\b|benchmark|eval\b/.test(t);
+    }
+
     function matchesSearch(paper, extraText) {
       if (!searchQuery) return true;
       const hay = [
@@ -1450,6 +1457,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       if (activeFilter === "backlist" && paper.lane !== "popular_backlist") return false;
       if (activeFilter === "award_supp" && paper.lane !== "award" && paper.lane !== "supplement") return false;
       if (activeFilter === "deep" && (paper.reading_tier || "deep") !== "deep") return false;
+      if (activeFilter === "benchmark" && !isBenchmarkPaper(paper)) return false;
       if (activeFilter === "explore" && !isFrontierPaper(paper, secTopic)) return false;
       if (activeFilter === "starred" && !starredMap[paper.id]) return false;
       return matchesSearch(paper, starredMap[paper.id]?.note || "");
@@ -1502,7 +1510,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       const tagsHtml = (p.tags || []).map(t => {
         const w = (t === "offline-only" || t === "no-code-yet")
           ? " warn"
-          : (t === "frontier-explore" ? " explore" : "");
+          : ((t === "frontier-explore" || t === "frontier-bench" || t === "benchmark") ? " explore" : "");
         return `<span class="r-tag${w}">${esc(t)}</span>`;
       }).join("");
       const backlistHtml = (p.backlist_evidence && p.backlist_evidence.length)
@@ -1790,6 +1798,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       const backCnt = allPapers.filter(x => x.paper.lane === "popular_backlist").length;
       const awdCnt = allPapers.filter(x => x.paper.lane === "award" || x.paper.lane === "supplement").length;
       const deepCnt = allPapers.filter(x => (x.paper.reading_tier || "deep") === "deep").length;
+      const benchCnt = allPapers.filter(x => isBenchmarkPaper(x.paper)).length;
       const exploreCnt = allPapers.filter(x => isFrontierPaper(x.paper, x.sec.topic)).length;
       const starCnt = allPapers.filter(x => starredMap[x.paper.id]).length;
 
@@ -1799,6 +1808,7 @@ HTML_TEMPLATE = r"""<!doctype html>
         { key: "backlist", label: "高热老作", cnt: backCnt },
         ...(awdCnt > 0 ? [{ key: "award_supp", label: "获奖与专题补读", cnt: awdCnt }] : []),
         { key: "deep", label: "深度精读", cnt: deepCnt },
+        ...(benchCnt > 0 ? [{ key: "benchmark", label: "Benchmark", cnt: benchCnt }] : []),
         ...(exploreCnt > 0 ? [{ key: "explore", label: "破圈前沿", cnt: exploreCnt }] : []),
         { key: "starred", label: "★ 本期已收藏", cnt: starCnt },
       ];

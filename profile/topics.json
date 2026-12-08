@@ -58,7 +58,7 @@
       "id": "multimodal-coding",
       "name": "多模态编程",
       "priority": "tier2",
-      "target_papers": [2, 5],
+      "target_papers": [3, 6],
       "max_papers": 10,
       "require_directions": true,
       "subdirections": [
@@ -69,17 +69,26 @@
         "3D Code",
         "Other"
       ],
-      "focus": "Code→Video、Code→Image、Image→Code、Video→Code、3D Code 五个子方向每天都查，特别关注像 Coda-DaVinci 那样用可执行 3D/前端代码驱动动态视频、交互网页或虚拟世界资产的方向。",
+      "focus": "Code→Video、Code→Image、Image→Code、Video→Code、3D Code 五个子方向每天都查，特别关注两类：① 像 Coda-DaVinci 那样用可执行 3D/前端代码驱动动态视频、交互网页或虚拟世界资产；② **本领域权威及新发布 Benchmark（尤其是 Code→Video / 动画编程 / 前端交互里拿 Claude 和 GPT 旗舰做横评的 Bench，如 Code2Video-Compass、VibeVideoBench、Animation2Code、ReelCodeBench、VEDIT-Bench、ArtifactsBench、Design2Code、BlenderGym）**。",
       "anchors": [
         "Coda-DaVinci",
         "WebAnything",
+        "Code2Video-Compass",
+        "VibeVideoBench",
+        "Animation2Code",
+        "ReelCodeBench",
+        "VEDIT-Bench",
+        "CodingVBench",
+        "ArtifactsBench",
         "Design2Code",
         "ChartMimic",
-        "BlenderGym"
+        "BlenderGym",
+        "EvoSkill3D-Bench"
       ],
       "arxiv_queries": [
         "(\"image to code\" OR \"screenshot to code\" OR \"UI to code\" OR \"chart to code\" OR \"interactive website\") AND code",
         "(\"code to video\" OR \"code2video\" OR \"programmatic video\" OR \"Manim\" OR \"scene program\" OR \"3D proxy\") AND video",
+        "(\"code2video\" OR \"code to video\" OR \"animation2code\" OR \"programmatic video\" OR \"visual coding\" OR \"artifactsbench\") AND (benchmark OR evaluation OR Claude OR GPT)",
         "(\"SVG generation\" OR \"TikZ\" OR \"HTML generation\" OR \"code to image\") AND (code OR program)",
         "(\"3D code\" OR \"CAD code\" OR \"Blender\" OR \"procedural 3D\" OR \"4D scene\") AND (LLM OR VLM OR agent)"
       ],
@@ -408,7 +417,8 @@
       "arxiv_queries": [
         "(\"test-time scaling\" OR \"test-time compute\" OR \"reasoning model\" OR \"latent reasoning\") AND (LLM OR RL)",
         "(\"diffusion language model\" OR \"masked diffusion\" OR \"linear attention\" OR \"state space model\") AND (scaling OR LLM)",
-        "(\"AI scientist\" OR \"autonomous research\" OR \"scientific discovery\" OR \"native omni\") AND (LLM OR agent OR multimodal)"
+        "(\"AI scientist\" OR \"autonomous research\" OR \"scientific discovery\" OR \"native omni\") AND (LLM OR agent OR multimodal)",
+        "(\"benchmark\" OR \"leaderboard\") AND (\"Claude\" OR \"GPT\" OR \"frontier models\") AND (agent OR \"computer use\" OR \"coding\" OR \"reasoning\")"
       ],
       "hard_exclusions": [
         "已被前 9 个核心主题主栏收录的论文（本栏专收脱离主线的新方向）",

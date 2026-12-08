@@ -1,6 +1,6 @@
 {
-  "version": "1.3",
-  "updated_on": "2026-12-07",
+  "version": "1.4",
+  "updated_on": "2026-12-08",
   "research_north_star": {
     "summary": "构建轻量、全网页/低环境税、可百毫秒复位与分叉的虚拟手机与虚拟数字社会（Digital Society World：Mobile + PC + Web + 多居民社区 + 确定性/自主演进双模时钟 + 分级居民大脑）→ 既通过自然演进与高保真角色扮演产出真实多端生活交互与反哺确定性 Bench，又作为 Executable Digital/Social World Model 的 Ground-Truth 引擎 → 双向驱动 GUI/Computer-Use Agent、Digital & Social World Model、Personal Agent、Continual Learning 与 Game/Role-Playing 演进。",
     "future_directions": [
@@ -270,10 +270,26 @@
         "trajectory synthesis", "data flywheel", "error-driven flywheel", "teacher takeover", "abnormal state",
         "function tree", "behavior bucket", "cascade reward", "failure-driven", "task augmentation", "difficulty zone"
       ]
+    },
+    {
+      "id": "frontier-benchmark-spotlight",
+      "name": "前沿大厂必测与高价值新 Benchmark（Benchmark Spotlight）",
+      "topics": ["Computer Use", "多模态编程", "GUI Agent", "环境规模化", "World Model", "Personal Agent", "Continual Learning", "前沿破圈"],
+      "priority_boost": 3,
+      "description": "用户对 Benchmark 类文章有强烈偏好，重点关注两类：① Anthropic (Claude) / OpenAI (GPT) / Google (Gemini) 等前沿大厂系统卡常测或全行业公认的权威榜单及其升级版（OSWorld 2.0、SWE-bench Pro/FrontierSWE、Terminal-Bench、BrowseComp、Vending-Bench、TAU-bench、PaperBench、MLE-bench、ARC-AGI-2、HLE）；② 细分主线（特别是 Code→Video / 多模态编程如 Code2Video-Compass、VibeVideoBench、Animation2Code、ReelCodeBench、VEDIT-Bench、ArtifactsBench 等）里拿 Claude/GPT 旗舰做真刀真枪横评的新 Benchmark 与评测协议。",
+      "signal_keywords": [
+        "benchmark", "leaderboard", "system card", "osworld", "swe-bench", "frontierswe",
+        "terminal-bench", "browsecomp", "vending-bench", "tau-bench", "paperbench", "mle-bench",
+        "arc-agi", "livecodebench", "bfcl", "code2video", "code2video-compass", "vibevideobench",
+        "animation2code", "reelcodebench", "vedit-bench", "codingvbench", "artifactsbench",
+        "design2code", "chartmimic", "blendergym", "evoskill3d", "reworldbench",
+        "mobileworldbench", "code2worldbench", "longmemeval", "memoryagentbench", "personamem", "privacylens"
+      ]
     }
   ],
   "ranking_rules": {
     "deep_priority": "命中任意一条 cross_topic_sweet_spots（尤其跨 2 个及以上主题）或直接回应 seed_papers 空白的新作，优先归入 deep 深度精读并作为今日首推（lead）重点候选。",
+    "benchmark_priority": "Benchmark 类论文享受一等优先级：凡是 Claude/GPT/Gemini 等前沿大厂系统卡常测的公认权威 Bench（含 v2/Pro 升级版与复现剖析），或对 Claude+GPT 等前沿旗舰做系统横评的新 Bench（尤其是 Code→Video/多模态编程、CUA、GUI、World Model、Personal Agent 方向），优先置顶归入 deep 精读并打上 benchmark / frontier-bench 标签；高热老作与专题补读轨道也优先补齐尚未收录过的业内必测标杆 Bench。",
     "high_recall_preserved": "未命中黄金交叉带但贴合 9 个核心主题之一的近期新作，依然按高召回原则收入 scan 速览，并用大白话导读让读者 3 秒自筛，不做过度拒稿。"
   },
   "exploration_policy": {
