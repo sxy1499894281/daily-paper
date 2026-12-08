@@ -273,23 +273,23 @@
     },
     {
       "id": "frontier-benchmark-spotlight",
-      "name": "前沿大厂必测与高价值新 Benchmark（Benchmark Spotlight）",
-      "topics": ["Computer Use", "多模态编程", "GUI Agent", "环境规模化", "World Model", "Personal Agent", "Continual Learning", "前沿破圈"],
+      "name": "全行业公认与大厂常测 Benchmark（Benchmark Spotlight）",
+      "topics": ["Computer Use", "多模态编程", "GUI Agent", "环境规模化", "递归自我改进", "游戏与社会角色", "World Model", "Personal Agent", "Continual Learning", "前沿破圈"],
       "priority_boost": 3,
-      "description": "用户对 Benchmark 类文章有强烈偏好，重点关注两类：① Anthropic (Claude) / OpenAI (GPT) / Google (Gemini) 等前沿大厂系统卡常测或全行业公认的权威榜单及其升级版（OSWorld 2.0、SWE-bench Pro/FrontierSWE、Terminal-Bench、BrowseComp、Vending-Bench、TAU-bench、PaperBench、MLE-bench、ARC-AGI-2、HLE）；② 细分主线（特别是 Code→Video / 多模态编程如 Code2Video-Compass、VibeVideoBench、Animation2Code、ReelCodeBench、VEDIT-Bench、ArtifactsBench 等）里拿 Claude/GPT 旗舰做真刀真枪横评的新 Benchmark 与评测协议。",
+      "description": "用户对 Benchmark 类文章有广泛且强烈的兴趣，覆盖全方向而非偏科某一细分类型：① Anthropic (Claude) / OpenAI (GPT) / Google (Gemini) 等前沿大厂系统卡与发版报告常测、全行业公认的权威榜单及其升级版（如 OSWorld / OSWorld 2.0、SWE-bench Verified / Pro / SWE-Lancer、Terminal-Bench、BrowseComp、TAU-bench / τ²-bench、Vending-Bench、GAIA、WebArena / VisualWebArena、AndroidWorld、PaperBench、MLE-bench、Cybench、ARC-AGI-2、HLE、GPQA、MMMU-Pro、LiveCodeBench、BFCL 等）；② 各细分主线里拿 Claude / GPT / Gemini 旗舰做系统横评、正在成为社区通用标尺的新 Benchmark 与评测协议（涵盖 CUA、Coding、多模态编程如 Code→Video/UI/3D、GUI、World Model、Personal Agent、社会仿真、持续学习与通用推理等，不局限于某一类）。",
       "signal_keywords": [
-        "benchmark", "leaderboard", "system card", "osworld", "swe-bench", "frontierswe",
-        "terminal-bench", "browsecomp", "vending-bench", "tau-bench", "paperbench", "mle-bench",
-        "arc-agi", "livecodebench", "bfcl", "code2video", "code2video-compass", "vibevideobench",
-        "animation2code", "reelcodebench", "vedit-bench", "codingvbench", "artifactsbench",
-        "design2code", "chartmimic", "blendergym", "evoskill3d", "reworldbench",
+        "benchmark", "leaderboard", "system card", "osworld", "swe-bench", "swe-lancer",
+        "frontierswe", "terminal-bench", "browsecomp", "vending-bench", "tau-bench",
+        "gaia", "webarena", "visualwebarena", "androidworld", "cybench",
+        "paperbench", "mle-bench", "arc-agi", "gpqa", "mmmu", "hle",
+        "livecodebench", "bfcl", "artifactsbench", "code2video", "design2code",
         "mobileworldbench", "code2worldbench", "longmemeval", "memoryagentbench", "personamem", "privacylens"
       ]
     }
   ],
   "ranking_rules": {
     "deep_priority": "命中任意一条 cross_topic_sweet_spots（尤其跨 2 个及以上主题）或直接回应 seed_papers 空白的新作，优先归入 deep 深度精读并作为今日首推（lead）重点候选。",
-    "benchmark_priority": "Benchmark 类论文享受一等优先级：凡是 Claude/GPT/Gemini 等前沿大厂系统卡常测的公认权威 Bench（含 v2/Pro 升级版与复现剖析），或对 Claude+GPT 等前沿旗舰做系统横评的新 Bench（尤其是 Code→Video/多模态编程、CUA、GUI、World Model、Personal Agent 方向），优先置顶归入 deep 精读并打上 benchmark / frontier-bench 标签；高热老作与专题补读轨道也优先补齐尚未收录过的业内必测标杆 Bench。",
+    "benchmark_priority": "Benchmark 类论文享受全方向一等优先级：凡是 Claude/GPT/Gemini 等前沿大厂系统卡常测或全行业广泛使用的权威 Bench（含升级版、复现与深度剖析），或各方向中对 Claude/GPT 旗舰做系统横评的高质量新 Bench，优先置顶归入 deep 精读并打上 benchmark / frontier-bench 标签；高热老作与专题补读轨道也优先补齐尚未收录过的业内必测标杆 Bench。注意保持跨方向均衡覆盖（CUA、SWE/Coding、终端/网页、GUI/Mobile、World Model、Personal Agent、多模态编程、通用推理等），不要偏科单一细分类型（例如不要只推 Code→Video）。",
     "high_recall_preserved": "未命中黄金交叉带但贴合 9 个核心主题之一的近期新作，依然按高召回原则收入 scan 速览，并用大白话导读让读者 3 秒自筛，不做过度拒稿。"
   },
   "exploration_policy": {

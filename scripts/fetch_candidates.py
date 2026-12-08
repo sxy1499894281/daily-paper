@@ -367,7 +367,7 @@ def match_topics_for_text(text: str, topics: list[dict[str, Any]], watchlist: di
 
     keyword_hints: dict[str, list[str]] = {
         "computer-use": ["computer use", "computer-use", "desktop agent", "os agent", "osworld", "appworld", "cross-app"],
-        "multimodal-coding": ["image to code", "video to code", "code to video", "code2video", "code to image", "3d code", "manim", "svg", "blender", "cad", "tikz", "screenshot to code", "ui to code", "chart to code", "animation2code", "vibevideobench", "reelcodebench", "vedit-bench", "artifactsbench", "codingvbench", "design2code", "chartmimic"],
+        "multimodal-coding": ["image to code", "video to code", "code to video", "code2video", "code to image", "3d code", "manim", "svg", "blender", "cad", "tikz", "screenshot to code", "ui to code", "chart to code", "artifactsbench", "design2code", "chartmimic"],
         "gui-agent": ["gui agent", "gui grounding", "mobile agent", "web agent", "ui grounding", "screen grounding", "androidworld", "browsergym", "webarena", "visualwebarena"],
         "env-scaling": ["environment synthesis", "synthetic environment", "mock app", "verifier generation", "verifiable environment", "gym", "sandbox", "rollout", "resettable", "task generation"],
         "rsi": ["self-improving", "self-improvement", "recursive self-improvement", "self-evolving", "skill evolution", "automated agent design", "darwin godel", "self-play"],
