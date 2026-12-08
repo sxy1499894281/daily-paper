@@ -234,24 +234,163 @@ HTML_TEMPLATE = r"""<!doctype html>
     }
     a:hover { opacity: 0.8; }
 
-    /* Top quiet bar */
+    /* Top quiet bar (sticky for instant global search) */
     .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
       border-bottom: 1px solid var(--rule);
       background: var(--bg);
+      backdrop-filter: blur(8px);
     }
     .topbar-inner {
       max-width: 1000px;
       margin: 0 auto;
-      padding: 11px 24px;
+      padding: 10px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 14px;
       font-size: 0.84rem;
     }
     .topbar-brand {
       color: var(--sage);
       font-weight: 600;
       letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .global-search-wrap {
+      flex: 1 1 320px;
+      max-width: 440px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .global-search-icon {
+      position: absolute;
+      left: 10px;
+      width: 14px;
+      height: 14px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+    .global-search-input {
+      width: 100%;
+      font-family: var(--sans);
+      font-size: 0.83rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: 6px;
+      padding: 6px 56px 6px 30px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .global-search-input:focus {
+      border-color: var(--sage);
+      box-shadow: 0 0 0 2px var(--sage-soft);
+    }
+    .global-search-kbd {
+      position: absolute;
+      right: 8px;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      background: var(--surface-warm);
+      border: 1px solid var(--rule-strong);
+      border-radius: 3px;
+      padding: 1px 5px;
+      pointer-events: none;
+    }
+    .global-search-clear {
+      position: absolute;
+      right: 7px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border: none;
+      border-radius: 50%;
+      background: var(--surface-warm);
+      color: var(--ink-2);
+      font-size: 0.85rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .global-search-clear:hover { background: var(--rule-strong); color: var(--ink); }
+    .global-search-wrap.has-query .global-search-kbd { display: none; }
+    .global-search-wrap.has-query .global-search-clear { display: inline-flex; }
+    .search-banner {
+      display: none;
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-left: 3px solid var(--sage);
+      border-radius: 4px;
+      font-size: 0.84rem;
+      color: var(--ink-2);
+    }
+    .search-banner.active { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .search-banner-info strong { color: var(--ink); }
+    .search-banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .scope-btn {
+      font-family: var(--sans);
+      font-size: 0.77rem;
+      color: var(--ink-2);
+      background: var(--surface-warm);
+      border: 1px solid var(--rule-strong);
+      border-radius: 4px;
+      padding: 3px 9px;
+      cursor: pointer;
+    }
+    .scope-btn:hover { border-color: var(--sage); color: var(--ink); }
+    .scope-btn.active {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--sage);
+      font-weight: 600;
+    }
+    .search-results-list {
+      grid-column: 1 / -1;
+      max-width: 820px;
+      width: 100%;
+    }
+    .search-topic-pill {
+      display: inline-block;
+      font-family: var(--sans);
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 3px;
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+    .issue-jump-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--terra);
+      cursor: pointer;
+      border-bottom: 1px dashed rgba(143, 71, 48, 0.45);
+    }
+    .issue-jump-btn:hover { border-bottom-style: solid; opacity: 0.85; }
+    mark.search-hl {
+      background: rgba(217, 152, 62, 0.26);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+    :root[data-theme="dark"] mark.search-hl {
+      background: rgba(217, 152, 62, 0.34);
     }
     .topbar-right {
       display: flex;
@@ -1123,6 +1262,8 @@ HTML_TEMPLATE = r"""<!doctype html>
     .toast.show { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 820px) {
+      .topbar-inner { flex-wrap: wrap; padding: 10px 14px; gap: 8px; }
+      .global-search-wrap { order: 3; flex: 1 1 100%; max-width: none; }
       .topics-grid { grid-template-columns: 1fr; gap: 34px; }
       .hero-title { font-size: 1.85rem; }
       .container { padding: 24px 16px 64px; }
@@ -1133,6 +1274,12 @@ HTML_TEMPLATE = r"""<!doctype html>
   <div class="topbar">
     <div class="topbar-inner">
       <a class="topbar-brand" href="#" id="brandHomeBtn">论文书架</a>
+      <div class="global-search-wrap" id="globalSearchWrap">
+        <svg class="global-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input class="global-search-input" id="globalSearchInput" type="search" placeholder="全库搜论文（如 frontier / osworld / 2611）…" aria-label="跨全部历史期号搜索论文" autocomplete="off" />
+        <span class="global-search-kbd" aria-hidden="true">/</span>
+        <button class="global-search-clear" id="globalSearchClearBtn" type="button" title="清空搜索" aria-label="清空搜索">×</button>
+      </div>
       <div class="topbar-right">
         <div class="view-tabs" role="tablist" aria-label="书架视图切换">
           <button class="view-tab-btn active" id="tabDailyBtn" type="button" data-view="daily">每日书架</button>
@@ -1205,12 +1352,15 @@ HTML_TEMPLATE = r"""<!doctype html>
       </div>
     </details>
 
+    <div class="search-banner" id="searchBanner"></div>
+
     <div class="filter-strip">
       <div class="filter-pills" id="filterPills"></div>
       <div class="filter-tools">
         <button class="tool-toggle active" id="introToggleBtn" type="button" title="切换是否直接显示导读预览">显示导读</button>
         <button class="tool-toggle" id="sortHeatBtn" type="button" title="按热度从高到低排序">热度 ↓</button>
-        <input class="search-input" id="searchInput" type="search" placeholder="搜索标题、导读、标签..." />
+        <button class="tool-toggle active" id="searchScopeBtn" type="button" title="切换搜索范围：跨全部历史期号 / 仅当前期">全库搜索</button>
+        <input class="search-input" id="searchInput" type="search" placeholder="全库搜标题、导读、ID..." />
       </div>
     </div>
 
@@ -1265,22 +1415,26 @@ HTML_TEMPLATE = r"""<!doctype html>
       return topic || "其他方向";
     }
 
-    // Build global index across all archived issues so starred papers always resolve cleanly
+    // Build global index across all archived issues so starred papers & global search resolve cleanly
     const PAPER_INDEX = {};
-    for (const iss of ISSUES) {
+    const ALL_PAPERS_LIST = [];
+    ISSUES.forEach((iss, issueIdx) => {
       for (const sec of (iss.sections || [])) {
         for (const p of (sec.papers || [])) {
           if (!PAPER_INDEX[p.id]) {
-            PAPER_INDEX[p.id] = {
+            const entry = {
               paper: p,
               topic: sec.topic,
               canonicalTopic: canonicalTopic(sec.topic),
               issueDate: iss.date,
+              issueIdx,
             };
+            PAPER_INDEX[p.id] = entry;
+            ALL_PAPERS_LIST.push(entry);
           }
         }
       }
-    }
+    });
 
     const STORAGE_KEY_STARS = "daily_paper_starred_v1";
     const STORAGE_KEY_REMOVED = "daily_paper_starred_removed_v1";
@@ -1289,11 +1443,13 @@ HTML_TEMPLATE = r"""<!doctype html>
     let activeView = (location.hash === "#favorites") ? "favorites" : "daily";
     let currentIdx = 0;
     let activeFilter = "all";
+    let activeSearchFilter = "all";
     let activeFavTopic = "all";
     let activeBookIdx = 0;
     let sortByHeat = false;
     let showIntroPreview = true;
-    let searchQuery = "";
+    let searchScope = "all"; // "all" (cross-issue archive) or "issue" (current issue only)
+    let searchQuery = (new URLSearchParams(location.search).get("q") || "").trim().toLowerCase();
     let starredMap = {};
     let removedSeedMap = {};
     try { starredMap = JSON.parse(localStorage.getItem(STORAGE_KEY_STARS) || "{}"); } catch {}
@@ -1333,7 +1489,12 @@ HTML_TEMPLATE = r"""<!doctype html>
     const nextIssueBtn = document.getElementById("nextIssueBtn");
     const introToggleBtn = document.getElementById("introToggleBtn");
     const sortHeatBtn = document.getElementById("sortHeatBtn");
+    const searchScopeBtn = document.getElementById("searchScopeBtn");
     const searchInput = document.getElementById("searchInput");
+    const globalSearchWrap = document.getElementById("globalSearchWrap");
+    const globalSearchInput = document.getElementById("globalSearchInput");
+    const globalSearchClearBtn = document.getElementById("globalSearchClearBtn");
+    const searchBannerEl = document.getElementById("searchBanner");
     const themeBtn = document.getElementById("themeBtn");
     const toastEl = document.getElementById("toast");
     const tabDailyBtn = document.getElementById("tabDailyBtn");
@@ -1443,13 +1604,88 @@ HTML_TEMPLATE = r"""<!doctype html>
       return /\bbench\b|bench\b|benchmark|eval\b/.test(t);
     }
 
+    function parseSearchTokens(q) {
+      return String(q || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+    }
+
+    function escapeRegExp(s) {
+      return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function highlightText(rawText, query) {
+      const safe = esc(rawText || "");
+      const tokens = parseSearchTokens(query);
+      if (!tokens.length || !safe) return safe;
+      const uniq = [...new Set(tokens.filter(t => t.length >= 1))].sort((a, b) => b.length - a.length);
+      if (!uniq.length) return safe;
+      const re = new RegExp(`(${uniq.map(escapeRegExp).join("|")})`, "gi");
+      return safe.replace(re, '<mark class="search-hl">$1</mark>');
+    }
+
+    function scorePaperMatch(paper, metaInfo, query) {
+      const tokens = parseSearchTokens(query);
+      if (!tokens.length) return 1;
+      const title = String(paper.title || "").toLowerCase();
+      const titleCompact = title.replace(/[\s\-_:]+/g, "");
+      const idStr = String(paper.id || "").toLowerCase();
+      const authors = String(paper.authors_or_org || "").toLowerCase();
+      const tags = (paper.tags || []).join(" ").toLowerCase();
+      const dirs = (paper.directions || []).join(" ").toLowerCase();
+      const intro = String(paper.intro || "").toLowerCase();
+      const body = [paper.abstract_zh, paper.method, paper.results, paper.limitation].join(" ").toLowerCase();
+      const extra = String(metaInfo || "").toLowerCase();
+      const fullHay = `${title} ${idStr} ${authors} ${tags} ${dirs} ${intro} ${body} ${extra}`;
+      const fullCompact = fullHay.replace(/[\s\-_:]+/g, "");
+
+      const fullQuery = tokens.join(" ");
+      const compactQuery = tokens.join("");
+      for (const tok of tokens) {
+        if (!fullHay.includes(tok) && !fullCompact.includes(tok)) return 0;
+      }
+
+      let score = 0;
+      if (title.includes(fullQuery) || (compactQuery.length >= 3 && titleCompact.includes(compactQuery))) score += 120;
+      for (const tok of tokens) {
+        if (title.includes(tok)) score += 40;
+        else if (titleCompact.includes(tok)) score += 32;
+        if (idStr.includes(tok) || tags.includes(tok) || authors.includes(tok)) score += 22;
+        if (dirs.includes(tok) || extra.includes(tok)) score += 14;
+        if (intro.includes(tok)) score += 12;
+        if (body.includes(tok)) score += 5;
+      }
+      return score;
+    }
+
     function matchesSearch(paper, extraText) {
       if (!searchQuery) return true;
-      const hay = [
-        paper.title, paper.intro, paper.abstract_zh, paper.method, paper.results,
-        paper.authors_or_org, ...(paper.tags || []), ...(paper.directions || []), extraText || ""
-      ].join(" ").toLowerCase();
-      return hay.includes(searchQuery);
+      return scorePaperMatch(paper, extraText, searchQuery) > 0;
+    }
+
+    function syncSearchUI() {
+      if (globalSearchInput.value !== searchQuery && document.activeElement !== globalSearchInput) {
+        globalSearchInput.value = searchQuery;
+      }
+      if (searchInput.value !== searchQuery && document.activeElement !== searchInput) {
+        searchInput.value = searchQuery;
+      }
+      globalSearchWrap.classList.toggle("has-query", !!searchQuery);
+      searchScopeBtn.classList.toggle("active", searchScope === "all");
+      searchScopeBtn.textContent = searchScope === "all" ? "全库搜索" : "仅本期";
+    }
+
+    function setSearchQuery(nextVal, opts) {
+      const o = opts || {};
+      searchQuery = String(nextVal || "").trim().toLowerCase();
+      if (o.forceAllScope) searchScope = "all";
+      if (o.switchToDaily && activeView !== "daily" && searchQuery) {
+        activeView = "daily";
+        if (location.hash === "#favorites") {
+          history.replaceState(null, "", location.pathname + location.search);
+        }
+      }
+      if (!searchQuery) activeSearchFilter = "all";
+      syncSearchUI();
+      render();
     }
 
     function matchesFilter(paper, secTopic) {
@@ -1498,7 +1734,7 @@ HTML_TEMPLATE = r"""<!doctype html>
     }
 
     function renderPaperRowHtml(p, opts) {
-      const { secTopic, issueDate, isFavView, favRec } = opts;
+      const { secTopic, issueDate, issueIdx, isFavView, isSearchView, favRec } = opts;
       const h = analyzeHeat(p.heat);
       const scoreText = h.score === null ? "—" : h.score.toLocaleString();
       const flameCls = h.score === null ? "no-heat" : (h.score >= 50 ? "has-heat is-hot" : "has-heat");
@@ -1532,21 +1768,29 @@ HTML_TEMPLATE = r"""<!doctype html>
           </div>`;
       }
 
-      const metaIssueTag = isFavView && issueDate
-        ? `<span class="tier-dot-txt">· 收自 ${esc(issueDate)}</span>`
+      const topicBadgeHtml = isSearchView
+        ? `<span class="search-topic-pill">${esc(TOPIC_META[canonicalTopic(secTopic)]?.zh || secTopic)}</span>`
         : "";
+      const metaIssueTag = (isFavView || isSearchView) && issueDate
+        ? (typeof issueIdx === "number"
+            ? `<button class="issue-jump-btn" type="button" data-jump-issue-idx="${issueIdx}" data-jump-paper-id="${esc(p.id)}" title="跳转到该期书架并展开">收自 ${esc(issueDate)} ↗</button>`
+            : `<span class="tier-dot-txt">· 收自 ${esc(issueDate)}</span>`)
+        : "";
+      const titleHtml = searchQuery ? highlightText(p.title, searchQuery) : esc(p.title);
+      const introHtml = searchQuery ? highlightText(p.intro || "", searchQuery) : esc(p.intro || "");
 
       return `
         <article class="paper-row" id="paper-${esc(p.id)}">
           <div class="row-meta-top">
             <div class="meta-left">
+              ${topicBadgeHtml}
               <span>${esc(p.published_on || "")}</span>
               <span class="tier-dot-txt ${tier}">· ${tier === "deep" ? "精读" : "速览"}</span>
               ${metaIssueTag}
             </div>
           </div>
           <div class="row-head">
-            <button class="paper-title-btn" type="button" data-toggle-read="${esc(p.id)}">${esc(p.title)}</button>
+            <button class="paper-title-btn" type="button" data-toggle-read="${esc(p.id)}">${titleHtml}</button>
             <div class="row-head-actions">
               <button class="star-quick-btn ${isStarred ? "starred" : ""}" type="button" data-star-id="${esc(p.id)}" data-star-title="${esc(p.title)}" data-star-topic="${esc(secTopic)}" data-star-date="${esc(issueDate || "")}" title="${isStarred ? "已收藏（点击取消）" : "收藏到我的书架"}" aria-label="${isStarred ? "取消收藏" : "收藏论文"}">${isStarred ? "★" : "☆"}</button>
               <button class="heat-flame-btn ${flameCls}" type="button" data-toggle-heat="${esc(p.id)}" title="点击查看三维细分热度">
@@ -1554,7 +1798,7 @@ HTML_TEMPLATE = r"""<!doctype html>
               </button>
             </div>
           </div>
-          <p class="row-intro-preview">${esc(p.intro || "")}</p>
+          <p class="row-intro-preview">${introHtml}</p>
           ${favMetaBar}
 
           <div class="heat-panel" id="heat-${esc(p.id)}">
@@ -1715,6 +1959,7 @@ HTML_TEMPLATE = r"""<!doctype html>
               ? filtered.map(item => renderPaperRowHtml(item.paper, {
                   secTopic: topic,
                   issueDate: item.issueDate,
+                  issueIdx: PAPER_INDEX[item.pid]?.issueIdx,
                   isFavView: true,
                   favRec: item.rec,
                 })).join("")
@@ -1722,13 +1967,133 @@ HTML_TEMPLATE = r"""<!doctype html>
           </section>`;
       }).join("");
 
+      if (searchQuery) {
+        searchBannerEl.className = "search-banner active";
+        searchBannerEl.innerHTML = `
+          <div class="search-banner-info">
+            正在「我的收藏」中搜索 <strong>“${esc(searchQuery)}”</strong>，命中 <strong>${visibleTotal}</strong> 篇
+          </div>
+          <div class="search-banner-actions">
+            <button class="scope-btn" type="button" data-banner-action="search-all">改为全库搜索（全部 ${ISSUES.length} 期）</button>
+            <button class="scope-btn" type="button" data-banner-action="clear-search">清空搜索</button>
+          </div>`;
+      } else {
+        searchBannerEl.className = "search-banner";
+        searchBannerEl.innerHTML = "";
+      }
+
       gridEl.innerHTML = gridHtml || `<div class="empty-msg">未找到匹配的收藏论文。</div>`;
       document.getElementById("footerStats").textContent =
         `收藏书架当前显示 ${visibleTotal} / ${entries.length} 篇（覆盖 ${nonEmptyGroups.length} 个方向）· 数据保存在当前浏览器，支持上方导出备份`;
     }
 
+    function renderGlobalSearch() {
+      const issue = ISSUES[currentIdx];
+      document.getElementById("dailyArchiveRow").style.display = "none";
+      document.getElementById("favToolbarRow").style.display = "none";
+      document.getElementById("shelfSection").style.display = "none";
+      document.getElementById("leadContainer").innerHTML = "";
+      document.getElementById("heroEyebrow").textContent = `全库检索 · 覆盖全部 ${ISSUES.length} 期`;
+      document.getElementById("heroTitle").textContent = "跨期论文搜索";
+      document.getElementById("heroSub").textContent = "在全部历史归档的标题、导读、摘要、方法、实验结果、标签、arXiv ID 与个人备注中实时模糊匹配，按标题命中优先排序。";
+      document.getElementById("sealInner").innerHTML = "<span>全</span><span>庫</span><span>檢</span><span>索</span>";
+
+      const scored = [];
+      for (const item of ALL_PAPERS_LIST) {
+        const extra = `${item.topic} ${TOPIC_META[item.canonicalTopic]?.zh || ""} ${item.issueDate} ${starredMap[item.paper.id]?.note || ""}`;
+        const score = scorePaperMatch(item.paper, extra, searchQuery);
+        if (score > 0) scored.push({ ...item, score });
+      }
+
+      const benchCnt = scored.filter(x => isBenchmarkPaper(x.paper)).length;
+      const deepCnt = scored.filter(x => (x.paper.reading_tier || "deep") === "deep").length;
+      const starCnt = scored.filter(x => starredMap[x.paper.id]).length;
+      const topicCounts = new Map();
+      for (const x of scored) {
+        topicCounts.set(x.canonicalTopic, (topicCounts.get(x.canonicalTopic) || 0) + 1);
+      }
+      const topicPills = [...topicCounts.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .map(([t, cnt]) => ({ key: `topic:${t}`, label: TOPIC_META[t]?.zh || t, cnt }));
+
+      const pillDefs = [
+        { key: "all", label: "全部命中", cnt: scored.length },
+        ...(benchCnt > 0 ? [{ key: "benchmark", label: "Benchmark", cnt: benchCnt }] : []),
+        ...(deepCnt > 0 ? [{ key: "deep", label: "深度精读", cnt: deepCnt }] : []),
+        ...(starCnt > 0 ? [{ key: "starred", label: "★ 已收藏", cnt: starCnt }] : []),
+        ...topicPills,
+      ];
+      if (!pillDefs.some(p => p.key === activeSearchFilter)) activeSearchFilter = "all";
+
+      document.getElementById("filterPills").innerHTML = pillDefs.map(p => `
+        <button class="f-pill ${activeSearchFilter === p.key ? "active" : ""}" data-search-filter="${esc(p.key)}" type="button">
+          ${esc(p.label)}<span class="cnt">${p.cnt}</span>
+        </button>`).join("");
+
+      let visible = scored.filter(x => {
+        if (activeSearchFilter === "benchmark") return isBenchmarkPaper(x.paper);
+        if (activeSearchFilter === "deep") return (x.paper.reading_tier || "deep") === "deep";
+        if (activeSearchFilter === "starred") return !!starredMap[x.paper.id];
+        if (activeSearchFilter.startsWith("topic:")) return x.canonicalTopic === activeSearchFilter.slice(6);
+        return true;
+      });
+
+      if (sortByHeat) {
+        visible.sort((a, b) => {
+          const ha = analyzeHeat(a.paper.heat).score ?? -1;
+          const hb = analyzeHeat(b.paper.heat).score ?? -1;
+          if (hb !== ha) return hb - ha;
+          return b.score - a.score;
+        });
+      } else {
+        visible.sort((a, b) => {
+          if (b.score !== a.score) return b.score - a.score;
+          return String(b.paper.published_on || b.issueDate).localeCompare(String(a.paper.published_on || a.issueDate));
+        });
+      }
+
+      searchBannerEl.className = "search-banner active";
+      searchBannerEl.innerHTML = `
+        <div class="search-banner-info">
+          全库搜索 <strong>“${esc(searchQuery)}”</strong>：在全部 <strong>${ISSUES.length}</strong> 期（共 ${ALL_PAPERS_LIST.length} 篇去重论文）中命中 <strong>${scored.length}</strong> 篇
+        </div>
+        <div class="search-banner-actions">
+          <button class="scope-btn active" type="button" data-banner-action="scope-all">全库（${ISSUES.length} 期）</button>
+          ${issue ? `<button class="scope-btn" type="button" data-banner-action="scope-issue">仅看 ${esc(issue.date)}</button>` : ""}
+          <button class="scope-btn" type="button" data-banner-action="clear-search">清空搜索</button>
+        </div>`;
+
+      const gridEl = document.getElementById("topicsGrid");
+      if (!visible.length) {
+        gridEl.innerHTML = `
+          <div class="search-results-list">
+            <div class="fav-empty-box">
+              <h3>全库暂未搜到 “${esc(searchQuery)}”</h3>
+              <p>试试更短的关键词（如只输英文词干 <code>frontier</code>、<code>world</code>、<code>osworld</code>、<code>2611</code>，或用空格拆分多个词）。</p>
+              <button class="paper-btn" type="button" data-banner-action="clear-search">返回每日书架</button>
+            </div>
+          </div>`;
+      } else {
+        gridEl.innerHTML = `
+          <div class="search-results-list">
+            ${visible.map(item => renderPaperRowHtml(item.paper, {
+              secTopic: item.topic,
+              issueDate: item.issueDate,
+              issueIdx: item.issueIdx,
+              isFavView: false,
+              isSearchView: true,
+              favRec: null,
+            })).join("")}
+          </div>`;
+      }
+
+      document.getElementById("footerStats").textContent =
+        `全库搜索显示 ${visible.length} / ${scored.length} 篇命中（全库共 ${ALL_PAPERS_LIST.length} 篇 · ${ISSUES.length} 期）· 点击「收自 YYYY-MM-DD ↗」可直达原期书架`;
+    }
+
     function render() {
       document.body.classList.toggle("compact-mode", !showIntroPreview);
+      syncSearchUI();
       updateStarCountsUI();
       tabDailyBtn.classList.toggle("active", activeView === "daily");
       tabFavBtn.classList.toggle("active", activeView === "favorites");
@@ -1738,11 +2103,16 @@ HTML_TEMPLATE = r"""<!doctype html>
         return;
       }
 
+      if (searchQuery && searchScope === "all") {
+        renderGlobalSearch();
+        return;
+      }
+
       document.getElementById("dailyArchiveRow").style.display = "";
       document.getElementById("favToolbarRow").style.display = "none";
       document.getElementById("shelfSection").style.display = "";
       document.getElementById("heroTitle").textContent = "研究论文书架";
-      document.getElementById("heroSub").textContent = "先从书架选方向，再看近期新作、高热老作或获奖与专题补读；点标题右侧 ☆ 随时收入「我的收藏」。";
+      document.getElementById("heroSub").textContent = "先从书架选方向，再看近期新作、高热老作或获奖与专题补读；顶部搜索框可跨全部历史期号秒搜论文。";
       document.getElementById("sealInner").innerHTML = "<span>論</span><span>文</span><span>書</span><span>架</span>";
       document.getElementById("shelfCaptionTitle").textContent = "主题书架";
       document.getElementById("shelfHint").textContent = "点击书脊直达栏目";
@@ -1864,8 +2234,25 @@ HTML_TEMPLATE = r"""<!doctype html>
       }).join("");
 
       document.getElementById("topicsGrid").innerHTML = gridHtml;
+      if (searchQuery && searchScope === "issue") {
+        const globalHits = ALL_PAPERS_LIST.filter(item =>
+          scorePaperMatch(item.paper, `${item.topic} ${item.issueDate} ${starredMap[item.paper.id]?.note || ""}`, searchQuery) > 0
+        ).length;
+        searchBannerEl.className = "search-banner active";
+        searchBannerEl.innerHTML = `
+          <div class="search-banner-info">
+            当前仅在 <strong>${esc(issue.date)}</strong> 本期搜索 <strong>“${esc(searchQuery)}”</strong>，命中 <strong>${visibleTotal}</strong> 篇
+          </div>
+          <div class="search-banner-actions">
+            <button class="scope-btn" type="button" data-banner-action="scope-all">切换全库搜索（全部 ${ISSUES.length} 期命中 ${globalHits} 篇）</button>
+            <button class="scope-btn" type="button" data-banner-action="clear-search">清空搜索</button>
+          </div>`;
+      } else {
+        searchBannerEl.className = "search-banner";
+        searchBannerEl.innerHTML = "";
+      }
       document.getElementById("footerStats").textContent =
-        `当前显示 ${visibleTotal} / ${allPapers.length} 篇 · 已收藏 ${Object.keys(starredMap).length} 篇 · 书架共归档 ${ISSUES.length} 期`;
+        `当前显示 ${visibleTotal} / ${allPapers.length} 篇 · 已收藏 ${Object.keys(starredMap).length} 篇 · 书架共归档 ${ISSUES.length} 期（全库 ${ALL_PAPERS_LIST.length} 篇）`;
     }
 
     // Populate archive dropdown
@@ -1879,9 +2266,17 @@ HTML_TEMPLATE = r"""<!doctype html>
     // Top view switchers
     document.getElementById("brandHomeBtn").addEventListener("click", (e) => {
       e.preventDefault();
+      searchQuery = "";
+      activeSearchFilter = "all";
       setView("daily");
     });
-    tabDailyBtn.addEventListener("click", () => setView("daily"));
+    tabDailyBtn.addEventListener("click", () => {
+      if (activeView === "daily" && searchQuery) {
+        setSearchQuery("");
+      } else {
+        setView("daily");
+      }
+    });
     tabFavBtn.addEventListener("click", () => setView("favorites"));
     document.getElementById("backDailyBtn").addEventListener("click", () => setView("daily"));
 
@@ -1939,8 +2334,14 @@ HTML_TEMPLATE = r"""<!doctype html>
       if (hBtn) hBtn.classList.add("open");
     });
 
-    // Filter pills (daily view & favorites view)
+    // Filter pills (daily view, global search view & favorites view)
     document.getElementById("filterPills").addEventListener("click", (e) => {
+      const searchBtn = e.target.closest("button[data-search-filter]");
+      if (searchBtn) {
+        activeSearchFilter = searchBtn.dataset.searchFilter;
+        render();
+        return;
+      }
       const favBtn = e.target.closest("button[data-fav-filter]");
       if (favBtn) {
         activeFavTopic = favBtn.dataset.favFilter;
@@ -1966,16 +2367,101 @@ HTML_TEMPLATE = r"""<!doctype html>
       render();
     });
 
-    searchInput.addEventListener("input", () => {
-      searchQuery = searchInput.value.trim().toLowerCase();
+    searchScopeBtn.addEventListener("click", () => {
+      searchScope = searchScope === "all" ? "issue" : "all";
+      syncSearchUI();
       render();
     });
 
-    // Delegated clicks inside grid: empty state jump, flame heat toggle, paper title toggle, star toggle
+    globalSearchInput.addEventListener("input", () => {
+      setSearchQuery(globalSearchInput.value, { forceAllScope: true, switchToDaily: true });
+    });
+
+    globalSearchClearBtn.addEventListener("click", () => {
+      setSearchQuery("");
+      globalSearchInput.focus();
+    });
+
+    searchInput.addEventListener("input", () => {
+      setSearchQuery(searchInput.value);
+    });
+
+    searchBannerEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-banner-action]");
+      if (!btn) return;
+      const act = btn.dataset.bannerAction;
+      if (act === "clear-search") setSearchQuery("");
+      else if (act === "scope-all" || act === "search-all") {
+        searchScope = "all";
+        activeView = "daily";
+        render();
+      } else if (act === "scope-issue") {
+        searchScope = "issue";
+        activeView = "daily";
+        render();
+      }
+    });
+
+    // Keyboard shortcuts: '/' or Cmd/Ctrl+K focuses global search; Esc clears when searching
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+      const isEditing = tag === "input" || tag === "textarea" || tag === "select" || (e.target && e.target.isContentEditable);
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        globalSearchInput.focus();
+        globalSearchInput.select();
+      } else if (e.key === "/" && !isEditing) {
+        e.preventDefault();
+        globalSearchInput.focus();
+        globalSearchInput.select();
+      } else if (e.key === "Escape" && (searchQuery || document.activeElement === globalSearchInput || document.activeElement === searchInput)) {
+        if (searchQuery) setSearchQuery("");
+        if (document.activeElement === globalSearchInput || document.activeElement === searchInput) {
+          document.activeElement.blur();
+        }
+      }
+    });
+
+    // Delegated clicks inside grid: empty state jump, issue jump, flame heat toggle, paper title toggle, star toggle
     const topicsGridEl = document.getElementById("topicsGrid");
     topicsGridEl.addEventListener("click", (e) => {
       if (e.target.closest("#emptyGoDailyBtn")) {
         setView("daily");
+        return;
+      }
+
+      const clearBtn = e.target.closest('button[data-banner-action="clear-search"]');
+      if (clearBtn) {
+        setSearchQuery("");
+        return;
+      }
+
+      const jumpBtn = e.target.closest("button[data-jump-issue-idx]");
+      if (jumpBtn) {
+        const idx = Number(jumpBtn.dataset.jumpIssueIdx);
+        const pid = jumpBtn.dataset.jumpPaperId;
+        if (!Number.isNaN(idx) && ISSUES[idx]) {
+          currentIdx = idx;
+          dateSelect.value = String(idx);
+          activeView = "daily";
+          activeFilter = "all";
+          searchQuery = "";
+          syncSearchUI();
+          render();
+          requestAnimationFrame(() => {
+            const rowEl = document.getElementById("paper-" + pid);
+            const heatEl = document.getElementById("heat-" + pid);
+            const readEl = document.getElementById("read-" + pid);
+            if (rowEl) {
+              rowEl.classList.add("is-reading-open");
+              rowEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+            if (heatEl) heatEl.classList.add("open");
+            if (readEl) readEl.classList.add("open");
+            const hBtn = document.querySelector(`button[data-toggle-heat="${CSS.escape(pid)}"]`);
+            if (hBtn) hBtn.classList.add("open");
+          });
+        }
         return;
       }
 
