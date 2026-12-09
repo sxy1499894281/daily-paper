@@ -277,7 +277,7 @@
     {
       "topic": "多模态编程",
       "priority": "tier2",
-      "note": "本期多模态编程完整覆盖全部五个子方向（Code→Video、Code→Image、Image→Code、Video→Code、3D Code），均为 12 月 5–7 日最新一手挂稿：ProxyEditor（Code→Video / 3D Code）仅编译局部 3D 代码代理就让开源 INT8 视频模型零样本反超多家闭源旗舰；VidCADeau（Video→Code / 3D Code）结合人类手持相机轨迹从视频反推可执行 CadQuery 代码；matplotgym（Image→Code / Code→Image）用 668 道顶刊原始数据出图题测出前沿模型均分仅 58/100；约翰霍普金斯团队的 Code Any Shape（Image→Code / 3D Code，HF 7 票、23 Stars）实现单图 9 秒一次前向输出通用 3D 程序；此外还有动态可交互 HTML 演示稿生成 Code2LiveDeck（Code→Image / Code→Video）与 VAST AI LAB 的单步学术架构图转 SVG 方案 PaperAvocado（Code→Image）。",
+      "note": "本期多模态编程完整覆盖全部五个子方向（Code→Video、Code→Image、Image→Code、Video→Code、3D Code），均为 12 月 5–7 日最新一手挂稿：ProxyEditor（Code→Video / 3D Code）仅编译局部 3D 代码代理就让开源 INT8 视频模型零样本反超多家闭源旗舰；VidCADeau（Video→Code / 3D Code）结合人类手持相机轨迹从视频反推可执行 CadQuery 代码；matplotgym（Image→Code / Code→Image）用 668 道顶刊原始数据出图题测出前沿模型均分仅 58/100；约翰霍普金斯团队的 Code Any Shape（Image→Code / 3D Code，HF 7 票、23 Stars）实现单图 9 秒一次前向输出通用 3D 程序；此外还有动态可交互 HTML 演示稿生成 Code2LiveDeck（Code→Image / Code→Video）与 VAST AI LAB 的单步学术架构图转 SVG 方案 PaperAvocado（Code→Image）。另专题补读收录你的 Code→Video 种子锚点 Coda-DaVinci（2611.26595，HF 43 票 / 68 Stars / OpenAlex 2 引），补齐任务自适应 3D 代理引导视频生成的完整精读卡片。",
       "papers": [
         {
           "id": "arxiv:2612.10888",
@@ -489,6 +489,60 @@
                 "count": 2,
                 "source": "Hugging Face Papers",
                 "url": "https://huggingface.co/papers/2612.11037",
+                "observed_on": "2026-12-09"
+              }
+            ]
+          }
+        },
+        {
+          "id": "arxiv:2611.26595",
+          "title": "Coda-DaVinci: Reimagining Video Generation with Code2Video",
+          "authors_or_org": "Yiyan Ji, Qixun Wang, Yang Shi, Zhuoran Zhang et al. (KlingAI Research / Nanjing University / Peking University / Tsinghua / HKUST)",
+          "published_on": "2026-11-19",
+          "revision_note": "v2 更新于 2026-11-25（52 页完整技术报告），作为 Code→Video 核心种子锚点专题补读收入书架。",
+          "url": "https://arxiv.org/abs/2611.26595",
+          "repo_url": "https://github.com/FrankYang-17/Coda",
+          "lane": "supplement",
+          "reading_tier": "deep",
+          "directions": [
+            "Code→Video",
+            "3D Code"
+          ],
+          "secondary_topics": [
+            "World Model"
+          ],
+          "tags": [
+            "open-code",
+            "state-modeling",
+            "multi-step-recovery",
+            "world-model"
+          ],
+          "intro": "专题补读（Code2Video 种子锚点）：用代码先在 Blender 里搭出 3D 动效灰模再交给视频大模型渲染，到底灰模该画多细、要不要跑物理仿真、什么时候反而不该画灰模？可灵研究院联合南大、北大等机构先做了受控对照与盲测实验，摸清了“粗模更保人体动作自然、中模更保场景一致、物理仿真+代理对齐提示稳步提分”的规律，并推出任务自适应多智能体框架 Coda-DaVinci：让代码专管场景结构与物理、把细腻动作与画质留给视频模型，在 VTR 指令遵循和 R2M 回访一致性上双双登顶。",
+          "abstract_zh": "Code2Video 让智能体编写可执行 3D 场景代理代码来引导视频生成，从而显式控制画面结构与动态过程，但代理粒度、物理仿真和提示词该怎么配合一直缺乏系统研究。作者通过 94 个跨基准样本（WorldMemBench / VGIF-Bench / Principia）的受控实验与人工盲测发现明显权衡：粗粒度代理（G0）更利于自然人体动作，中粒度代理（G1）更利于结构与视角一致性，而引入 Blender 物理仿真与对齐代理的提示词能普遍提升四维综合质量。据此团队提出任务自适应多智能体框架 Coda-DaVinci：能按任务自动在“Blender 3D 代理引导”与“直接视频生成”之间路由，对环境/刚体用 G1、对人物主体用 G0，并配套持久化 3D 资产工作区、子智能体分工、渲染帧与代理视图并排比对自查及独立验收裁判。实验在 VTR 指令遵循、R2M 跨视角场景一致性、物理合理性及长视频状态保持上均显著领先基线。",
+          "method": "① 任务自适应路由与分实体粒度策略：需要精确控制空间结构、运镜或物理碰撞时走 Blender 3D 代理路线，纯自然人体细微表演走直出视频路线；场景/结构物体采用中粒度建模（G1），人物仅用粗粒度占位（G0）把细腻手部与表情留给视频渲染器；② 代理对齐提示词合成：先渲染检查 3D 代理无误，再把每个实体与外观参考图精准绑定进生成提示词；③ 持久化多智能体 Harness 与双层视觉闭环：主控代理可把可拆分资产派给编码子代理并跨轮保留场景资产供长视频续拍，渲染后将成品帧与代理帧并排自查以区分“代码写错”还是“渲染跑偏”，最后由独立验收代理审核交付。",
+          "results": "实测基准涵盖 World Models' Last Exam in Physics、R2M-Bench、VTR-Bench、T2AV-Compass（200 题）及长视频 LongAV-Compass（29 题，25–90 秒）与 WBench（50 题），统一以 Seedance 2.5 等前沿视频模型合成并横向验证 GPT-6-Astra、GPT-6.1-Sol、Claude Opus 5.5、Gemini 4 Argon 四套编码代理与 Seedance 2.5 / MiniMax H3 / Kling 4.0 Omni 三套视频生成器：在 VTR 上指令清单满足度领先全部智能体基线，WER 由直出生成的 59.21% 大幅降至 11.08%；在 R2M 跨视角/回访一致性上登顶；物理考试全面超越直出视频生成；在 33 题诊断消融上（Seedance 2.5 + GPT-6-Astra）综合分由直出 3.508 升至 3.712，去掉独立验收、自适应路由或分实体粒度均导致四维全线掉分；LongAV-Compass 与 WBench 上显著改善长程事件完成度与交互一致性。",
+          "limitation": "长视频跨片段续拍时，在 LongAV-Compass 的镜头衔接稳定性（transition stability）和 WBench 的场景设定忠实度（setting adherence）上仍弱于直出视频生成；且当底层视频渲染器忽略代理参考时，即使 3D 代理完全正确成片仍会漂移。",
+          "heat": {
+            "signals": [
+              {
+                "kind": "citations",
+                "count": 2,
+                "source": "OpenAlex",
+                "url": "https://openalex.org/W7237245976",
+                "observed_on": "2026-12-09"
+              },
+              {
+                "kind": "votes",
+                "count": 43,
+                "source": "Hugging Face Papers",
+                "url": "https://huggingface.co/papers/2611.26595",
+                "observed_on": "2026-12-09"
+              },
+              {
+                "kind": "stars",
+                "count": 68,
+                "source": "GitHub",
+                "url": "https://github.com/FrankYang-17/Coda",
                 "observed_on": "2026-12-09"
               }
             ]
