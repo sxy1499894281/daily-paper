@@ -4,7 +4,7 @@
   "timezone": "Asia/Shanghai",
   "lead": {
     "paper_id": "arxiv:2612.35593",
-    "reason": "今日首推精准命中「Computer Use × GUI Agent × Real-Time 交互环境」多重核心交叉带的开源全双工实时桌面智能体 MiniSkydive（arxiv:2612.35593，南京大学 MiG Team，HF ▲84 / GitHub MiG-NJU/MiniSkydive 901★）：它在完全免训练的前提下，通过连续音视频感知与流式执行/打断解耦、单模型共享上下文上的 System 1 先快执行 + System 2 事后视觉核验与异步规划，以及规则式零延迟滚动压缩 + 外部原始历史按需回溯三项设计，首次把开源通用多模态模型带入亚秒级实时桌面协作。在三大评测上表现扎实（Sec. 3–5, Tables 3–7）：OSWorld-Verified 360 题达 47.5% Avg / 47.2% SR（16.8 步，比事前思考基线少 18.4% 步数、首动作延迟降 3.4× 至 806 ms，超实时基线 Freefall 28.1 pp）；在自建 13 题非阻塞实时基准 Skydive-Arena 获 453.0/1,000 分居开源全五类榜首（超 Open-Skydive 226.2 分，并在 3D 机械臂分拣反超闭源 Skydive，同时诚实量化整体 453.0 vs. 814.7 差距）；在 OmniInteract 达 0.4940 Global IA-QTF1、865 ms 延迟，超越 Gemini 2.5 Flash Live 与 MiniCPM-o 4.5 至少 0.129。与同栏原生旁路语音控机 Skydive-Neo（arxiv:2612.36607）、移动端混合 CLI/GUI 标杆 MobiCLI（arxiv:2612.37049，Claude Opus 4.8 从 7.4% 飙升至 55.7%）及清华/月之暗面 Kimi K3/K3.1 生产级执行环境基建 AgentENV（arxiv:2612.35218，kvcache-ai/AgentENV 3,865★，8.2–42.0× 吞吐）形成“实时交互 × 混合接口 × 规模化沙盒”铁三角。搭配今日 73 篇零重荐全景：全方向均衡补齐 3 篇业内公认高热权威 Benchmark（代码严测标杆 EvalPlus/HumanEval+ 3,158 引/1,854★、企业多轮实战标杆 CRMArena-Pro 116 引/160★、真实科研图表推理标杆 CharXiv 553 引/164★/HF▲31）与网页世界模型经典补读 WebDreamer（218 引/109★/HF▲16）；「World Model」重点加量 10 篇，覆盖 Blender 代码作长视频记忆 Code as Memory、反事实 3D 科学实验室 AlienLab（HF▲29）、出画重返 ReentryMem、对比共识在线 RL COSMIC、停滞避雷 ECP-JEPA、不确定性 GP-JEPA、对数分块隐式记忆 WorldState、状态读出解耦与隐空间评测体检；「Personal Agent」Tier 1 8 篇置顶 5 项高价值基准与隐私架构，囊括端云隐私助手 WorkX（HF▲94/91★）、中途改口基准 Talk2Switch/SHINE、记忆删除粒度 AgentForgetBench、预注册记忆审计 Rashomon Recall、498.8 小时日常第一视角 EgoDays、标签图冲突治理 BeliefGraph 与第三方隐私 DRIP；「Computer Use」「多模态编程」「GUI Agent」「环境规模化」并推 DeepSWE-Pro、Senior SWE-bench、CloudOpsBench、World Before Pixels、VS-Code Bench（HF▲4）、VE-Coder、3D 代码盲测审计、FINALE、ExecDroid（AndroidWorld 88.8%）、CSForge、LEAH、WorldOPD 与可认证基准进展；「递归自我改进」「游戏与社会角色」「Continual Learning」覆盖美团/帝国理工 RSI-Kernel（HF▲14）、CMU 改写规则审计、SPIRE、RUA-Arena（HF▲10/18★）、Godot 集成基准 GRACE-Bench、反事实记忆掼蛋共演化 DCB、HabitusSim、Minecraft-CoT、去中心化蜂群（HF▲17）、多教师蒸馏基准 MOPD-Bench（HF▲15/56★）、ShiftBench、CoSD（HF▲12）与 LoRA 漂移闭式修复 CCF；「前沿破圈」精选 7 篇高赞跨方向前沿：Nested-MoE（HF▲39/43★）、循环深度校准 LoopConf（HF▲36/10★）、模拟芯片版图压测 BeyondDRC（HF▲35/44★）、长文推理加速 StrideKV（HF▲13/14★）、PostTrainBench-Pro（HF▲6/7★）与 Riemann-8K（HF▲15/7★）。",
+    "reason": "今日首推精准命中「Computer Use × GUI Agent × Real-Time 交互环境」多重核心交叉带的开源全双工实时桌面智能体 MiniSkydive（arxiv:2612.35593，南京大学 MiG Team，HF ▲84 / GitHub MiG-NJU/MiniSkydive 901★）：它在完全免训练的前提下，通过连续音视频感知与流式执行/打断解耦、单模型共享上下文上的 System 1 先快执行 + System 2 事后视觉核验与异步规划，以及规则式零延迟滚动压缩 + 外部原始历史按需回溯三项设计，首次把开源通用多模态模型带入亚秒级实时桌面协作。在三大评测上表现扎实（Sec. 3–5, Tables 3–7）：OSWorld-Verified 360 题达 47.5% Avg / 47.2% SR（16.8 步，比事前思考基线少 18.4% 步数、首动作延迟降 3.4× 至 806 ms，超实时基线 Freefall 28.1 pp）；在自建 13 题非阻塞实时基准 Skydive-Arena 获 453.0/1,000 分居开源全五类榜首（超 Open-Skydive 226.2 分，并在 3D 机械臂分拣反超闭源 Skydive，同时诚实量化整体 453.0 vs. 814.7 差距）；在 OmniInteract 达 0.4940 Global IA-QTF1、865 ms 延迟，超越 Gemini 2.5 Flash Live 与 MiniCPM-o 4.5 至少 0.129。与同栏原生旁路语音控机 Skydive-Neo（arxiv:2612.36607）、移动端混合 CLI/GUI 标杆 MobiCLI（arxiv:2612.37049，Claude Opus 4.8 从 7.4% 飙升至 55.7%）及清华/月之暗面 Kimi K3/K3.1 生产级执行环境基建 AgentENV（arxiv:2612.35218，kvcache-ai/AgentENV 3,865★，8.2–42.0× 吞吐）形成“实时交互 × 混合接口 × 规模化沙盒”铁三角。搭配今日 73 篇零重荐全景：全方向均衡补齐 3 篇业内公认高热权威 Benchmark（代码严测标杆 EvalPlus/HumanEval+ 3,158 引/1,854★、企业多轮实战标杆 CRMArena-Pro 116 引/160★、真实科研图表推理标杆 CharXiv 553 引/164★/HF▲31）与手机 GUI 视觉世界模型锚点补读 ViMo（53 引，AndroidWorld 在线 +7.76 pp）；「World Model」重点加量 10 篇，覆盖 Blender 代码作长视频记忆 Code as Memory、反事实 3D 科学实验室 AlienLab（HF▲29）、出画重返 ReentryMem、对比共识在线 RL COSMIC、停滞避雷 ECP-JEPA、不确定性 GP-JEPA、对数分块隐式记忆 WorldState、状态读出解耦与隐空间评测体检；「Personal Agent」Tier 1 8 篇置顶 5 项高价值基准与隐私架构，囊括端云隐私助手 WorkX（HF▲94/91★）、中途改口基准 Talk2Switch/SHINE、记忆删除粒度 AgentForgetBench、预注册记忆审计 Rashomon Recall、498.8 小时日常第一视角 EgoDays、标签图冲突治理 BeliefGraph 与第三方隐私 DRIP；「Computer Use」「多模态编程」「GUI Agent」「环境规模化」并推 DeepSWE-Pro、Senior SWE-bench、CloudOpsBench、World Before Pixels、VS-Code Bench（HF▲4）、VE-Coder、3D 代码盲测审计、FINALE、ExecDroid（AndroidWorld 88.8%）、CSForge、LEAH、WorldOPD 与可认证基准进展；「递归自我改进」「游戏与社会角色」「Continual Learning」覆盖美团/帝国理工 RSI-Kernel（HF▲14）、CMU 改写规则审计、SPIRE、RUA-Arena（HF▲10/18★）、Godot 集成基准 GRACE-Bench、反事实记忆掼蛋共演化 DCB、HabitusSim、Minecraft-CoT、去中心化蜂群（HF▲17）、多教师蒸馏基准 MOPD-Bench（HF▲15/56★）、ShiftBench、CoSD（HF▲12）与 LoRA 漂移闭式修复 CCF；「前沿破圈」精选 7 篇高赞跨方向前沿：Nested-MoE（HF▲39/43★）、循环深度校准 LoopConf（HF▲36/10★）、模拟芯片版图压测 BeyondDRC（HF▲35/44★）、长文推理加速 StrideKV（HF▲13/14★）、PostTrainBench-Pro（HF▲6/7★）与 Riemann-8K（HF▲15/7★）。",
     "section_ref": "Sec. 3–5, Tables 3–7 & Appendix B–D"
   },
   "sections": [
@@ -1423,7 +1423,7 @@
     {
       "topic": "World Model",
       "priority": "tier1",
-      "note": "本期 World Model 作为每日重点加量 Tier 1 核心主栏共收录 10 篇论文（7 篇近期深度精读 + 2 篇近期速览 + 1 篇 Web World Model 专题补读），覆盖可执行代码记忆、反事实 3D 科学实验、视频世界模型动态回访与隐式记忆、在线 RL 后训练、隐空间规划脱困与评测方法论五大主线：可执行代码与多模态交叉线由中科大 Code as Memory（用 22.46 KiB 的 Blender Python 场景脚本替代百兆 3D/隐式记忆，兼顾跨栏 多模态编程）领衔；反事实科学探索线收录耶鲁 NLP Lab 等的 AlienLab（HF ▲29，116 个光线追踪 3D 实验室、348 个篡改物理/化学生地定律的视觉实验基准，20 模型横评揭露开源与闭源 65.5 个百分点鸿沟）；视频世界模型动态记忆与在线 RL 线三篇齐发——LynnReal AI 等提出免额外记忆模块的 ReentryMem（7★，借内部文本交叉注意力定位出画后重返的动态主体）、南科大与 X-Humanoid 等提出在线 RL 框架 COSMIC（配对反义噪声 + 符号冲突屏蔽 SCAN，仅用 1.35K 条件让 Cosmos-Predict2.5-2B 在 PAI-Bench-G 上反超官方 14B 后训练模型）、北航与阶跃星辰推出对数级时间隔离隐式记忆 WorldState（1 分钟长视频回访 PSNR 达 16.76 dB）；隐空间 JEPA 与分布世界模型线收录同济/浙工大/复旦等提出免参数防卡死规划框架 ECP（1★，ResNet 冻结模型 PushObj 成功率大涨 28.6 个百分点）、伯明翰城市大学面向部分可观测生理监测的概率世界模型 GP-JEPA，以及两篇速览——港大/清华深研院的状态-读出解耦架构 SRD 与 distributed cognition 对 V-JEPA 2 / DINO-Foresight 隐空间误差失灵的系统审计 Closer is not always better；专题补读轨收录俄亥俄州立与 Orby AI 的网页世界模型奠基工作 WebDreamer（OpenAlex 218 引 / 109★ / HF ▲16，兼顾 GUI Agent），为数字网页规划提供标杆对照。",
+      "note": "本期 World Model 作为每日重点加量 Tier 1 核心主栏共收录 10 篇论文（7 篇近期深度精读 + 2 篇近期速览 + 1 篇 Web World Model 专题补读），覆盖可执行代码记忆、反事实 3D 科学实验、视频世界模型动态回访与隐式记忆、在线 RL 后训练、隐空间规划脱困与评测方法论五大主线：可执行代码与多模态交叉线由中科大 Code as Memory（用 22.46 KiB 的 Blender Python 场景脚本替代百兆 3D/隐式记忆，兼顾跨栏 多模态编程）领衔；反事实科学探索线收录耶鲁 NLP Lab 等的 AlienLab（HF ▲29，116 个光线追踪 3D 实验室、348 个篡改物理/化学生地定律的视觉实验基准，20 模型横评揭露开源与闭源 65.5 个百分点鸿沟）；视频世界模型动态记忆与在线 RL 线三篇齐发——LynnReal AI 等提出免额外记忆模块的 ReentryMem（7★，借内部文本交叉注意力定位出画后重返的动态主体）、南科大与 X-Humanoid 等提出在线 RL 框架 COSMIC（配对反义噪声 + 符号冲突屏蔽 SCAN，仅用 1.35K 条件让 Cosmos-Predict2.5-2B 在 PAI-Bench-G 上反超官方 14B 后训练模型）、北航与阶跃星辰推出对数级时间隔离隐式记忆 WorldState（1 分钟长视频回访 PSNR 达 16.76 dB）；隐空间 JEPA 与分布世界模型线收录同济/浙工大/复旦等提出免参数防卡死规划框架 ECP（1★，ResNet 冻结模型 PushObj 成功率大涨 28.6 个百分点）、伯明翰城市大学面向部分可观测生理监测的概率世界模型 GP-JEPA，以及两篇速览——港大/清华深研院的状态-读出解耦架构 SRD 与 distributed cognition 对 V-JEPA 2 / DINO-Foresight 隐空间误差失灵的系统审计 Closer is not always better；专题补读轨收录俄亥俄州立与 Orby AI 的网页世界模型奠基工作 ViMo（OpenAlex 218 引 / 109★ / HF ▲16，兼顾 GUI Agent），为数字网页规划提供标杆对照。",
       "papers": [
         {
           "id": "arxiv:2612.36366",
@@ -1685,12 +1685,11 @@
           }
         },
         {
-          "id": "arxiv:2411.06559",
-          "title": "Is Your LLM Secretly a World Model of the Internet? Model-Based Planning for Web Agents",
-          "authors_or_org": "Yu Gu, Kai Zhang, Yuting Ning, Boyuan Zheng, Boyu Gou, Tianci Xue, Cheng Chang, Sanjari Srivastava, Yanan Xie, Peng Qi, Huan Sun, Yu Su (The Ohio State University, Orby AI)",
-          "published_on": "2024-11-10",
-          "url": "https://arxiv.org/abs/2411.06559",
-          "repo_url": "https://github.com/OSU-NLP-Group/WebDreamer",
+          "id": "arxiv:2504.13936",
+          "title": "ViMo: A Generative Visual GUI World Model for App Agents",
+          "authors_or_org": "Dezhao Luo, Bohan Tang, Kang Li, Georgios Papoudakis, Jifei Song, Shaogang Gong, Jianye Hao, Jun Wang, Kun Shao (Queen Mary University of London; University of Oxford; Huawei Noah's Ark Lab; University College London)",
+          "published_on": "2025-04-15",
+          "url": "https://arxiv.org/abs/2504.13936",
           "lane": "supplement",
           "reading_tier": "deep",
           "secondary_topics": [
@@ -1698,38 +1697,29 @@
           ],
           "tags": [
             "state-modeling",
-            "scalable-synthesis",
+            "pixel-wm",
             "real-eval",
-            "open-code",
-            "open-data"
+            "no-code-yet"
           ],
-          "revision_note": "arXiv v2 修订于 2025-04-01（已被 TMLR 2025 录用），作为 Web World Model 专题补读锚点工作收录，用于与本期视频/隐空间世界模型对照。",
-          "intro": "网页智能体想靠树搜索试错，可真实网站点了下单根本没法撤回，反复探索还慢得要命。WebDreamer 让大模型动手前先脑补点击后果再打分择优，比树搜索快四五倍，还训出媲美 GPT-4o 的 7B 网页世界模型。",
-          "abstract_zh": "基于大语言模型（LLM）的语言智能体在自动化网页任务方面展现出巨大潜力。近期研究表明，引入树搜索等高级规划算法相比反应式规划能为网页智能体带来明显优势。然而，与仿真沙盒环境不同，互联网等真实世界环境充斥着不可逆操作。这破坏了（树）搜索基石——回溯的可行性，过度依赖测试时搜索也会损害效率。我们倡导面向网页智能体的基于模型规划（model-based planning），即在真正执行之前利用世界模型模拟并权衡每个候选动作的后果。我们通过两方面系统探索这一范式：（1）提出基于模型的规划框架 WebDreamer，利用 LLM 同时充当世界模型与价值函数；（2）借助可扩展的数据合成流水线，训练专用 LLM 作为世界模型。实证结果表明，WebDreamer 相比反应式基线取得了大幅性能提升。它在沙盒环境（VisualWebArena）中与树搜索竞争力相当且效率高出 4–5 倍，并在真实网站（Online-Mind2Web 与 Mind2Web-Live）上同样有效。此外，我们训练的专用世界模型 Dreamer-7B 表现可与 GPT-4o 媲美，凸显了专用世界模型在复杂网页环境中实现高效规划的潜力。",
-          "method": "WebDreamer 将在线网页任务建模为 POMDP，并以模型预测控制（MPC）替代高风险、需回溯的真实交互树搜索（Sec. 3.1–3.2，Fig. 1–2，Algorithm 1）：每步先生成 top-k 候选动作并由 LLM 自精炼（self-refine）筛除明显无关选项；随后世界模型 sim(o_t, a) 不生成像素截图，而是用简洁自然语言仅预测执行该动作后页面的关键状态变化（支持多步推演深度 H，实证 H=1 最优），再由价值打分函数 score(τ) 以三档分值（完成 1.0、正轨 0.5、错误 0）对多条模拟轨迹取均分，最终只在真实浏览器中执行得分最高的动作。为摆脱 GPT-4o 模拟的高延迟与高成本，作者构建可扩展数据合成流水线（Sec. 3.3，Fig. 3）：从 2024 年 10 月 Common Crawl 抽样起始 URL，启发式随机漫游点击/悬停/输入/下拉（优先点击新浮现元素以捕获因果依赖，并用 GPT-3.5-turbo 生成搜索词），截取操作前后双截图交由 Qwen2-VL-72B 生成状态变化文本，经清洗过滤后得到逾 310 万条交互样本，微调 Qwen2-VL-7B 得到专用网页世界模型 Dreamer-7B，并支持对特定沙盒环境各合成 25K 域内交互继续微调。",
-          "results": "在沙盒基准 VisualWebArena（233 个人工校验任务，截图+Set-of-Mark）及两大真实线上网站基准 Online-Mind2Web（100 题分层抽样：30 易/40 中/30 难）与 Mind2Web-Live（104 题，69 真实网站）上评估（Sec. 4–5）：① 主成功率（Table 1）：采用 GPT-4o 世界模型时，WebDreamer 在 VWA 达 23.6%（较 Reactive 17.6% 绝对 +6.0 pp / 相对 +34.1%，逼近真实回溯树搜索 26.2%），在树搜索无法部署的真实网站 Online-Mind2Web 达 37.0%（较 Reactive 26.0% +11.0 pp / 相对 +42.3%）、Mind2Web-Live 达 25.0%（较 Reactive 20.2% +4.8 pp / 相对 +23.8%）；② 专用 7B 世界模型（Table 1、Table 3）：经 3.1M 合成数据训练的 Dreamer-7B 相比原始 Qwen2-VL-7B 在三大基准分别绝对提升 +4.7 pp（17.2%→21.9%）、+4.0 pp（31.0%→35.0%）、+4.8 pp（19.2%→24.0%），全面反超 Qwen2-VL-72B（21.0%/31.0%/18.3%）并在两大真实线上基准逼近 GPT-4o；在 VWA 上仅追加 25K 域内数据继续微调后总分升至 23.2%（Table 3，追平 GPT-4o 的 23.2%，其中 Classifieds 25.0% 反超 GPT-4o 的 23.2%）；③ 效率与消融（Table 2，Fig. 4–5）：在 VWA 上真实树搜索耗时约 Reactive 的 10 倍、步数约 3 倍，而 WebDreamer 步数与 Reactive 基本持平，墙钟耗时比树搜索快 4–5 倍（Classifieds 183.6s vs 749.2s，Reddit 233.7s vs 972.1s，Shopping 179.4s vs 785.7s）；去掉模拟仅做动作重排或去掉自精炼均导致明显掉分。",
-          "limitation": "① 多步前瞻退化（Sec. 5.1，Fig. 5）：规划深度 H 从 1 增至 2、3 步时性能反而下降，原因是模拟内部想象的后续动作容易产生幻觉（偏向编造理想动作而非真实页面可用控件），导致不同候选分支的模拟轨迹趋同、失去区分度；② 密集文本页面瓶颈（Sec. 5.2，Table 3）：在 VWA 的 Reddit 板块上，即便追加 25K 域内微调，Dreamer-7B 成功率仍停滞在 15.9% 毫无提升，暴露出 7B 视觉语言模型在长文本密集视口下难以捕捉细粒度状态变化；③ 当前价值打分仍依赖 GPT-4o 裁判，尚未把价值函数与动作提议一并轻量化为纯本地闭环。",
+          "intro": "用扩散模型直接画手机 App 的下一帧截图，小号界面文字几乎必然糊成乱码；而纯文字世界模型又丢掉了排版和按钮细节。ViMo 先把动态文字遮成统一占位符让扩散模型专心画图形布局，再交给大模型往占位框里填文字，把 AndroidWorld 真机在线成功率直接拉高 7.76 个百分点。",
+          "abstract_zh": "通过图形用户界面（GUI）自主操作手机应用的 App 智能体在现实应用中受到广泛关注，但它们在长程规划上往往力不从心，难以在步骤较多的复杂任务中找到最优动作。为此，世界模型被用来根据用户动作预测下一帧 GUI 观测，以支持更有效的智能体规划；然而现有世界模型主要聚焦于生成纯文本描述，缺乏关键视觉细节。为填补这一空白，我们提出 ViMo——首个面向 App 智能体、以图像形式生成未来应用观测的视觉 GUI 世界模型。针对图像块中生成文字时哪怕微小像素误差也会破坏可读性的难题，我们将 GUI 生成解耦为图形生成与文本内容生成，并提出一种新的数据表征——符号文本表征（STR），用统一符号占位符覆盖动态文字同时保留图形元素。基于这一设计，ViMo 采用 STR 预测器预测未来 GUI 的图形布局，并由 GUI 文本预测器生成对应文字内容；进一步地，我们将 ViMo 部署到智能体决策任务中，通过预测不同候选动作的结果来辅助择优。实验表明，ViMo 能够生成视觉可信且功能有效的未来 GUI，帮助 App 智能体做出更明智的决策。",
+          "method": "作为本栏目核心锚点之一的“Mobile/GUI + 视觉世界模型”专题补读（Sec. 3–4, Fig. 2, Alg. 1）：针对纯像素扩散生成手机界面小字畸变与纯文本世界模型丢失布局细节的两难，ViMo 将下一帧 GUI 预测解耦为两阶段管线：（1）符号文本表征（STR，Sec. 3.2.1）：用 OCR 检测截图文字并以白底黑框矩形占位符覆盖，同时由大模型过滤并保留键盘、时钟表盘等静态图案文字，将“像素级写字”简化为“定位并生成占位框图形”；（2）扩散 STR 预测器 + LLM 文本填充器（Sec. 3.2.2–3.2.3）：在 19 款 App（来自 Android Control 12 款 + AITW 7 款，共 3,550 回合、23,620 张截图、18,450 条自然语言动作指令）上微调类 InstructPix2Pix 潜扩散 U-Net，条件输入当前 STR 与自然语言动作指令预测下一帧 STR；再用颜色与边界检测定位占位符并分配唯一 ID，由 LLM（默认 GPT-4o）结合前后上下文生成各框文字并按尺寸与周边配色回填渲染。（3）世界模型增强前瞻决策（Sec. 3.3, Alg. 1）：智能体先提出 n 个候选动作，ViMo 并行预测各自下一帧界面，最后由两步式 LLM 选择器（先逐项判合法性与置信度，再专门对前两名做细粒度二选一，针对超 70% 任务前两名分差 ≤0.1 的现象）挑出最优动作。",
+          "results": "作者自测，涵盖世界模型画面质量、离线/零样本步骤准确率与 AndroidWorld 真实在线导航三线评测（Sec. 4, Tables 1–7）：（1）GUI 生成质量（Table 1，57 回合评测 + 70 名志愿者 80 样本盲评）：ViMo 在视觉一致性 s_gc、指令遵循 s_ia 与动作就绪度 s_ar 的调和均值 s_h 上分别取得自动评测 0.76 与人工评测 0.88，相对 HTML-vision（自动 0.72 / 人工 0.23）、微调 IP2P*（0.69 / 0.63）与 UI-diffuser（0.44 / 0.27）在自动指标与人工评测上分别实现平均 29.14% 与 182.74% 相对提升；（2）离线步骤决策与世界模型横评（Tables 2–3）：接入 ViMo 后 T3A 总体步骤准确率由 43.13% 升至 49.20%（+6.07 pp，相对 +14.07%），M3A 由 46.01% 升至 50.16%（+4.15 pp，相对 +9.01%），在 M3A 上全面领先纯语言世界模型 Change-text（47.28%）、HTML-text（46.65%）及视觉基线 HTML-vision（48.89%）、IP2P*（48.56%）、UI-diffuser（47.60%）；（3）跨未见 App 零样本泛化与 AndroidWorld 在线实测（Tables 4–5）：在训练未见的 Android Control App 上，Gemini-2.0-Flash 驱动的 T3A+ViMo 由 41.4% 提至 46.8%（+5.4 pp）、M3A+ViMo 由 44.2% 提至 47.6%（+3.4 pp）；在 AndroidWorld 116 道真实在线导航任务上，T3A+ViMo（Gemini-2.0-Flash）将任务完成率从 33.19% 提升至 40.95%（+7.76 pp）；（4）消融与前瞻步数（Tables 6–7）：保留静态文字与使用自然语言动作指令均贡献显著增量，递归推演 2 步步骤准确率最高（46.65% vs 1 步 46.06%），推演至 3 步因误差累积回落至 45.05%。",
+          "limitation": "单步视觉想象推理耗时偏高（V100 上生成 STR 需约 8 秒、LLM 填充界面文字需约 30 秒），每步为多个候选动作逐一渲染难以直接用于亚秒级实时交互；同时多步递归推演到第 3 步即出现误差累积导致准确率回落，且虽有项目主页（https://ai-agents-2030.github.io/ViMo/），截至观察日未核验到公开发布的官方 GitHub 代码仓库。",
           "heat": {
             "signals": [
               {
                 "kind": "citations",
-                "count": 218,
+                "count": 53,
                 "source": "OpenAlex",
-                "url": "https://openalex.org/W4404401752",
+                "url": "https://openalex.org/W4415016212",
                 "observed_on": "2026-12-24"
               },
               {
                 "kind": "votes",
-                "count": 16,
+                "count": 0,
                 "source": "Hugging Face Papers",
-                "url": "https://huggingface.co/papers/2411.06559",
-                "observed_on": "2026-12-24"
-              },
-              {
-                "kind": "stars",
-                "count": 109,
-                "source": "GitHub",
-                "url": "https://github.com/OSU-NLP-Group/WebDreamer",
+                "url": "https://huggingface.co/papers/2504.13936",
                 "observed_on": "2026-12-24"
               }
             ]
